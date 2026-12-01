@@ -328,6 +328,19 @@ c3.addEventListener('wheel',e=>{
   Z3=nz; PX3=ncx-(r.width/2-0.15*S0*Z3); PY3=ncy-r.height/2;
 },{passive:false});
 c3.addEventListener('dblclick',()=>{Z3=1;PX3=0;PY3=0;});
+/* 확대했을 때 끌어서 위아래·좌우로 이동 */
+let drag3=null;
+c3.addEventListener('pointerdown',e=>{
+  if(Z3<=1||e.pointerType==='touch') return;
+  drag3={x:e.clientX,y:e.clientY,px:PX3,py:PY3};
+  c3.setPointerCapture(e.pointerId); c3.style.cursor='grabbing';
+});
+c3.addEventListener('pointermove',e=>{
+  if(!drag3){c3.style.cursor=Z3>1?'grab':'';return;}
+  PX3=drag3.px+e.clientX-drag3.x; PY3=drag3.py+e.clientY-drag3.y;
+});
+const end3=()=>{if(drag3){drag3=null;c3.style.cursor=Z3>1?'grab':'';}};
+c3.addEventListener('pointerup',end3); c3.addEventListener('pointercancel',end3);
 function draw3(){
   [W3,H3]=fit(c3,g);
   S=Math.min(W3/9.6,H3/7.1)*Z3;
