@@ -388,10 +388,11 @@ function draw3(){
   q=P(-0.5,0.9,CZ); label(g,'코일',q[0],q[1],Math.max(12,S*0.24),COL.cuD,'right');
 
   // 전원 장치
-  const tL=P(2.45,-1.4,0.7), tR=P(3.25,-1.4,0.7);
+  // 전선: 꺾인 직선으로 단순하게 (뒤쪽 끝 → 오른쪽 단자, 앞쪽 끝 → 왼쪽 단자, 서로 겹치지 않게)
+  const tL=P(3.25,-1.4,0.95), tR=P(2.45,-1.4,0.95);
   const rb=P(0,PIVY,-1.5), rf=P(0,PIVY,1.05);
-  const wA=bez(tL,[tL[0]-0.2*S,tL[1]-2.2*S],[rb[0]+2.2*S,rb[1]+0.1*S],rb,30);
-  const wB=bez(rf,[rf[0]+1.8*S,rf[1]+0.3*S],[tR[0]+0.6*S,tR[1]-2.0*S],tR,30);
+  const wA=[tL,P(3.25,PIVY,0.95),P(3.25,PIVY,-1.5),rb];
+  const wB=[rf,P(0,PIVY+0.82,1.05),P(2.45,PIVY+0.82,0.95),tR];
   const wc=st.on?COL.cur:'#8E93B8';
   pathLine(g,wA,wc,Math.max(2.5,S*0.05));
   pathLine(g,wB,wc,Math.max(2.5,S*0.05));
