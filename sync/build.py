@@ -34,16 +34,25 @@ WM = ("<!--wm-->\n<!-- © " + SITE + " · https://dajihoya.github.io/scienceclas
   "fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>\n"
   "<!--/wm-->\n")
 
+# 생명과학 시뮬레이션 핸드폰 화면 보정 (아래 고정 버튼에 내용이 가리지 않게, 탭·도구 버튼 정리)
+MFIX = ("<!--mfix--><style>@media(max-width:700px){"
+  "body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}"
+  "#tabs button{white-space:nowrap;font-size:14.5px;padding:8px 6px}"
+  ".tools{left:10px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:13px;padding:5px 8px;white-space:nowrap}"
+  "}</style><!--/mfix-->\n")
+
 def build(src: str, back: str) -> str:
     out = re.sub(r"<html(\s[^>]*)?>", lambda m: m.group(0) if "lang=" in m.group(0) else m.group(0)[:-1].rstrip() + ' lang="ko">', src, count=1, flags=re.I)
     out = re.sub(r'<a [^>]*data-sync-home[^>]*>.*?</a>\n?', "", out, flags=re.S)  # 예전 버튼 지우기
     out = re.sub(r'<!--wm-->.*?<!--/wm-->\n?', "", out, flags=re.S)  # 예전 표시 지우기
+    out = re.sub(r'<!--mfix-->.*?<!--/mfix-->\n?', "", out, flags=re.S)
     i = out.lower().rfind("</body>")
     if i < 0:
         i = out.lower().rfind("</html>")
     if i < 0:
         i = len(out)
-    return out[:i] + BTN.format(back=back) + WM + out[i:]
+    fix = MFIX if "life-science" in back else ""
+    return out[:i] + fix + BTN.format(back=back) + WM + out[i:]
 
 def set_card_title(page: pathlib.Path, sid: str, title: str) -> bool:
     if not page.exists():
