@@ -388,11 +388,10 @@ function draw3(){
   q=P(-0.5,0.9,CZ); label(g,'코일',q[0],q[1],Math.max(12,S*0.24),COL.cuD,'right');
 
   // 전원 장치
-  // 전선: 꺾인 직선으로 단순하게 (뒤쪽 끝 → 오른쪽 단자, 앞쪽 끝 → 왼쪽 단자, 서로 겹치지 않게)
-  const tL=P(3.25,-1.4,0.95), tR=P(2.45,-1.4,0.95);
+  const tL=P(2.45,-1.4,0.7), tR=P(3.25,-1.4,0.7);
   const rb=P(0,PIVY,-1.5), rf=P(0,PIVY,1.05);
-  const wA=[tL,P(3.25,PIVY,0.95),P(3.25,PIVY,-1.5),rb];
-  const wB=[rf,P(0,PIVY+0.82,1.05),P(2.45,PIVY+0.82,0.95),tR];
+  const wA=bez(tL,[tL[0]-0.2*S,tL[1]-2.2*S],[rb[0]+2.2*S,rb[1]+0.1*S],rb,30);
+  const wB=bez(rf,[rf[0]+1.8*S,rf[1]+0.3*S],[tR[0]+0.6*S,tR[1]-2.0*S],tR,30);
   const wc=st.on?COL.cur:'#8E93B8';
   pathLine(g,wA,wc,Math.max(2.5,S*0.05));
   pathLine(g,wB,wc,Math.max(2.5,S*0.05));
@@ -408,6 +407,11 @@ function draw3(){
   [[tL,plusL],[tR,!plusL]].forEach(([t,isP])=>{
     g.beginPath();g.ellipse(t[0],t[1],S*0.14,S*0.09,0,0,Math.PI*2);g.fillStyle=isP?'#E25555':'#4A4D6E';g.fill();
     label(g,isP?'+':'−',t[0],t[1]-S*0.3,Math.max(13,S*0.3),isP?'#E25555':'#4A4D6E');
+  });
+  // 코일 위쪽 끝: 어느 단자(+/−)와 연결됐는지 표시
+  [[-CZ,plusL],[CZ,!plusL]].forEach(([z,isP])=>{
+    const a=P(0,PIVY,z);
+    label(g,isP?'+':'−',a[0],a[1]-S*0.32,Math.max(13,S*0.3),isP?'#E25555':'#4A4D6E');
   });
   q=P(2.85,-3.05,1.3); label(g,'전원 장치',q[0],q[1],Math.max(12,S*0.22),'#6A6FA8');
 
