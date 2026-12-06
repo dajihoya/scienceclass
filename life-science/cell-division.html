@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세포 분열 시뮬레이션</title>
+<style>
+/* VOICE 귀엽지만 깔끔한 수업 도구 · IDEA 표정 있는 세포가 직접 나뉘는 모습 · PICTURE 캔버스 세포 애니메이션
+   COLOUR 크림 바탕 + 초록 주제색 + 금색 배지, 염색체 분홍/파랑 · TYPE 이서윤체 · LAYOUT 왼쪽 실험, 오른쪽 설명 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{color-scheme:light;--bg:#F7F2EC;--ink:#3B3431;--sub:#7C7068;--main:#2F6B5B;--soft:#E4EEE8;--gold:#C9A24A;--line:#E8DED2;--pink:#E2788F;--blue:#5B8FD1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IsYun',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 48px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.tag{display:inline-block;background:var(--soft);color:var(--main);border-radius:999px;padding:2px 14px;font-size:14px}
+h1{margin:6px 0 2px;font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--main)}
+.sub{margin:0;color:var(--sub);font-size:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.lv{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.lvb{border:0;background:none;border-radius:999px;padding:6px 22px;min-height:40px;cursor:pointer;color:var(--sub)}
+.lvb.on{background:var(--gold);color:#fff}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.tab.on{background:var(--main);border-color:var(--main);color:#fff}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px}
+.badge{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:2px 14px;font-size:14px}
+.pill{border:0;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.pill.main{background:var(--main);color:#fff}.pill.ghost{background:var(--soft);color:var(--main)}.pill.gold{background:#F4E9CB;color:#7E6018}
+.pill.sm{min-height:36px;padding:5px 14px;font-size:15px}
+.panel[hidden]{display:none}
+.copy{position:fixed;left:10px;bottom:8px;font-size:13px;color:#A0948A;pointer-events:none}
+</style></head><body>
+<div class="wrap">
+<header class="top">
+  <div><span class="tag" id="lvtag">중3 과학 · 생식과 유전</span><h1>세포 분열 시뮬레이션</h1><p class="sub">세포가 어떻게 나뉘는지 단계별로 따라가 보아요</p></div>
+  <div class="rt"><div class="lv"><button class="lvb on" data-l="m">중학교</button><button class="lvb" data-l="h">고등학교</button></div>
+  <nav class="tabs"><button class="tab on" data-l="m" data-t="p1">① 체세포 분열</button><button class="tab" data-l="m" data-t="p2">② 감수 분열</button><button class="tab" data-l="m" data-t="p3">③ 확인 퀴즈</button><button class="tab" data-l="h" data-t="p4" hidden>① 세포 주기</button><button class="tab" data-l="h" data-t="p5" hidden>② 염색체 구조·비교</button><button class="tab" data-l="h" data-t="p7" hidden>③ 염색체 비분리</button><button class="tab" data-l="h" data-t="p6" hidden>④ 확인 퀴즈</button></nav></div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:15px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--soft);border-color:var(--main);color:var(--main)}
+.cw{position:relative;aspect-ratio:3/2;background:#FBF8F3;border-radius:16px}
+.cw canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.info h2{margin:10px 0 6px;font-size:28px;line-height:1.2;color:var(--main)}
+.desc{margin:0 0 14px;min-height:6.4em}.desc b{color:var(--main)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.stats div{background:#FAF6F0;border-radius:14px;padding:10px 12px}
+.stats small{display:block;color:var(--sub);font-size:14px}.stats b{font-size:20px;font-weight:normal;color:var(--ink)}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--sub)}
+.legend i{display:inline-block;width:22px;height:9px;border-radius:9px;margin-right:8px;vertical-align:middle}
+.mission{margin-top:16px}
+.mission ol{margin:10px 0 0;padding-left:22px;display:grid;gap:10px}
+.mission li span{margin-right:8px}
+.ans{margin:6px 0 0;background:#FBF4E2;border-radius:12px;padding:8px 12px;color:#6B5220}
+</style>
+<section class="panel" id="p1"></section>
+<section class="panel" id="p2" hidden></section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.qhead b{font-size:22px;font-weight:normal;color:var(--main)}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.q p.t{margin:8px 0 10px;font-size:18px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;margin-bottom:6px;min-height:44px;cursor:pointer}
+.opt.ok{background:#E4F1E9;border-color:var(--main)}.opt.no{background:#FBE7EA;border-color:var(--pink)}
+.exp{margin:8px 0 0;background:#FAF6F0;border-radius:12px;padding:8px 12px;font-size:16px}
+.exp b{font-weight:normal;color:var(--main)}
+</style>
+<section class="panel" id="p3" hidden>
+  <div class="qhead"><b id="score">맞힌 문제 0 / 0</b><button class="pill ghost" id="qreset">↺ 새 문제 뽑기</button></div>
+  <div class="qs" id="qs"></div>
+</section>
+
+<style>
+#p4 h2{margin:8px 0 6px;font-size:24px;line-height:1.25;color:var(--main)}
+#p4 .fig{position:relative;height:300px;margin:6px 0 10px}
+#p4 .fig svg{position:absolute;inset:0;width:100%;height:100%}
+#p4 svg text{font-family:'IsYun',sans-serif}
+.cap{margin:0;font-size:14px;color:var(--sub)}
+.hs2{margin-top:16px}
+.scroll{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+.cmp th{color:var(--main);font-weight:normal;background:#FAF6F0}
+.cmp td:first-child{color:var(--sub);text-align:left;white-space:nowrap}
+.cmp b{font-weight:normal;color:var(--main)}
+.struct svg{width:100%;height:auto;display:block}
+</style>
+<section class="panel" id="p4" hidden>
+  <div class="grid">
+    <div class="card"><span class="badge">생명과학 · 세포 주기</span><h2>세포 주기와 DNA 상대량 변화</h2>
+      <div class="steps" id="gmode"><button class="chip on" data-m="mit">체세포 분열</button><button class="chip" data-m="mei">감수 분열</button></div>
+      <p class="cap">세로축: 세포 1개당 DNA 상대량 (G1기 = 2) · 그래프나 아래 단계를 눌러 보세요</p>
+      <div class="fig"><svg id="gsvg"></svg></div>
+      <div class="steps" id="gsteps"></div>
+    </div>
+    <div class="card info"><span class="badge" id="gb"></span><h2 id="gh"></h2><p class="desc" id="gd"></p>
+      <div class="stats"><div><small>핵상</small><b id="g1"></b></div><div><small>DNA 상대량 (세포 1개)</small><b id="g2"></b></div></div>
+      <p class="cap">핵상: 세포 1개에 들어 있는 염색체의 상대적인 수. 상동 염색체가 쌍으로 있으면 2n, 하나씩만 있으면 n.</p></div>
+  </div>
+</section>
+<section class="panel" id="p5" hidden>
+  <div class="grid">
+    <div class="card struct"><span class="badge">염색체의 구조</span>
+      <svg viewBox="0 0 600 232"><g fill="none" stroke-linecap="round"><path d="M33 134 C38 144 46 76 51 86" stroke="#B5CDEC" stroke-width="4.5"/><path d="M85 134 C90 144 98 76 103 86" stroke="#B5CDEC" stroke-width="4.5"/><path d="M137 134 C142 144 150 76 155 86" stroke="#B5CDEC" stroke-width="4.5"/></g><path d="M33 90 L51 90 A7 20 0 0 1 51 130 L33 130 A7 20 0 0 1 33 90Z" fill="#EBD39B" stroke="#C9A24A" stroke-width="2"/><ellipse cx="51" cy="110" rx="7" ry="20" fill="#F7EBCB" stroke="#C9A24A" stroke-width="2"/><path d="M85 90 L103 90 A7 20 0 0 1 103 130 L85 130 A7 20 0 0 1 85 90Z" fill="#EBD39B" stroke="#C9A24A" stroke-width="2"/><ellipse cx="103" cy="110" rx="7" ry="20" fill="#F7EBCB" stroke="#C9A24A" stroke-width="2"/><path d="M137 90 L155 90 A7 20 0 0 1 155 130 L137 130 A7 20 0 0 1 137 90Z" fill="#EBD39B" stroke="#C9A24A" stroke-width="2"/><ellipse cx="155" cy="110" rx="7" ry="20" fill="#F7EBCB" stroke="#C9A24A" stroke-width="2"/><g fill="none" stroke-linecap="round"><path d="M39 86 C47 98 41 128 33 134" stroke="#5B8FD1" stroke-width="4.5"/><path d="M39 86 C47 98 41 128 33 134" stroke="#A8C6EC" stroke-width="1.3"/><path d="M51 86 C59 98 53 128 45 134" stroke="#5B8FD1" stroke-width="4.5"/><path d="M51 86 C59 98 53 128 45 134" stroke="#A8C6EC" stroke-width="1.3"/><path d="M91 86 C99 98 93 128 85 134" stroke="#5B8FD1" stroke-width="4.5"/><path d="M91 86 C99 98 93 128 85 134" stroke="#A8C6EC" stroke-width="1.3"/><path d="M103 86 C111 98 105 128 97 134" stroke="#5B8FD1" stroke-width="4.5"/><path d="M103 86 C111 98 105 128 97 134" stroke="#A8C6EC" stroke-width="1.3"/><path d="M143 86 C151 98 145 128 137 134" stroke="#5B8FD1" stroke-width="4.5"/><path d="M143 86 C151 98 145 128 137 134" stroke="#A8C6EC" stroke-width="1.3"/><path d="M155 86 C163 98 157 128 149 134" stroke="#5B8FD1" stroke-width="4.5"/><path d="M155 86 C163 98 157 128 149 134" stroke="#A8C6EC" stroke-width="1.3"/><path d="M45 134 C58 146 72 74 85 86" stroke="#5B8FD1" stroke-width="4.5"/><path d="M45 134 C58 146 72 74 85 86" stroke="#A8C6EC" stroke-width="1.3"/><path d="M97 134 C110 146 124 74 137 86" stroke="#5B8FD1" stroke-width="4.5"/><path d="M97 134 C110 146 124 74 137 86" stroke="#A8C6EC" stroke-width="1.3"/><path d="M4 128 C14 138 20 74 33 86" stroke="#5B8FD1" stroke-width="4.5"/><path d="M4 128 C14 138 20 74 33 86" stroke="#A8C6EC" stroke-width="1.3"/><path d="M155 134 C166 144 178 124 188 114" stroke="#5B8FD1" stroke-width="4.5"/><path d="M155 134 C166 144 178 124 188 114" stroke="#A8C6EC" stroke-width="1.3"/></g><path d="M194 110 L218 110 M211 103 L218 110 L211 117" fill="none" stroke="#C9A24A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M232.0 110.0 L232.5 113.6 L232.7 117.2 L232.8 120.4 L232.7 123.4 L232.5 125.9 L232.1 127.8 L231.7 129.2 L231.2 129.9 L230.6 129.9 L230.1 129.3 L229.7 128.1 L229.3 126.2 L229.0 123.8 L228.9 120.9 L229.0 117.7 L229.2 114.2 L229.6 110.5 L230.3 106.9 L231.1 103.3 L232.1 100.0 L233.3 97.0 L234.7 94.5 L236.2 92.4 L237.7 91.0 L239.4 90.2 L241.0 90.0 L242.7 90.6 L244.3 91.7 L245.8 93.5 L247.2 95.9 L248.5 98.7 L249.6 101.9 L250.5 105.3 L251.3 109.0 L251.8 112.6 L252.1 116.2 L252.2 119.5 L252.2 122.6 L252.0 125.2 L251.7 127.3 L251.2 128.9 L250.7 129.8 L250.2 130.0 L249.7 129.6 L249.2 128.5 L248.8 126.8 L248.5 124.5 L248.3 121.8 L248.4 118.6 L248.5 115.2 L248.9 111.6 L249.5 107.9 L250.3 104.3 L251.3 100.9 L252.4 97.8 L253.7 95.1 L255.2 92.9 L256.7 91.3 L258.3 90.3 L260.0 90.0 L261.7 90.3 L263.3 91.3 L264.8 92.9 L266.3 95.1 L267.6 97.8 L268.7 100.9 L269.7 104.3 L270.5 107.9 L271.1 111.6 L271.5 115.2 L271.6 118.6 L271.7 121.8 L271.5 124.5 L271.2 126.8 L270.8 128.5 L270.3 129.6 L269.8 130.0 L269.3 129.8 L268.8 128.9 L268.3 127.3 L268.0 125.2 L267.8 122.6 L267.8 119.5 L267.9 116.2 L268.2 112.6 L268.7 109.0 L269.5 105.3 L270.4 101.9 L271.5 98.7 L272.8 95.9 L274.2 93.5 L275.7 91.7 L277.3 90.6 L279.0 90.0 L280.6 90.2 L282.3 91.0 L283.8 92.4 L285.3 94.5 L286.7 97.0 L287.9 100.0 L288.9 103.3 L289.7 106.9 L290.4 110.5 L290.8 114.2 L291.0 117.7 L291.1 120.9 L291.0 123.8 L290.7 126.2 L290.3 128.1 L289.9 129.3 L289.4 129.9 L288.8 129.9 L288.3 129.2 L287.9 127.8 L287.5 125.9 L287.3 123.4 L287.2 120.4 L287.3 117.2 L287.5 113.6 L288.0 110.0 L288.7 106.4 L289.5 102.8 L290.6 99.6 L291.8 96.6 L293.2 94.1 L294.7 92.2 L296.3 90.8 L297.9 90.1 L299.6 90.1 L301.2 90.7 L302.8 91.9 L304.3 93.8 L305.7 96.2 L307.0 99.1 L308.0 102.3 L308.9 105.8 L309.6 109.5 L310.1 113.1 L310.4 116.7 L310.5 120.0 L310.5 123.0 L310.2 125.5 L309.9 127.6 L309.5 129.0 L308.9 129.8 L308.4 130.0 L307.9 129.4 L307.4 128.3 L307.0 126.5 L306.8 124.1 L306.6 121.3 L306.7 118.1 L306.9 114.7 L307.3 111.0 L307.9 107.4 L308.7 103.8 L309.7 100.5 L310.9 97.4 L312.2 94.8 L313.7 92.7 L315.2 91.1 L316.9 90.2 L318.5 90.0 L320.2 90.4 L321.8 91.5 L323.3 93.2 L324.8 95.5 L326.1 98.2 L327.2 101.4 L328.1 104.8 L328.9 108.4 L329.4 112.1 L329.8 115.7 L329.9 119.1 L329.9 122.2 L329.7 124.9 L329.4 127.1 L329.0 128.7 L328.5 129.7 L328.0 130.0 L327.5 129.7 L327.0 128.7 L326.6 127.1 L326.3 124.9 L326.1 122.2 L326.1 119.1 L326.2 115.7 L326.6 112.1 L327.1 108.4 L327.9 104.8 L328.8 101.4 L329.9 98.2 L331.2 95.5 L332.7 93.2 L334.2 91.5 L335.8 90.4 L337.5 90.0 L339.1 90.2 L340.8 91.1 L342.3 92.7 L343.8 94.8 L345.1 97.4 L346.3 100.5 L347.3 103.8 L348.1 107.4 L348.7 111.0 L349.1 114.7 L349.3 118.1 L349.4 121.3 L349.2 124.1 L349.0 126.5 L348.6 128.3 L348.1 129.4 L347.6 130.0 L347.1 129.8 L346.5 129.0 L346.1 127.6 L345.8 125.5 L345.5 123.0 L345.5 120.0 L345.6 116.7 L345.9 113.1 L346.4 109.5 L347.1 105.8 L348.0 102.3 L349.0 99.1 L350.3 96.2 L351.7 93.8 L353.2 91.9 L354.8 90.7 L356.4 90.1 L358.1 90.1 L359.7 90.8 L361.3 92.2 L362.8 94.1 L364.2 96.6 L365.4 99.6 L366.5 102.8 L367.3 106.4 L368.0 110.0" fill="none" stroke="#5B8FD1" stroke-width="2"/><g fill="#EBD39B" stroke="#C9A24A" stroke-width="1"><circle cx="232.1" cy="127.8" r="3.6"/><circle cx="229.0" cy="117.7" r="3.6"/><circle cx="237.7" cy="91.0" r="3.6"/><circle cx="250.5" cy="105.3" r="3.6"/><circle cx="250.7" cy="129.8" r="3.6"/><circle cx="248.9" cy="111.6" r="3.6"/><circle cx="260.0" cy="90.0" r="3.6"/><circle cx="271.1" cy="111.6" r="3.6"/><circle cx="269.3" cy="129.8" r="3.6"/><circle cx="269.5" cy="105.3" r="3.6"/><circle cx="282.3" cy="91.0" r="3.6"/><circle cx="291.0" cy="117.7" r="3.6"/><circle cx="287.9" cy="127.8" r="3.6"/><circle cx="290.6" cy="99.6" r="3.6"/><circle cx="304.3" cy="93.8" r="3.6"/><circle cx="310.5" cy="123.0" r="3.6"/><circle cx="306.8" cy="124.1" r="3.6"/><circle cx="312.2" cy="94.8" r="3.6"/><circle cx="326.1" cy="98.2" r="3.6"/><circle cx="329.4" cy="127.1" r="3.6"/><circle cx="326.1" cy="119.1" r="3.6"/><circle cx="334.2" cy="91.5" r="3.6"/><circle cx="347.3" cy="103.8" r="3.6"/><circle cx="348.1" cy="129.4" r="3.6"/><circle cx="345.9" cy="113.1" r="3.6"/><circle cx="356.4" cy="90.1" r="3.6"/></g><path d="M372 110 L396 110 M389 103 L396 110 L389 117" fill="none" stroke="#C9A24A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke-linecap="round"><path d="M466 48 Q492 110 466 172" stroke="#D9667F" stroke-width="24"/><path d="M466 48 Q492 110 466 172" stroke="#F3BFCA" stroke-width="19"/><path d="M476.4 55.6 Q470.8 60.8 463.2 60.2" stroke="#E2788F" stroke-width="1.6"/><path d="M480.1 67.2 Q474.1 72.0 466.6 70.9" stroke="#E2788F" stroke-width="1.6"/><path d="M482.9 78.9 Q476.6 83.2 469.1 81.6" stroke="#E2788F" stroke-width="1.6"/><path d="M484.8 90.6 Q478.2 94.4 470.9 92.2" stroke="#E2788F" stroke-width="1.6"/><path d="M484.8 129.5 Q477.4 131.6 470.9 127.7" stroke="#E2788F" stroke-width="1.6"/><path d="M482.9 141.2 Q475.4 142.7 469.1 138.4" stroke="#E2788F" stroke-width="1.6"/><path d="M480.1 152.8 Q472.5 153.8 466.6 149.0" stroke="#E2788F" stroke-width="1.6"/><path d="M476.4 164.4 Q468.8 164.9 463.2 159.7" stroke="#E2788F" stroke-width="1.6"/><path d="M514 48 Q488 110 514 172" stroke="#D9667F" stroke-width="24"/><path d="M514 48 Q488 110 514 172" stroke="#F3BFCA" stroke-width="19"/><path d="M516.8 60.2 Q509.2 60.8 503.6 55.6" stroke="#E2788F" stroke-width="1.6"/><path d="M513.4 70.9 Q505.9 72.0 499.9 67.2" stroke="#E2788F" stroke-width="1.6"/><path d="M510.9 81.6 Q503.4 83.2 497.1 78.9" stroke="#E2788F" stroke-width="1.6"/><path d="M509.1 92.2 Q501.8 94.4 495.2 90.6" stroke="#E2788F" stroke-width="1.6"/><path d="M509.1 127.7 Q502.6 131.6 495.2 129.5" stroke="#E2788F" stroke-width="1.6"/><path d="M510.9 138.4 Q504.6 142.7 497.1 141.2" stroke="#E2788F" stroke-width="1.6"/><path d="M513.4 149.0 Q507.5 153.8 499.9 152.8" stroke="#E2788F" stroke-width="1.6"/><path d="M516.8 159.7 Q511.2 164.9 503.6 164.4" stroke="#E2788F" stroke-width="1.6"/></g><circle cx="490" cy="110" r="7" fill="#C9A24A" stroke="#fff" stroke-width="2"/><g font-size="14"><text x="4" y="156" fill="#5B8FD1">DNA</text><text x="94" y="160" text-anchor="middle" fill="#A8842E">히스톤 단백질</text>
+<path d="M94 146 L94 132" stroke="#C9A24A" stroke-width="1.2"/>
+<path d="M444 50 L466 62 M496 112 L540 132" stroke="#7C7068" stroke-width="1.3"/><text x="398" y="46" fill="#3B3431">염색 분체</text><text x="544" y="138" fill="#3B3431">동원체</text></g>
+<g text-anchor="middle" font-size="16" fill="#2F6B5B"><text x="96" y="200">① 뉴클레오솜</text><text x="294" y="200">② 염색사</text><text x="490" y="200">③ 염색체</text></g>
+<g text-anchor="middle" font-size="13" fill="#7C7068"><text x="96" y="220">DNA가 히스톤을 감은 구조</text><text x="294" y="220">간기: 가는 실 모양</text><text x="490" y="220">분열기: 응축된 막대 모양</text></g></svg>
+      <p class="cap">하나의 염색체를 이루는 두 염색 분체는 DNA가 복제되어 만들어졌으므로 유전 정보가 같아요.</p>
+    </div>
+    <div class="card"><span class="badge">한눈에 비교</span>
+      <div class="scroll"><table class="cmp"><tr><th></th><th>체세포 분열</th><th>감수 1분열</th><th>감수 2분열</th></tr>
+        <tr><td>분리되는 것</td><td>염색 분체</td><td><b>상동 염색체</b></td><td>염색 분체</td></tr>
+        <tr><td>2가 염색체</td><td>없음</td><td><b>있음</b> (전기)</td><td>없음</td></tr>
+        <tr><td>핵상 변화</td><td>2n → 2n</td><td><b>2n → n</b></td><td>n → n</td></tr>
+        <tr><td>DNA 상대량</td><td>4 → 2</td><td>4 → 2</td><td>2 → 1</td></tr>
+        <tr><td>분열 전 DNA 복제</td><td>있음 (S기)</td><td>있음 (S기)</td><td><b>없음</b></td></tr>
+        <tr><td>딸세포 수</td><td>2개</td><td>2개</td><td>총 4개</td></tr></table></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p7" hidden>
+  <div class="grid">
+    <div class="card"><span class="badge">염색체 비분리</span><h2>생식세포 형성 과정의 비분리</h2>
+      <div class="steps" id="ndmode"><button class="chip on" data-m="no">정상</button><button class="chip" data-m="m1">감수 1분열 비분리</button><button class="chip" data-m="m2">감수 2분열 비분리</button></div>
+      <svg id="ndsvg" viewBox="0 0 600 335" style="width:100%;height:auto;display:block;background:#FBF8F3;border-radius:16px"></svg>
+      <p class="cap">상동 염색체 한 쌍만 나타냈어요. n은 정상 생식세포의 염색체 수예요.</p>
+    </div>
+    <div class="card info"><span class="badge" id="ndb"></span><h2 id="ndh"></h2><p class="desc" id="ndd"></p>
+      <div class="stats"><div><small>정상 생식세포</small><b id="nd1"></b></div><div><small>비정상 생식세포</small><b id="nd2"></b></div></div></div>
+  </div>
+  <div class="card hs2"><span class="badge">비분리로 나타나는 유전병</span>
+    <p>n+1 생식세포가 정상 생식세포(n)와 수정하면 염색체가 1개 많은 자손(<b>2n+1</b>), n−1 생식세포와 수정하면 1개 적은 자손(<b>2n−1</b>)이 생겨요.</p>
+    <div class="scroll"><table class="cmp"><tr><th>유전병</th><th>염색체 이상</th><th>핵형</th></tr>
+      <tr><td>다운 증후군</td><td>21번 염색체 3개 (상염색체)</td><td>47, XX(XY), +21</td></tr>
+      <tr><td>에드워드 증후군</td><td>18번 염색체 3개 (상염색체)</td><td>47, XX(XY), +18</td></tr>
+      <tr><td>터너 증후군</td><td>성염색체 X 1개 (여자)</td><td>45, X</td></tr>
+      <tr><td>클라인펠터 증후군</td><td>성염색체 XXY (남자)</td><td>47, XXY</td></tr></table></div>
+  </div>
+</section>
+<section class="panel" id="p6" hidden>
+  <div><div class="qhead"><b id="hscore">고등 확인 문제 0 / 0</b><button class="pill ghost" id="hreset">↺ 새 문제 뽑기</button></div><div class="qs" id="hqs"></div></div>
+</section>
+</div>
+
+<script>
+{
+const H=Math.PI/2,PINK='#E2788F',BLUE='#5B8FD1',L=[54,54,32,32],COL=[PINK,BLUE,PINK,BLUE];
+const P0=[[-30,-32],[28,-26],[-26,30],[30,24]],A0=[.6,-.8,1.9,.3],PL=[-96,32,-32,96],J=[[-12,-6],[10,-4],[-8,8],[12,6]],SI=[0,1,1,0];
+const E=(x,y,rx,ry)=>({x,y,rx,ry}),F=(x,y)=>({x,y}),N=(x,y,r,a)=>({x,y,r,a});
+const ch=f=>{const a=[];for(let c=0;c<4;c++)for(let s=0;s<2;s++)a.push(Object.assign({c,s,wave:0,a:1,lw:11},f(c,s)));return a};
+const X=(x,y,c,s,base=H,lw=11)=>({x,y,ang:base+(s?.32:-.32),len:L[c],lw});
+const inter=()=>ch((c,s)=>({x:300+P0[c][0],y:200+P0[c][1],ang:A0[c]+s*.15,len:L[c]*1.25,lw:3,wave:1,a:.85}));
+const rep=(v,n)=>Array(n).fill(v);
+const cx=c=>SI[c]?450:150;
+
+const MIT=[
+{n:'간기',b:rep(E(300,200,170,150),3),nuc:rep(N(300,200,78,1),2),ch:inter(),sp:0,pw:150,fc:rep(F(300,296),2),face:'dot',cnt:'1개',num:'4개',
+ d:'분열을 준비하는 시기예요. 핵막이 뚜렷하고 염색체는 가는 실처럼 풀어져 있어 잘 보이지 않아요. 이때 <b>DNA가 복제</b>돼요.'},
+{n:'전기',b:rep(E(300,200,170,150),3),nuc:rep(N(300,200,78,.3),2),ch:ch((c,s)=>X(300+P0[c][0]*1.5,200+P0[c][1]*1.4,c,s,A0[c])),sp:.35,pw:150,fc:rep(F(300,296),2),face:'dot',
+ d:'<b>핵막이 사라지고</b> 염색체가 굵고 짧게 뭉쳐 나타나요. 염색체 하나는 두 가닥의 <b>염색 분체</b>로 되어 있어요. 방추사가 생기기 시작해요.'},
+{n:'중기',b:rep(E(300,200,180,145),3),nuc:rep(N(300,200,78,0),2),ch:ch((c,s)=>X(300,200+PL[c],c,s)),sp:1,pw:158,fc:rep(F(300,293),2),face:'dot',plate:'v',
+ d:'염색체가 세포 한가운데(<b>적도면</b>)에 한 줄로 늘어서요. 염색체의 모양과 수를 관찰하기 <b>가장 좋은 시기</b>예요.'},
+{n:'후기',b:[E(240,200,150,135),E(360,200,150,135),E(300,200,60,128)],nuc:[N(150,200,40,0),N(450,200,40,0)],ch:ch((c,s)=>({x:300+(s?105:-105),y:200+PL[c]*.75,ang:0,len:L[c],lw:10})),sp:1,pw:185,fc:rep(F(300,290),2),face:'sq',
+ d:'<b>염색 분체가 분리</b>되어 방추사에 끌려 세포의 양쪽 끝(양극)으로 이동해요.'},
+{n:'말기',b:[E(180,200,140,128),E(420,200,140,128),E(300,200,120,58)],nuc:[N(150,200,58,.6),N(450,200,58,.6)],ch:ch((c,s)=>({x:300+(s?150:-150)+J[c][0],y:200+PL[c]*.4+J[c][1],ang:A0[c],len:L[c],lw:7,wave:.4,a:.9})),sp:.25,pw:230,fc:[F(180,278),F(420,278)],face:'sq',cnt:'2개로 나뉘는 중',
+ d:'염색체가 다시 풀어지고 <b>핵막이 생겨</b> 핵이 2개가 돼요. 이어서 <b>세포질 분열</b>이 일어나요. 동물 세포는 세포막이 안쪽으로 오목하게 들어가고, 식물 세포는 세포판이 생겨 나뉘어요.'},
+{n:'분열 완료',b:[E(154,200,138,128),E(446,200,138,128),E(300,200,1,1)],nuc:[N(150,200,60,1),N(450,200,60,1)],ch:ch((c,s)=>({x:300+(s?150:-150)+J[c][0],y:200+PL[c]*.4+J[c][1],ang:A0[c],len:L[c]*1.2,lw:4,wave:1,a:.85})),sp:0,pw:230,fc:[F(154,282),F(446,282)],face:'hp',cnt:'2개',num:'4개 (변화 없음)',
+ d:'모세포와 <b>염색체 수가 같은</b> 딸세포 2개가 만들어졌어요. 체세포 분열로 몸이 자라고(<b>생장</b>), 상처가 아물어요(<b>재생</b>).'}];
+
+const b7=(l,r,bm,bl,br)=>[l,l,r,r,bm,bl||l,br||r];
+const MEI=[
+{n:'간기',b:rep(E(300,200,170,150),7),nuc:rep(N(300,200,78,1),4),ch:inter(),sp:0,pw:150,fc:rep(F(300,296),4),face:'dot',cnt:'1개',num:'4개 (2n=4)',
+ d:'분열을 준비하는 시기예요. 체세포 분열과 마찬가지로 <b>DNA가 한 번 복제</b>돼요.'},
+{n:'1분열 전기',b:rep(E(300,200,170,150),7),nuc:rep(N(300,200,78,.3),4),ch:ch((c,s)=>{const p=c<2?[-40,-35]:[40,35];return X(300+p[0]+(c%2?13:-13),200+p[1],c,s)}),sp:.35,pw:150,fc:rep(F(300,296),4),face:'dot',
+ d:'핵막이 사라지고, 모양과 크기가 같은 <b>상동 염색체끼리 짝</b>을 지어 <b>2가 염색체</b>를 만들어요.'},
+{n:'1분열 중기',b:rep(E(300,200,180,145),7),nuc:rep(N(300,200,78,0),4),ch:ch((c,s)=>X(300+(SI[c]?16:-16),200+(c<2?-50:50),c,s)),sp:1,pw:158,fc:rep(F(300,293),4),face:'dot',plate:'v',
+ d:'<b>2가 염색체</b>가 적도면에 나란히 늘어서요.'},
+{n:'1분열 후기',b:b7(E(240,200,150,135),E(360,200,150,135),E(300,200,60,128)),nuc:[N(150,200,40,0),N(150,200,40,0),N(450,200,40,0),N(450,200,40,0)],ch:ch((c,s)=>X(300+(SI[c]?110:-110),200+(c<2?-40:40),c,s,H,10)),sp:1,pw:185,fc:rep(F(300,290),4),face:'sq',
+ d:'<b>상동 염색체가 분리</b>되어 양극으로 이동해요. 염색 분체는 아직 붙어 있어요!'},
+{n:'1분열 말기',b:b7(E(165,200,132,140),E(435,200,132,140),E(300,200,135,30)),nuc:[N(150,200,55,.6),N(150,200,55,.6),N(450,200,55,.6),N(450,200,55,.6)],ch:ch((c,s)=>X(300+(SI[c]?150:-150)+(c<2?-16:16),200,c,s,H,9)),sp:.2,pw:230,fc:[F(165,290),F(165,290),F(435,290),F(435,290)],face:'sq',cnt:'2개',num:'2개 (n=2) — 절반!',
+ d:'세포질 분열이 일어나 딸세포 2개가 돼요. 상동 염색체가 나뉘었으니 <b>염색체 수가 절반</b>으로 줄어요.'},
+{n:'2분열 중기',b:b7(E(150,200,125,150),E(450,200,125,150),E(300,200,1,1)),nuc:[N(150,88,38,0),N(150,288,38,0),N(450,88,38,0),N(450,288,38,0)],ch:ch((c,s)=>X(cx(c)+(c<2?-28:28),200,c,s,0)),sp:1,pw:125,fc:[F(150,290),F(150,290),F(450,290),F(450,290)],face:'dot',mode:'v',plate:'h',
+ d:'<b>DNA 복제 없이</b> 바로 2분열이 시작돼요. 각 세포에서 염색체가 적도면에 늘어서요.'},
+{n:'2분열 후기',b:[E(150,160,115,120),E(150,240,115,120),E(450,160,115,120),E(450,240,115,120),E(300,200,1,1),E(150,200,115,110),E(450,200,115,110)],nuc:[N(150,88,38,0),N(150,288,38,0),N(450,88,38,0),N(450,288,38,0)],ch:ch((c,s)=>({x:cx(c)+(c<2?-28:28),y:200+(s?100:-100),ang:H,len:L[c],lw:10})),sp:1,pw:140,fc:[F(150,200),F(150,200),F(450,200),F(450,200)],face:'sq',mode:'v',
+ d:'<b>염색 분체가 분리</b>되어 양극으로 이동해요. 체세포 분열의 후기와 비슷하지요?'},
+{n:'분열 완료',b:[E(150,100,118,92),E(150,300,118,92),E(450,100,118,92),E(450,300,118,92),E(300,200,1,1),E(150,200,1,1),E(450,200,1,1)],nuc:[N(150,88,38,1),N(150,288,38,1),N(450,88,38,1),N(450,288,38,1)],ch:ch((c,s)=>({x:cx(c)+(c<2?-12:14),y:s?288:88,ang:A0[c],len:L[c]*.95,lw:5,wave:.8,a:.9})),sp:0,pw:140,fc:[F(150,150),F(150,350),F(450,150),F(450,350)],face:'hp',cnt:'4개',num:'2개 (n=2)',
+ d:'염색체 수가 모세포의 <b>절반(n)</b>인 딸세포 4개가 만들어졌어요. 이 세포들이 정자·난자 같은 <b>생식세포</b>가 돼요.'}];
+[MIT,MEI].forEach(S=>S.forEach((s,k)=>{if(k){s.cnt=s.cnt||S[k-1].cnt;s.num=s.num||S[k-1].num}}));
+
+const lerp=(a,b,t)=>typeof b=='number'?a+(b-a)*t:Array.isArray(b)?b.map((v,i)=>lerp(a[i],v,t)):Object.fromEntries(Object.entries(b).map(([k,v])=>[k,lerp(a[k],v,t)]));
+
+function Sim(id,ST,pole,miss){
+  const root=document.getElementById(id);
+  root.innerHTML=`<div class="grid"><div class="card"><div class="steps">${ST.map((s,k)=>`<button class="chip" data-k="${k}">${k+1}. ${s.n}</button>`).join('')}</div>
+  <div class="cw"><canvas></canvas></div>
+  <div class="ctl"><button class="pill ghost" data-a="first">↺ 처음</button><button class="pill ghost" data-a="prev">◀ 이전</button><button class="pill main" data-a="next">다음 ▶</button><button class="pill gold" data-a="play">자동 재생</button></div></div>
+  <div class="card info"><span class="badge"></span><h2></h2><p class="desc"></p>
+  <div class="stats"><div><small>세포 수</small><b class="s1"></b></div><div><small>세포 1개의 염색체 수</small><b class="s2"></b></div></div>
+  <div class="legend"><span><i style="background:var(--pink)"></i>어머니에게서 받은 염색체</span><span><i style="background:var(--blue)"></i>아버지에게서 받은 염색체</span><span>길이가 같은 분홍·파랑 한 쌍 = 상동 염색체</span></div></div></div>
+  <div class="card mission"><span class="badge">탐구 미션</span><ol>${miss.map(m=>`<li><span>${m[0]}</span><button class="pill ghost sm">정답 보기</button><p class="ans" hidden>${m[1]}</p></li>`).join('')}</ol></div>`;
+  const cv=root.querySelector('canvas'),g=cv.getContext('2d'),fr=s=>({b:s.b,nuc:s.nuc,ch:s.ch,sp:s.sp,pw:s.pw,fc:s.fc});
+  let i=0,cur=fr(ST[0]),from=cur,t0=0,anim=false,timer=null;
+  const $=q=>root.querySelector(q);
+  function ui(){const s=ST[i];$('.badge').textContent=`${i+1} / ${ST.length} 단계`;$('h2').textContent=s.n;$('.desc').innerHTML=s.d;$('.s1').textContent=s.cnt;$('.s2').textContent=s.num;
+    root.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k==i))}
+  function go(k){i=Math.max(0,Math.min(ST.length-1,k));from=cur;t0=performance.now();if(!anim){anim=true;requestAnimationFrame(tick)}ui()}
+  function tick(now){const t=Math.min(1,(now-t0)/950),e=t<.5?2*t*t:1-(-2*t+2)**2/2;cur=lerp(from,fr(ST[i]),e);draw();if(t<1)requestAnimationFrame(tick);else anim=false}
+  function stop(){clearInterval(timer);timer=null;$('[data-a=play]').textContent='자동 재생'}
+  root.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.k){stop();go(+b.dataset.k)}
+    const a=b.dataset.a;
+    if(a=='first'){stop();go(0)}if(a=='prev'){stop();go(i-1)}if(a=='next'){stop();go(i+1)}
+    if(a=='play'){if(timer){stop();return}if(i==ST.length-1)go(0);b.textContent='일시 정지';timer=setInterval(()=>{if(i>=ST.length-1)stop();else go(i+1)},2400)}
+    if(b.classList.contains('sm')){const p=b.nextElementSibling;p.hidden=!p.hidden;b.textContent=p.hidden?'정답 보기':'숨기기'}});
+  const ell=e=>{g.beginPath();g.ellipse(e.x,e.y,e.rx,e.ry,0,0,Math.PI*2)};
+  function face(x,y,t){g.fillStyle='rgba(238,135,150,.45)';[-21,21].forEach(d=>{g.beginPath();g.ellipse(x+d,y+6,7,4,0,0,7);g.fill()});
+    g.strokeStyle=g.fillStyle='#4A3A35';g.lineWidth=2.4;g.lineCap='round';
+    [-11,11].forEach((d,k)=>{g.beginPath();if(t=='dot'){g.arc(x+d,y,3.2,0,7);g.fill()}else if(t=='sq'){const m=k?-1:1;g.moveTo(x+d-4*m,y-4);g.lineTo(x+d+3*m,y);g.lineTo(x+d-4*m,y+4);g.stroke()}else{g.arc(x+d,y+3,4.5,Math.PI*1.15,Math.PI*1.85);g.stroke()}});
+    g.beginPath();g.arc(x,y+5,4,.15*Math.PI,.85*Math.PI);g.stroke()}
+  function draw(){
+    const W=cv.clientWidth,Hh=cv.clientHeight,d=devicePixelRatio||1;if(!W)return;
+    if(cv.width!=Math.round(W*d)){cv.width=Math.round(W*d);cv.height=Math.round(Hh*d)}
+    const k=W/600,st=ST[i];g.setTransform(k*d,0,0,k*d,0,0);g.clearRect(0,0,600,400);
+    const bs=cur.b.filter(e=>e.rx>3&&e.ry>3);
+    g.strokeStyle='#E39B7B';g.lineWidth=8;bs.forEach(e=>{ell(e);g.stroke()});
+    g.fillStyle='#FFF4E8';bs.forEach(e=>{ell(e);g.fill()});
+    cur.nuc.forEach(n=>{if(n.a<.03)return;g.globalAlpha=n.a;g.beginPath();g.arc(n.x,n.y,n.r,0,7);g.fillStyle='#FBE3D1';g.fill();g.setLineDash(n.a<.95?[6,6]:[]);g.strokeStyle='#D9967A';g.lineWidth=2.5;g.stroke();g.setLineDash([]);g.globalAlpha=1});
+    if(st.plate){g.globalAlpha=.8;g.strokeStyle='#C9A24A';g.lineWidth=2;g.setLineDash([5,6]);g.fillStyle='#A8842E';g.font='15px IsYun,sans-serif';g.beginPath();
+      if(st.plate=='v'){g.moveTo(300,72);g.lineTo(300,328);g.fillText('적도면',307,78)}else[150,450].forEach(x=>{g.moveTo(x-95,200);g.lineTo(x+95,200);g.fillText('적도면',x+40,192)});
+      g.stroke();g.setLineDash([]);g.globalAlpha=1}
+    if(cur.sp>.03){g.globalAlpha=cur.sp;g.strokeStyle='#C2AE93';g.lineWidth=1.4;const ps=new Map();
+      cur.ch.forEach(o=>{const p=pole(st.mode,o.c|0,o.s|0,cur.pw);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(o.x,o.y);g.stroke();ps.set(p.map(Math.round).join(),p)});
+      g.fillStyle='#C9A24A';ps.forEach(p=>{g.beginPath();g.arc(p[0],p[1],5.5,0,7);g.fill()});g.globalAlpha=1}
+    cur.ch.forEach(o=>{if(o.a<.03)return;g.globalAlpha=o.a;g.strokeStyle=COL[o.c|0];const dx=Math.cos(o.ang),dy=Math.sin(o.ang);g.beginPath();
+      for(let j=0;j<=24;j++){const t=j/24-.5,w=Math.sin(t*Math.PI*4)*o.wave*5,x=o.x+dx*t*o.len-dy*w,y=o.y+dy*t*o.len+dx*w;j?g.lineTo(x,y):g.moveTo(x,y)}
+      g.lineWidth=o.lw;g.lineCap=g.lineJoin='round';g.stroke();g.globalAlpha=1});
+    cur.ch.forEach(o=>{if(o.lw>8){g.fillStyle='#fff';g.beginPath();g.arc(o.x,o.y,2.6,0,7);g.fill()}});
+    const seen=new Set();cur.fc.forEach(f=>{const key=Math.round(f.x)+','+Math.round(f.y);if(seen.has(key))return;seen.add(key);face(f.x,f.y,st.face)});
+    g.fillStyle='rgba(90,75,65,.45)';g.font='12px IsYun,sans-serif';g.fillText('© Science Class by Teacher 노글라쓰',10,392)}
+  new ResizeObserver(draw).observe(cv);
+  ui();
+  return {draw};
+}
+
+const sims=[
+ Sim('p1',MIT,(m,c,s,pw)=>[300+(s?1:-1)*pw,200],[
+  ['염색체를 관찰하기 가장 좋은 단계는 어디일까요?','중기 — 염색체가 적도면에 한 줄로 늘어서 있어 모양과 수를 세기 좋아요.'],
+  ['분열 전 모세포와 분열 후 딸세포 1개의 염색체 수를 비교해 보세요.','둘 다 4개로 같아요. 체세포 분열은 염색체 수가 변하지 않아요.'],
+  ['분홍·파랑 염색체를 따라가 보세요. 두 딸세포는 같은 염색체를 가질까요?','네! 똑같이 복제된 염색 분체가 하나씩 나뉘어 들어가므로 두 딸세포의 유전 정보가 같아요.']]),
+ Sim('p2',MEI,(m,c,s,pw)=>m=='v'?[cx(c),200+(s?1:-1)*pw]:[300+(SI[c]?1:-1)*pw,200],[
+  ['상동 염색체가 분리되는 단계와 염색 분체가 분리되는 단계를 각각 찾아보세요.','상동 염색체 → 감수 1분열 후기 / 염색 분체 → 감수 2분열 후기'],
+  ['염색체 수가 절반으로 줄어드는 것은 몇 분열 때일까요?','감수 1분열 — 상동 염색체가 나뉘면서 세포 1개의 염색체가 4개 → 2개가 돼요.'],
+  ['완성된 딸세포 4개의 염색체를 살펴보세요. 체세포 분열 결과와 무엇이 다른가요?','딸세포마다 상동 염색체 중 하나씩만 가지고, 분홍·파랑이 섞인 조합이 생겨요. 체세포 분열은 모세포와 같은 세포 2개를 만들어요.']])];
+
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t==b));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=b.dataset.t);sims.forEach(s=>s.draw())});
+if(document.fonts)document.fonts.ready.then(()=>sims.forEach(s=>s.draw()));
+
+const Q=[
+['체세포 분열에서 염색체가 적도면에 늘어서 관찰하기 가장 좋은 시기는?',['전기','중기','후기','말기'],1,'중기에는 염색체가 적도면에 한 줄로 늘어서 있어 모양과 수를 관찰하기 가장 좋아요.'],
+['체세포 분열 후기에 일어나는 일은?',['핵막이 다시 생긴다','상동 염색체가 짝을 짓는다','염색 분체가 분리되어 양극으로 이동한다','DNA가 복제된다'],2,'후기에는 염색 분체가 나뉘어 방추사에 끌려 양극으로 이동해요.'],
+['2n=4인 세포가 체세포 분열을 하면 딸세포 1개의 염색체 수는?',['1개','2개','4개','8개'],2,'체세포 분열은 모세포와 염색체 수가 같은 딸세포 2개를 만들어요.'],
+['상동 염색체끼리 짝을 지어 2가 염색체를 만드는 시기는?',['체세포 분열 전기','감수 1분열 전기','감수 2분열 전기','감수 2분열 후기'],1,'2가 염색체는 감수 1분열 전기에만 나타나요.'],
+['감수 1분열 후기에 분리되는 것은?',['상동 염색체','염색 분체','핵막','세포판'],0,'감수 1분열에서는 상동 염색체가, 감수 2분열에서는 염색 분체가 분리돼요.'],
+['사람의 체세포 염색체 수는 46개(2n=46)이다. 정자 1개의 염색체 수는?',['92개','46개','23개','12개'],2,'감수 분열로 염색체 수가 절반이 되어 생식세포는 23개(n=23)를 가져요.'],
+['감수 분열에 대한 설명으로 옳은 것은?',['분열이 한 번만 일어난다','딸세포가 2개 만들어진다','감수 2분열 전에도 DNA가 복제된다','딸세포 4개가 만들어지고 염색체 수가 절반이 된다'],3,'DNA가 한 번 복제된 뒤 연속 두 번 분열하여 염색체 수가 절반인 딸세포 4개를 만들어요.'],
+['체세포 분열의 결과로 볼 수 있는 것은?',['정자와 난자가 만들어진다','어린 나무의 키가 자란다','염색체 수가 절반으로 줄어든다','2가 염색체가 만들어진다'],1,'체세포 분열로 세포 수가 늘어나 몸이 자라고(생장), 상처가 아물어요(재생).'],
+['식물 세포의 세포질 분열 방식으로 옳은 것은?',['세포막이 바깥에서 안쪽으로 오목하게 들어간다','세포 안쪽에서 바깥쪽으로 세포판이 만들어진다','핵막이 두 개로 갈라진다','방추사가 세포를 자른다'],1,'식물 세포는 세포벽이 있어 세포 중앙에서 바깥쪽으로 세포판이 생기며 나뉘어요. 오목하게 들어가는 것은 동물 세포예요.']];
+Q.push(
+['염색체를 구성하는 물질은?',['DNA와 단백질','지방과 탄수화물','물과 무기염류','녹말과 DNA'],0,'염색체는 유전 정보를 담은 DNA와 단백질로 이루어져 있어요.'],
+['사람의 체세포 1개에 들어 있는 염색체 수는?',['23개','44개','46개','92개'],2,'사람의 체세포에는 46개(23쌍)의 염색체가 있어요.'],
+['상동 염색체에 대한 설명으로 옳은 것은?',['하나의 염색체를 이루는 두 가닥','모양과 크기가 같은 한 쌍의 염색체','생식세포에만 있는 염색체','분열 후기에만 나타나는 염색체'],1,'상동 염색체는 부모에게서 하나씩 물려받은, 모양과 크기가 같은 염색체 쌍이에요.'],
+['체세포 분열 전기에 일어나는 일은?',['핵막이 사라지고 염색체가 나타난다','염색 분체가 분리된다','세포질이 나뉜다','DNA가 복제된다'],0,'전기에는 핵막이 사라지고 염색체가 굵고 짧게 뭉쳐 나타나요.'],
+['동물에서 감수 분열이 일어나는 곳은?',['위','정소와 난소','피부','근육'],1,'감수 분열은 생식세포를 만드는 생식 기관(정소, 난소)에서 일어나요.'],
+['생식세포의 염색체 수가 체세포의 절반인 까닭은?',['수정 후 자손의 염색체 수가 부모와 같게 유지되기 위해','생식세포의 크기가 작기 때문에','DNA가 복제되지 않기 때문에','세포 분열을 하지 않기 때문에'],0,'염색체 수가 절반인 정자와 난자가 수정하므로 자손의 염색체 수가 대대로 일정하게 유지돼요.'],
+['체세포 분열을 관찰하기에 가장 알맞은 식물의 부위는?',['양파 뿌리 끝','양파 비늘잎 표피','잎맥','꽃잎'],0,'뿌리 끝에는 생장점이 있어 체세포 분열이 활발하게 일어나요.']);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const qs=document.getElementById('qs'),score=document.getElementById('score');
+let cq=[];function renderQ(){cq=shuf(Q).slice(0,8);qs.innerHTML=cq.map((q,k)=>`<div class="card q" data-q="${k}"><span class="badge">문제 ${k+1}</span><p class="t">${q[0]}</p>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}<p class="exp" hidden></p></div>`).join('');upd()}
+function upd(){score.textContent=`맞힌 문제 ${qs.querySelectorAll('.opt.ok.pick').length} / ${cq.length}`}
+qs.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const card=b.closest('.q'),q=cq[card.dataset.q];if(card.dataset.done)return;card.dataset.done=1;
+  const j=+b.dataset.j;b.classList.add('pick',j==q[2]?'ok':'no');card.querySelectorAll('.opt')[q[2]].classList.add('ok');
+  const ex=card.querySelector('.exp');ex.hidden=false;ex.innerHTML=`<b>${j==q[2]?'정답이에요!':'아쉬워요.'}</b> ${q[3]}`;upd()});
+document.getElementById('qreset').onclick=renderQ;
+renderQ();
+
+/* 고등학교 탭 */
+const HS={mit:{ph:[
+ ['G1기',2,2,'2n','세포가 생장하는 시기예요. 세포 소기관이 늘어나고 세포가 커져요.',2,'G1'],
+ ['S기',2,4,'2n','<b>DNA가 복제</b>되어 DNA 상대량이 2배가 돼요. 핵상은 그대로 2n이에요.',2,'S'],
+ ['G2기',4,4,'2n','방추사를 만드는 단백질 등을 합성하며 분열을 준비해요.',1.5,'G2'],
+ ['전기',4,4,'2n','염색사가 응축되어 염색체가 되고, 핵막이 사라지며 방추사가 형성돼요.',1,'전'],
+ ['중기',4,4,'2n','염색체가 <b>적도판</b>에 배열돼요. 염색체가 가장 응축되어 <b>핵형 분석</b>에 이용해요.',1,'중'],
+ ['후기',4,4,'2n','동원체에 붙은 방추사가 짧아지며 <b>염색 분체가 분리</b>되어 양극으로 이동해요.',1,'후'],
+ ['말기·세포질 분열',4,2,'2n','핵막이 다시 생기고 세포질이 나뉘어 DNA 상대량이 절반이 돼요. 딸세포의 핵상은 모세포와 같은 <b>2n</b>이에요.',1.5,'말']],
+ sec:[['간기',0,3],['분열기 (M기)',3,7]]},
+ mei:{ph:[
+ ['G1기',2,2,'2n','세포가 생장하는 시기예요.',1.5,'G1'],
+ ['S기',2,4,'2n','<b>DNA가 복제</b>되어 DNA 상대량이 2배가 돼요.',1.5,'S'],
+ ['G2기',4,4,'2n','분열을 준비해요.',1,'G2'],
+ ['감수 1분열 전기',4,4,'2n','상동 염색체가 접합하여 <b>2가 염색체</b>를 형성해요. 이때 상동 염색체 사이에서 <b>교차</b>가 일어나기도 해요.',1,'전Ⅰ'],
+ ['감수 1분열 중기',4,4,'2n','2가 염색체가 적도판에 배열돼요.',1,'중Ⅰ'],
+ ['감수 1분열 후기',4,4,'2n','<b>상동 염색체가 분리</b>되어 양극으로 이동해요.',1,'후Ⅰ'],
+ ['감수 1분열 말기',4,2,'2n → n','세포질이 나뉘어 딸세포 2개가 돼요. 상동 염색체가 나뉘었으므로 <b>핵상이 2n → n</b>으로 바뀌어요.',1,'말Ⅰ'],
+ ['감수 2분열 전기·중기',2,2,'n','<b>간기(S기) 없이</b> 바로 분열해요. 염색체가 적도판에 배열돼요.',1.3,'전·중Ⅱ'],
+ ['감수 2분열 후기',2,2,'n','<b>염색 분체가 분리</b>되어 양극으로 이동해요. 핵상은 n으로 그대로예요.',1,'후Ⅱ'],
+ ['감수 2분열 말기',2,1,'n','핵상이 n이고 DNA 상대량이 1인 <b>딸세포 4개</b>가 만들어져요.',1,'말Ⅱ']],
+ sec:[['간기',0,3],['감수 1분열',3,7],['감수 2분열',7,10]]}};
+let gm='mit',gi=0;const gsvg=document.getElementById('gsvg'),gst=document.getElementById('gsteps'),$i=id=>document.getElementById(id);
+function gdraw(){const ph=HS[gm].ph,W=gsvg.clientWidth,Hh=gsvg.clientHeight;if(!W)return;
+  const l=34,r=W-10,t=34,b=Hh-30,tot=ph.reduce((a,p)=>a+p[5],0),Y=v=>b-(b-t)*v/4;let acc=0;
+  const xs=ph.map(p=>{const a=acc;acc+=p[5];return[l+(r-l)*a/tot,l+(r-l)*acc/tot]});
+  let s=`<rect x="${xs[gi][0]}" y="${t-6}" width="${xs[gi][1]-xs[gi][0]}" height="${b-t+6}" rx="6" fill="#E4EEE8"/>`;
+  [0,1,2,3,4].forEach(v=>s+=`<line x1="${l}" x2="${r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EFE7DD"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end" font-size="13" fill="#7C7068">${v}</text>`);
+  HS[gm].sec.forEach(([n,a,z])=>{const x0=xs[a][0],x1=xs[z-1][1];s+=`<line x1="${x0}" x2="${x0}" y1="${t-6}" y2="${b}" stroke="#D9CDBE" stroke-dasharray="4 4"/><text x="${(x0+x1)/2}" y="${t-12}" text-anchor="middle" font-size="14" fill="#2F6B5B">${n}</text>`});
+  let d=`M${xs[0][0]},${Y(ph[0][1])}`;ph.forEach((p,k)=>{const x1=xs[k][1];d+=p[0]=='S기'?`L${x1},${Y(p[2])}`:`L${x1},${Y(p[1])}L${x1},${Y(p[2])}`});
+  s+=`<path d="${d}" fill="none" stroke="#C9A24A" stroke-width="3.5" stroke-linejoin="round"/>`;
+  ph.forEach((p,k)=>s+=`<text x="${(xs[k][0]+xs[k][1])/2}" y="${b+20}" text-anchor="middle" font-size="12" fill="${k==gi?'#2F6B5B':'#7C7068'}">${p[6]}</text><rect data-k="${k}" x="${xs[k][0]}" y="${t-6}" width="${xs[k][1]-xs[k][0]}" height="${b-t+30}" fill="transparent" style="cursor:pointer"/>`);
+  gsvg.innerHTML=s}
+function gui(){const ph=HS[gm].ph,p=ph[gi];$i('gb').textContent=`${gm=='mit'?'체세포 분열':'감수 분열'} · ${gi+1} / ${ph.length}`;$i('gh').textContent=p[0];$i('gd').innerHTML=p[4];
+  $i('g1').textContent=p[3];$i('g2').textContent=p[1]==p[2]?p[1]:`${p[1]} → ${p[2]}`;gst.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k==gi));gdraw()}
+function gset(){gst.innerHTML=HS[gm].ph.map((p,k)=>`<button class="chip" data-k="${k}">${p[0]}</button>`).join('');gui()}
+$i('gmode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;gm=b.dataset.m;gi=0;$i('gmode').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b));gset()});
+gst.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){gi=+b.dataset.k;gui()}});
+gsvg.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){gi=+b.dataset.k;gui()}});
+new ResizeObserver(gdraw).observe(gsvg);gset();
+
+const HQ=[
+['DNA 복제가 일어나는 시기는?',['G1기','S기','G2기','M기'],1,'S기에 DNA가 복제되어 DNA 상대량이 2배가 돼요.'],
+['사람의 체세포(2n=46)가 G2기일 때, 세포 1개에 들어 있는 염색 분체 수는?',['23개','46개','92개','184개'],2,'S기에 복제되어 염색체 46개가 각각 염색 분체 2개로 이루어지므로 92개예요.'],
+['G1기 세포의 DNA 상대량이 2일 때, 감수 1분열 전후의 변화로 옳은 것은?',['핵상 2n→2n, DNA 4→2','핵상 2n→n, DNA 4→2','핵상 n→n, DNA 2→1','핵상 2n→n, DNA 2→1'],1,'감수 1분열에서 상동 염색체가 분리되어 핵상이 2n→n, DNA 상대량이 4→2가 돼요.'],
+['핵형 분석에 가장 적합한 시기와 그 까닭으로 옳은 것은?',['간기 – 핵막이 뚜렷해서','중기 – 염색체가 가장 응축되어 적도판에 배열되어서','후기 – 염색 분체가 분리되어서','말기 – 핵이 2개라서'],1,'분열기 중기의 염색체는 가장 응축되어 있어 모양과 크기를 관찰하기 좋아요.'],
+['감수 2분열에 대한 설명으로 옳은 것은?',['분열 전에 DNA가 복제된다','2가 염색체가 형성된다','염색 분체가 분리된다','핵상이 2n에서 n으로 바뀐다'],2,'감수 2분열은 DNA 복제 없이 일어나며, 염색 분체가 분리되고 핵상은 n으로 유지돼요.'],
+['감수 1분열에서 염색체 비분리가 일어났을 때, 생식세포 4개의 염색체 수로 옳은 것은? (정상 = n)',['n, n, n+1, n−1','n+1, n+1, n−1, n−1','n, n, n, n','n+1, n+1, n, n'],1,'상동 염색체가 함께 한쪽으로 이동하므로 생식세포 4개가 모두 비정상이 돼요.'],
+['감수 2분열에서 한 세포만 비분리가 일어났을 때, 정상 생식세포의 수는?',['0개','1개','2개','4개'],2,'비분리가 일어나지 않은 쪽 세포에서 정상 생식세포(n) 2개가 만들어져요.'],
+['핵형이 45, X인 사람에게 나타나는 유전병은?',['다운 증후군','클라인펠터 증후군','터너 증후군','에드워드 증후군'],2,'터너 증후군은 성염색체 X가 1개뿐이어서 염색체 수가 45개예요.']];
+HQ.push(
+['DNA가 히스톤 단백질을 감고 있는, 염색사의 기본 단위는?',['뉴클레오솜','동원체','중심체','방추사'],0,'DNA가 히스톤을 감은 뉴클레오솜이 모여 염색사를 이루어요.'],
+['체세포 분열로 만들어진 딸세포의 핵상과 DNA 상대량은? (G1기 DNA 상대량 = 2)',['2n, 2','n, 1','2n, 4','n, 2'],0,'체세포 분열 결과 딸세포는 모세포(G1기)와 같은 핵상 2n, DNA 상대량 2를 가져요.'],
+['하나의 염색체를 이루는 두 염색 분체에 대한 설명으로 옳은 것은?',['유전 정보가 서로 같다','부모에게서 하나씩 물려받았다','감수 1분열에서 분리된다','각각 핵상이 n이다'],0,'두 염색 분체는 S기에 DNA가 복제되어 만들어졌으므로 유전 정보가 같아요.'],
+['클라인펠터 증후군의 핵형은?',['45, X','47, XXY','47, XX, +21','47, XY, +18'],1,'클라인펠터 증후군은 성염색체가 XXY인 남자로, 염색체 수가 47개예요.'],
+['감수 1분열 중기 세포(2n=4)에 들어 있는 염색 분체 수는?',['2개','4개','8개','16개'],2,'염색체 4개가 각각 2개의 염색 분체로 되어 있어 8개예요.'],
+['다운 증후군의 원인으로 옳은 것은?',['21번 염색체가 3개','성염색체 X가 1개','성염색체가 XXY','18번 염색체가 1개'],0,'다운 증후군은 21번 상염색체가 3개(47, +21)인 경우예요.']);
+const hqs=$i('hqs'),hsc=$i('hscore');let hq=[];
+function hupd(){hsc.textContent=`고등 확인 문제 ${hqs.querySelectorAll('.opt.ok.pick').length} / ${hq.length}`}
+function hrender(){hq=shuf(HQ).slice(0,8);hqs.innerHTML=hq.map((q,k)=>`<div class="card q" data-q="${k}"><span class="badge">문제 ${k+1}</span><p class="t">${q[0]}</p>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}<p class="exp" hidden></p></div>`).join('');hupd()}
+hqs.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const card=b.closest('.q'),q=hq[card.dataset.q];if(card.dataset.done)return;card.dataset.done=1;
+  const j=+b.dataset.j;b.classList.add('pick',j==q[2]?'ok':'no');card.querySelectorAll('.opt')[q[2]].classList.add('ok');
+  const ex=card.querySelector('.exp');ex.hidden=false;ex.innerHTML=`<b>${j==q[2]?'정답이에요!':'아쉬워요.'}</b> ${q[3]}`;hupd()});
+$i('hreset').onclick=hrender;hrender();
+
+/* 염색체 비분리 */
+const ND={
+ no:{t:'정상 감수 분열',r1:[['P2','B2']],r2:[['P1'],['P1'],['B1'],['B1']],r1b:[['P2'],['B2']],bad:null,ok:'4개 (n)',ng:'없음',
+  d:'감수 1분열에서 상동 염색체가, 감수 2분열에서 염색 분체가 정상적으로 분리되어 염색체 수가 <b>n</b>인 생식세포 4개가 만들어져요.'},
+ m1:{t:'감수 1분열 비분리',r1b:[['P2','B2'],[]],r2:[['P1','B1'],['P1','B1'],[],[]],bad:[0,0],ok:'없음',ng:'4개 (n+1 2개, n−1 2개)',
+  d:'감수 1분열에서 <b>상동 염색체가 분리되지 않고</b> 한쪽으로 함께 이동했어요. 그 결과 생식세포 4개가 <b>모두 비정상</b>이에요.'},
+ m2:{t:'감수 2분열 비분리',r1b:[['P2'],['B2']],r2:[['P1'],['P1'],['B1','B1'],[]],bad:[1,1],ok:'2개 (n)',ng:'2개 (n+1, n−1)',
+  d:'감수 1분열은 정상이지만, 감수 2분열에서 한 세포의 <b>염색 분체가 분리되지 않았어요</b>. 정상 생식세포 2개와 비정상 생식세포 2개가 만들어져요.'}};
+const NP=[[[300,54]],[[190,154],[410,154]],[[90,268],[230,268],[370,268],[510,268]]],NR=[40,38,34];
+const crm=(x,y,k)=>{const c=k[0]=='P'?PINK:BLUE;return k[1]=='2'?`<g stroke="${c}" stroke-width="8" stroke-linecap="round"><line x1="${x-7}" y1="${y-15}" x2="${x+7}" y2="${y+15}"/><line x1="${x+7}" y1="${y-15}" x2="${x-7}" y2="${y+15}"/></g><circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`:`<line x1="${x}" y1="${y-14}" x2="${x}" y2="${y+14}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`};
+let nm='no';
+function nd(){const m=ND[nm],rows=[[['P2','B2']],m.r1b,m.r2];let s='';
+  NP[0].forEach(([x,y])=>NP[1].forEach(([x2,y2])=>s+=`<line x1="${x}" y1="${y+NR[0]}" x2="${x2}" y2="${y2-NR[1]}" stroke="#D9CDBE" stroke-width="2"/>`));
+  NP[1].forEach(([x,y],i)=>[NP[2][2*i],NP[2][2*i+1]].forEach(([x2,y2])=>s+=`<line x1="${x}" y1="${y+NR[1]}" x2="${x2}" y2="${y2-NR[2]}" stroke="#D9CDBE" stroke-width="2"/>`));
+  s+=`<text x="300" y="112" text-anchor="middle" font-size="14" fill="#2F6B5B">감수 1분열</text><text x="300" y="214" text-anchor="middle" font-size="14" fill="#2F6B5B">감수 2분열</text>`;
+  rows.forEach((row,r)=>row.forEach((cs,i)=>{const[x,y]=NP[r][i];s+=`<circle cx="${x}" cy="${y}" r="${NR[r]}" fill="#FFF4E8" stroke="#E39B7B" stroke-width="4"/>`;
+    cs.forEach((k,j)=>s+=crm(x+(j-(cs.length-1)/2)*22,y,k));
+    if(r==2){const n=cs.length,lb=n==1?'n':n==2?'n+1':'n−1',bad=n!=1;s+=`<text x="${x}" y="${y+NR[2]+22}" text-anchor="middle" font-size="16" fill="${bad?'#C9506A':'#2F6B5B'}">${lb}</text>`}}));
+  if(m.bad){const[r,i]=m.bad,[x,y]=NP[r][i];s+=`<circle cx="${x}" cy="${y}" r="${NR[r]+8}" fill="none" stroke="#D95C6E" stroke-width="2.5" stroke-dasharray="6 5"/><text x="${x+NR[r]+14}" y="${y+5}" font-size="16" fill="#C9506A">비분리!</text>`}
+  $i('ndsvg').innerHTML=s;$i('ndb').textContent='결과 비교';$i('ndh').textContent=m.t;$i('ndd').innerHTML=m.d;$i('nd1').textContent=m.ok;$i('nd2').textContent=m.ng}
+$i('ndmode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;nm=b.dataset.m;$i('ndmode').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b));nd()});
+nd();
+
+/* 중학교·고등학교 전환 */
+document.querySelector('.lv').addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b)return;const l=b.dataset.l;
+  document.querySelectorAll('.lvb').forEach(x=>x.classList.toggle('on',x==b));
+  document.querySelectorAll('.tab').forEach(t=>t.hidden=t.dataset.l!=l);
+  $i('lvtag').textContent=l=='m'?'중3 과학 · 생식과 유전':'고등 생명과학 · 세포 분열과 유전';
+  document.querySelector(`.tab[data-l="${l}"]`).click()});
+}
+</script>
+<!--mfix--><style>@media(max-width:700px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}#tabs button{white-space:nowrap;font-size:14.5px;padding:8px 6px}.tools{left:10px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:13px;padding:5px 8px;white-space:nowrap}}</style><!--/mfix-->
+<a href="../#life-science" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body></html>
