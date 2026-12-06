@@ -11,5 +11,6 @@
   {"id": "organ-systems", "artifact": "https://claude.ai/artifact/3q2BZp8zjgQGDpZhDynjQE", "file": "life-science/organ-systems.html", "back": "../#life-science", "extra": ["organ-anatomy.json", "organ-anatomy.b64.txt"]},
   {"id": "forces", "artifact": "https://claude.ai/artifact/LyrBASjGLc9iU42Pt1SDbP", "file": "physics/forces.html", "back": "../#physics"},
   {"id": "ohm", "artifact": "https://claude.ai/artifact/4GEPzDFz7rAU56MsHqndW6", "file": "physics/ohm.html", "back": "../#physics"},
-  {"id": "induction", "artifact": "https://claude.ai/artifact/MQB54nwvBqP4kUnxgNFzYT", "file": "physics/induction.html", "back": "../#physics"}
+  {"id": "induction", "artifact": "https://claude.ai/artifact/MQB54nwvBqP4kUnxgNFzYT", "file": "physics/induction.html", "back": "../#physics"},
+  {"id": "energy", "artifact": "https://claude.ai/artifact/1ZyBaXCqgTH7kxNrmSET5o", "file": "physics/energy.html", "back": "../#physics"}
 ]

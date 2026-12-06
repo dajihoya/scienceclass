@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에너지 놀이공원</title>
+<style>
+/* VOICE: 귀엽지만 세련된 수업용 실험실 / IDEA: 놀이공원 에너지 실험장 / PICTURE: 추·수레·롤러코스터 캔버스
+   COLOUR: 민트 단색 바탕, 딥 틸 주제색, 위치에너지 파랑·운동에너지 코랄·합 금색 / TYPE: 이서윤체 / LAYOUT: 왼쪽 위 제목, 오른쪽 위 알약 탭 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{color-scheme:light;--bg:#E8F1EE;--ink:#2B3B3A;--sub:#5E706D;--theme:#2F6F68;--soft:#D7E8E3;--line:#CFDDD9;--gold:#C9A24B;--ep:#4F86C6;--ek:#E27D60;--tot:#C9A24B;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun',system-ui,sans-serif;overflow-x:clip}
+button,input{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.tag{display:inline-block;background:var(--theme);color:#fff;border-radius:999px;padding:3px 14px;font-size:14px}
+h1{margin:8px 0 2px;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--theme)}
+.sub{margin:0;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:9px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.tab.on{background:var(--theme);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.grid2{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:19px}
+.badge{background:var(--gold);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#F5F9F7}
+.ctl{margin-bottom:12px}.ctl label{display:flex;justify-content:space-between}.ctl b{color:var(--theme)}
+input[type=range]{width:100%;accent-color:var(--theme);height:30px}
+.fm{background:var(--soft);border-radius:14px;padding:10px 12px;margin:6px 0 12px}
+.fm .calc{font-size:20px;color:var(--theme);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:8px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.pill.main{background:var(--theme);color:#fff}
+.pill:disabled{opacity:.45}
+.bar{display:grid;grid-template-columns:6.2em minmax(0,1fr) 5.4em;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+.trk{height:16px;background:#EEF2F1;border-radius:999px;overflow:hidden}.trk i{display:block;height:100%;width:0;border-radius:999px}
+.bar em{font-style:normal;text-align:right;white-space:nowrap}
+.ro{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--sub);font-size:15px;margin-bottom:6px}.ro b{color:var(--ink)}
+.msg{font-size:15px;color:var(--theme);min-height:1.5em}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--sub);font-weight:normal}
+.scroll{overflow-x:auto}
+.mi{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.mi summary{cursor:pointer;list-style:none}.mi summary::-webkit-details-marker{display:none}
+.mi summary span{color:var(--gold)}.mi p{margin:8px 0 0;color:var(--theme)}
+.q{margin-bottom:14px}.qh{display:flex;gap:8px;align-items:flex-start;font-size:18px;margin-bottom:10px}
+.opts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16px;cursor:pointer;min-height:44px;color:var(--ink)}
+.opt.right{border-color:#5BA57A;background:#EAF6EE}.opt.wrong{border-color:var(--ek);background:#FCEDE8}
+.exp{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--theme)}
+.score{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <span class="tag">중3 과학 · 운동과 에너지</span>
+    <h1>에너지 놀이공원</h1>
+    <p class="sub">위치에너지와 운동에너지를 직접 실험하고, 역학적 에너지 전환과 보존을 확인해 봐요</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-t="0">① 위치에너지</button>
+    <button class="tab" data-t="1">② 운동에너지</button>
+    <button class="tab" data-t="2">③ 에너지 전환</button>
+    <button class="tab" data-t="3">④ 확인 퀴즈</button>
+  </nav>
+</header>
+
+<!-- ① 위치에너지 -->
+<section class="panel on" id="p0">
+ <div class="grid">
+  <div class="card"><div class="ch"><span class="badge">실험 ①</span>추를 떨어뜨려 말뚝 박기</div><canvas id="c0"></canvas></div>
+  <div class="card">
+   <div class="ctl"><label>추의 질량 <span><b id="m0v">2</b> kg</span></label><input type="range" id="m0" min="1" max="5" step="1" value="2"></div>
+   <div class="ctl"><label>떨어뜨리는 높이 <span><b id="h0v">3</b> m</span></label><input type="range" id="h0" min="1" max="5" step="0.5" value="3"></div>
+   <div class="fm">위치에너지(J) = 9.8 × 질량(kg) × 높이(m)<div class="calc" id="calc0"></div></div>
+   <div class="btns"><button class="pill main" id="go0">▶ 떨어뜨리기</button><button class="pill" id="rs0">↺ 처음으로</button></div>
+   <div class="ro"><span>현재 높이 <b id="r0h">3.0 m</b></span><span>속력 <b id="r0v">0.0 m/s</b></span></div>
+   <div id="b0"></div>
+   <div class="msg" id="msg0"></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">기록</span>실험 결과 <button class="pill" style="margin-left:auto;padding:4px 14px;min-height:36px;font-size:15px" data-clr="t0">지우기</button></div>
+   <div class="scroll"><table><thead><tr><th>회</th><th>질량</th><th>높이</th><th>위치에너지</th><th>박힌 깊이</th></tr></thead><tbody id="t0"></tbody></table></div>
+   <p class="sub" style="font-size:14px;margin:8px 0 0">박힌 깊이는 위치에너지에 비례하도록 만든 모의값이에요.</p></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 높이는 그대로, 질량을 1 kg → 2 kg → 4 kg으로 바꾸면 위치에너지는?</summary><p>질량이 2배, 4배가 되면 위치에너지도 2배, 4배가 돼요. 위치에너지는 질량에 비례해요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 질량은 그대로, 높이를 2배로 하면 말뚝이 박히는 깊이는?</summary><p>위치에너지가 2배가 되어 말뚝도 2배 깊이 박혀요. 위치에너지는 높이에 비례해요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 추가 떨어지는 동안 두 에너지 막대는 어떻게 변할까요?</summary><p>위치에너지는 줄고 운동에너지는 늘어나요. 공기 저항을 무시하면 둘의 합(역학적 에너지)은 일정해요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ② 운동에너지 -->
+<section class="panel" id="p1">
+ <div class="grid">
+  <div class="card"><div class="ch"><span class="badge">실험 ②</span>수레로 나무 도막 밀기</div><canvas id="c1"></canvas></div>
+  <div class="card">
+   <div class="ctl"><label>수레의 질량 <span><b id="m1v">2</b> kg</span></label><input type="range" id="m1" min="1" max="4" step="1" value="2"></div>
+   <div class="ctl"><label>수레의 속력 <span><b id="v1v">2</b> m/s</span></label><input type="range" id="v1" min="1" max="5" step="1" value="2"></div>
+   <div class="fm">운동에너지(J) = ½ × 질량(kg) × 속력²(m/s)²<div class="calc" id="calc1"></div></div>
+   <div class="btns"><button class="pill main" id="go1">▶ 출발</button><button class="pill" id="rs1">↺ 처음으로</button></div>
+   <div id="b1"></div>
+   <div class="msg" id="msg1"></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">기록</span>실험 결과 <button class="pill" style="margin-left:auto;padding:4px 14px;min-height:36px;font-size:15px" data-clr="t1">지우기</button></div>
+   <div class="scroll"><table><thead><tr><th>회</th><th>질량</th><th>속력</th><th>운동에너지</th><th>밀린 거리</th></tr></thead><tbody id="t1"></tbody></table></div>
+   <p class="sub" style="font-size:14px;margin:8px 0 0">밀린 거리는 운동에너지에 비례하도록 만든 모의값이에요.</p></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 속력은 그대로, 질량을 2배로 하면 운동에너지는?</summary><p>운동에너지도 2배가 돼요. 운동에너지는 질량에 비례해요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 질량은 그대로, 속력을 1 → 2 → 3 m/s로 바꾸면?</summary><p>운동에너지가 1배 → 4배 → 9배가 돼요. 운동에너지는 속력의 제곱에 비례해요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 질량 2배와 속력 2배 중 나무 도막을 더 멀리 미는 쪽은?</summary><p>속력 2배예요. 질량 2배는 2배, 속력 2배는 4배로 운동에너지가 커지거든요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ③ 에너지 전환 -->
+<section class="panel" id="p2">
+ <div class="grid">
+  <div class="card"><div class="ch"><span class="badge">실험 ③</span>롤러코스터 레일 위의 공</div><canvas id="c2"></canvas></div>
+  <div class="card">
+   <div class="ctl"><label>공의 질량 <span><b id="m2v">1</b> kg</span></label><input type="range" id="m2" min="1" max="3" step="1" value="1"></div>
+   <div class="ctl"><label>출발 높이 <span><b id="h2v">6</b> m</span></label><input type="range" id="h2" min="2" max="8" step="1" value="6"></div>
+   <div class="fm">역학적 에너지 = 위치에너지 + 운동에너지<div class="calc" id="calc2"></div></div>
+   <div class="btns"><button class="pill main" id="go2">▶ 출발</button><button class="pill" id="rs2">↺ 처음으로</button><button class="pill" id="rec2">✎ 기록하기</button></div>
+   <div class="ro"><span>현재 높이 <b id="r2h">6.0 m</b></span><span>속력 <b id="r2v">0.0 m/s</b></span></div>
+   <div id="b2"></div>
+   <div class="msg">공기 저항과 마찰은 무시해요.</div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">기록</span>여러 지점의 에너지 <button class="pill" style="margin-left:auto;padding:4px 14px;min-height:36px;font-size:15px" data-clr="t2">지우기</button></div>
+   <div class="scroll"><table><thead><tr><th>높이</th><th>속력</th><th>위치에너지</th><th>운동에너지</th><th>합</th></tr></thead><tbody id="t2"></tbody></table></div></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 공의 속력이 가장 빠른 곳은 어디일까요?</summary><p>가장 낮은 곳(B)이에요. 위치에너지가 가장 작고, 그만큼 운동에너지가 가장 커요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 공은 반대쪽에서 어느 높이까지 올라갈까요?</summary><p>처음 높이까지 올라가요. 역학적 에너지가 보존되기 때문이에요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 움직이는 동안 '기록하기'를 여러 번 눌러 합을 비교해 보세요.</summary><p>어느 지점에서든 위치에너지 + 운동에너지의 합이 같아요. 이것이 역학적 에너지 보존이에요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ④ 확인 퀴즈 -->
+<section class="panel" id="p3">
+ <div class="card score"><div class="ch" style="margin:0"><span class="badge">확인 퀴즈</span>맞힌 문제 <b id="sc" style="color:var(--theme)">0</b> / <span id="sn"></span></div><button class="pill" id="qr">↺ 새 문제 풀기</button></div>
+ <div id="quiz"></div>
+</section>
+</div>
+
+<script>
+{
+const g=9.8, W=720, H=420;
+const $=id=>document.getElementById(id);
+const f1=n=>(Math.round(n*10)/10).toFixed(1);
+function cv(id,h){const c=$(id),d=Math.min(window.devicePixelRatio||1,2);c.width=W*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function face(x,cx,cy,s){x.fillStyle='#33403f';[-1,1].forEach(k=>{x.beginPath();x.arc(cx+k*s*.35,cy,s*.09,0,7);x.fill()});
+ x.strokeStyle='#33403f';x.lineWidth=Math.max(1.5,s*.07);x.beginPath();x.arc(cx,cy+s*.08,s*.2,.2*Math.PI,.8*Math.PI);x.stroke();
+ x.fillStyle='rgba(240,130,130,.45)';[-1,1].forEach(k=>{x.beginPath();x.arc(cx+k*s*.62,cy+s*.2,s*.13,0,7);x.fill()})}
+function bars(el,rows){el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="trk"><i style="background:${r[1]}"></i></div><em>0 J</em></div>`).join('')}
+function setB(el,vals,max){[...el.children].forEach((b,i)=>{b.querySelector('i').style.width=(max>0?Math.min(100,vals[i]/max*100):0)+'%';b.querySelector('em').textContent=f1(vals[i])+' J'})}
+function addRow(id,cells){const t=$(id);t.insertAdjacentHTML('beforeend','<tr>'+cells.map(c=>`<td>${c}</td>`).join('')+'</tr>');while(t.rows.length>8)t.deleteRow(0)}
+document.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{$(b.dataset.clr).innerHTML='';if(b.dataset.clr==='t0')n0=0;if(b.dataset.clr==='t1')n1=0});
+
+/* ---------- ① 위치에너지 ---------- */
+const x0=cv('c0',H), G0=360, ST=320, PX=50;
+const s0={m:2,h:3,y:3,v:0,t:0,ph:'ready',sink:0,ht:0}; let n0=0;
+bars($('b0'),[['위치에너지','var(--ep)'],['운동에너지','var(--ek)'],['역학적 에너지','var(--tot)']]);
+function reset0(){s0.m=+$('m0').value;s0.h=+$('h0').value;$('m0v').textContent=s0.m;$('h0v').textContent=s0.h;Object.assign(s0,{y:s0.h,v:0,t:0,ph:'ready',sink:0,ht:0});
+ $('calc0').textContent=`9.8 × ${s0.m} × ${s0.h} = ${f1(g*s0.m*s0.h)} J`;$('msg0').textContent='';$('go0').disabled=false}
+function draw0(){const x=x0;x.clearRect(0,0,W,H);
+ x.fillStyle='#EADFC8';x.fillRect(0,G0,W,H-G0);x.fillStyle='#9CC5A1';x.fillRect(0,G0-4,W,8);
+ x.fillStyle='rgba(150,120,80,.25)';for(let i=0;i<24;i++){x.beginPath();x.arc((i*97)%W,G0+20+(i*37)%50,3,0,7);x.fill()}
+ // 자
+ x.strokeStyle='#8FA7A2';x.lineWidth=2;x.beginPath();x.moveTo(200,ST);x.lineTo(200,ST-5*PX);x.stroke();
+ x.fillStyle='#5E706D';x.font='15px IsYun, sans-serif';x.textAlign='right';x.textBaseline='middle';
+ for(let i=0;i<=10;i++){const yy=ST-i*.5*PX;x.beginPath();x.moveTo(200,yy);x.lineTo(i%2?192:186,yy);x.stroke();if(i%2===0)x.fillText(i/2+' m',180,yy)}
+ // 말뚝
+ const top=ST+s0.sink;x.fillStyle='#C89F6B';x.fillRect(338,top,44,100);x.beginPath();x.moveTo(338,top+100);x.lineTo(382,top+100);x.lineTo(360,top+128);x.closePath();x.fill();
+ x.strokeStyle='rgba(120,80,40,.35)';x.lineWidth=2;for(let i=1;i<4;i++){x.beginPath();x.moveTo(338,top+i*25);x.lineTo(382,top+i*25);x.stroke()}
+ x.fillStyle='#B48A57';x.fillRect(334,top-6,52,8);
+ // 처음 높이 점선
+ const sy=ST-s0.h*PX;x.setLineDash([6,6]);x.strokeStyle='#C9A24B';x.beginPath();x.moveTo(200,sy);x.lineTo(500,sy);x.stroke();x.setLineDash([]);
+ x.fillStyle='#A98530';x.textAlign='left';x.fillText('처음 높이 '+s0.h+' m',520,sy);
+ // 추
+ const w=44+s0.m*8,h=34+s0.m*5,bot=(s0.ph==='hit'||s0.ph==='done')?top-6:ST-6-s0.y*PX;
+ x.strokeStyle='#7B8A96';x.lineWidth=4;x.beginPath();x.arc(360,bot-h-6,8,Math.PI,0);x.stroke();
+ rr(x,360-w/2,bot-h,w,h,12);x.fillStyle='#8FA3B3';x.fill();x.fillStyle='rgba(255,255,255,.35)';rr(x,360-w/2+5,bot-h+4,w-10,6,3);x.fill();
+ face(x,360,bot-h*.62,Math.min(26,h*.5));x.fillStyle='#fff';x.textAlign='center';x.font='14px IsYun, sans-serif';x.fillText(s0.m+' kg',360,bot-9);
+ if(s0.ph==='hit'||s0.ph==='done'){x.fillStyle='#E27D60';x.font='18px IsYun, sans-serif';x.fillText('쿵!',430,top-30)}
+ const Ep=g*s0.m*s0.y,Ek=.5*s0.m*s0.v*s0.v;$('r0h').textContent=f1(s0.y)+' m';$('r0v').textContent=f1(s0.v)+' m/s';setB($('b0'),[Ep,Ek,Ep+Ek],g*s0.m*s0.h)}
+function up0(dt){if(s0.ph==='fall'){s0.t+=dt*.6;s0.y=s0.h-.5*g*s0.t*s0.t;s0.v=g*s0.t;if(s0.y<=0){s0.y=0;s0.v=Math.sqrt(2*g*s0.h);s0.ph='hit';s0.ht=0}}
+ else if(s0.ph==='hit'){s0.ht+=dt;const cm=g*s0.m*s0.h*.04;s0.sink=cm*4*Math.min(1,s0.ht/.25);
+  if(s0.ht>=.25){s0.ph='done';n0++;addRow('t0',[n0,s0.m+' kg',s0.h+' m',f1(g*s0.m*s0.h)+' J',f1(cm)+' cm']);$('msg0').textContent='땅에 닿기 직전 위치에너지가 모두 운동에너지로 바뀌었고, 이 에너지로 말뚝을 박았어요!'}}}
+$('go0').onclick=()=>{if(s0.ph!=='ready')reset0();s0.ph='fall';$('go0').disabled=true};$('rs0').onclick=reset0;
+['m0','h0'].forEach(i=>$(i).oninput=reset0);
+
+/* ---------- ② 운동에너지 ---------- */
+const H1=340,x1=cv('c1',H1),G1=250,BX=340;
+const s1={m:2,v:2,cx:30,bx:BX,ph:'ready',pt:0}; let n1=0;
+bars($('b1'),[['운동에너지','var(--ek)']]);
+const ek1=()=>.5*s1.m*s1.v*s1.v;
+function reset1(){s1.m=+$('m1').value;s1.v=+$('v1').value;$('m1v').textContent=s1.m;$('v1v').textContent=s1.v;Object.assign(s1,{cx:30,bx:BX,ph:'ready',pt:0});
+ $('calc1').textContent=`½ × ${s1.m} × ${s1.v}² = ${f1(ek1())} J`;$('msg1').textContent='';$('go1').disabled=false}
+function draw1(){const x=x1;x.clearRect(0,0,W,H1);
+ x.fillStyle='#DCE7E3';x.fillRect(0,G1,W,10);x.fillStyle='#EADFC8';x.fillRect(0,G1+10,W,H1-G1-10);
+ // 눈금자
+ x.strokeStyle='#8FA7A2';x.lineWidth=2;x.fillStyle='#5E706D';x.font='14px IsYun, sans-serif';x.textAlign='center';x.textBaseline='top';
+ for(let i=0;i<=60;i+=5){const xx=BX+50+i*5;x.beginPath();x.moveTo(xx,G1+12);x.lineTo(xx,G1+(i%10?20:26));x.stroke();if(i%10===0)x.fillText(i+' cm',xx,G1+30)}
+ // 나무 도막
+ rr(x,s1.bx,G1-50,50,50,8);x.fillStyle='#D9B27C';x.fill();x.strokeStyle='rgba(140,95,45,.4)';x.lineWidth=2;
+ for(let i=1;i<3;i++){x.beginPath();x.moveTo(s1.bx+6,G1-50+i*16);x.lineTo(s1.bx+44,G1-50+i*16);x.stroke()}face(x,s1.bx+25,G1-30,16);
+ // 수레
+ const cx=s1.cx,ang=cx/14;for(let i=0;i<s1.m;i++){rr(x,cx+10+i*18,G1-70,16,16,4);x.fillStyle=['#E9C46A','#E27D60','#8FB8DE','#9CC5A1'][i];x.fill()}
+ rr(x,cx,G1-54,90,34,10);x.fillStyle='#2F6F68';x.fill();face(x,cx+62,G1-38,18);
+ [cx+20,cx+70].forEach(wx=>{x.fillStyle='#33403f';x.beginPath();x.arc(wx,G1-12,12,0,7);x.fill();x.strokeStyle='#cfd8d6';x.lineWidth=2;x.beginPath();x.moveTo(wx+Math.cos(ang)*8,G1-12+Math.sin(ang)*8);x.lineTo(wx-Math.cos(ang)*8,G1-12-Math.sin(ang)*8);x.stroke()});
+ x.fillStyle='#5E706D';x.textAlign='left';x.textBaseline='middle';x.font='15px IsYun, sans-serif';x.fillText(`${s1.m} kg · ${s1.v} m/s`,cx,G1-90);
+ setB($('b1'),[s1.ph==='done'?ek1():(s1.ph==='push'?ek1()*(1-Math.min(1,s1.pt)):ek1())],50)}
+function up1(dt){if(s1.ph==='run'){s1.cx+=s1.v*45*dt;if(s1.cx+90>=BX){s1.cx=BX-90;s1.ph='push';s1.pt=0}}
+ else if(s1.ph==='push'){s1.pt+=dt;const f=Math.min(1,s1.pt),d=ek1()*1.2*5;s1.bx=BX+d*(1-(1-f)*(1-f));s1.cx=s1.bx-90;
+  if(f>=1){s1.ph='done';n1++;addRow('t1',[n1,s1.m+' kg',s1.v+' m/s',f1(ek1())+' J',f1(ek1()*1.2)+' cm']);$('msg1').textContent=`수레의 운동에너지 ${f1(ek1())} J이 나무 도막을 ${f1(ek1()*1.2)} cm 밀어냈어요!`}}}
+$('go1').onclick=()=>{if(s1.ph!=='ready')reset1();s1.ph='run';$('go1').disabled=true};$('rs1').onclick=reset1;
+['m1','v1'].forEach(i=>$(i).oninput=reset1);
+
+/* ---------- ③ 에너지 전환 ---------- */
+const x2=cv('c2',H),S=36,CX=360,GB=385;const hx=x=>x*x/9;
+const s2={m:1,h0:6,x:0,u:0,run:false};
+bars($('b2'),[['위치에너지','var(--ep)'],['운동에너지','var(--ek)'],['역학적 에너지','var(--tot)']]);
+function reset2(){s2.m=+$('m2').value;s2.h0=+$('h2').value;$('m2v').textContent=s2.m;$('h2v').textContent=s2.h0;s2.x=-3*Math.sqrt(s2.h0);s2.u=0;s2.run=false;$('go2').textContent='▶ 출발';
+ $('calc2').textContent=`9.8 × ${s2.m} × ${s2.h0} = ${f1(g*s2.m*s2.h0)} J (일정)`}
+function draw2(){const x=x2;x.clearRect(0,0,W,H);
+ x.fillStyle='#EADFC8';x.fillRect(0,GB+6,W,H);
+ // 기둥
+ x.strokeStyle='#D3DEDA';x.lineWidth=6;for(let k=-8;k<=8;k+=2){if(!k)continue;const px=CX+k*S,py=GB-hx(k)*S;x.beginPath();x.moveTo(px,py+6);x.lineTo(px,GB+6);x.stroke()}
+ // 레일
+ x.strokeStyle='#2F6F68';x.lineWidth=8;x.lineCap='round';x.beginPath();for(let k=-9;k<=9.001;k+=.1){const px=CX+k*S,py=GB-hx(k)*S+6;k===-9?x.moveTo(px,py):x.lineTo(px,py)}x.stroke();
+ // 높이 눈금
+ x.fillStyle='#5E706D';x.font='14px IsYun, sans-serif';x.textAlign='left';x.textBaseline='middle';
+ for(let i=0;i<=8;i+=2){x.fillText(i+' m',8,GB-i*S)}
+ // 처음 높이
+ const sy=GB-s2.h0*S;x.setLineDash([6,6]);x.strokeStyle='#C9A24B';x.lineWidth=2;x.beginPath();x.moveTo(40,sy);x.lineTo(W-20,sy);x.stroke();x.setLineDash([]);
+ x.fillStyle='#A98530';x.textAlign='center';x.fillText('처음 높이',CX,sy-12);
+ // 지점 표시
+ const a=3*Math.sqrt(s2.h0);[['A',-a],['B',0],['C',a]].forEach(([t,k])=>{x.fillStyle='#fff';x.strokeStyle='#C9A24B';x.lineWidth=2;const px=CX+k*S,py=GB-hx(k)*S+(t==='B'?32:-34);x.beginPath();x.arc(px,py,12,0,7);x.fill();x.stroke();x.fillStyle='#A98530';x.fillText(t,px,py+1)});
+ // 공
+ const k=2*s2.x/9,n=Math.sqrt(1+k*k),r=14+s2.m*3,by=GB-hx(s2.x)*S;
+ const ox=CX+s2.x*S-(k/n)*r,oy=by-(1/n)*r+2;
+ x.fillStyle='#E9C46A';x.beginPath();x.arc(ox,oy,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(ox-r*.35,oy-r*.4,r*.25,0,7);x.fill();face(x,ox,oy,r*.8);
+ const y=hx(s2.x),Ep=g*s2.m*Math.min(y,s2.h0),tot=g*s2.m*s2.h0,Ek=Math.max(0,tot-Ep),v=Math.sqrt(2*Ek/s2.m);
+ $('r2h').textContent=f1(y)+' m';$('r2v').textContent=f1(v)+' m/s';setB($('b2'),[Ep,Ek,tot],tot);s2.cur=[y,v,Ep,Ek,tot]}
+function up2(dt){if(!s2.run)return;const st=dt*.7/8;for(let i=0;i<8;i++){const k=2*s2.x/9,n=Math.sqrt(1+k*k);s2.x+=s2.u*st/n;s2.u+=-g*k/n*st;
+ const lim=3*Math.sqrt(s2.h0);if(Math.abs(s2.x)>lim){s2.x=Math.sign(s2.x)*lim;s2.u=-Math.sign(s2.x)*1e-4}
+ const mag=Math.sqrt(Math.max(0,2*g*(s2.h0-hx(s2.x))));if(mag>.05)s2.u=Math.sign(s2.u||-s2.x)*mag}}
+$('go2').onclick=()=>{s2.run=!s2.run;$('go2').textContent=s2.run?'⏸ 멈춤':'▶ 출발'};$('rs2').onclick=reset2;
+$('rec2').onclick=()=>{const c=s2.cur;if(c)addRow('t2',[f1(c[0])+' m',f1(c[1])+' m/s',f1(c[2])+' J',f1(c[3])+' J',f1(c[4])+' J'])};
+['m2','h2'].forEach(i=>$(i).oninput=reset2);
+
+/* ---------- ④ 확인 퀴즈 ---------- */
+const Q=[
+ ['질량 2 kg인 물체가 지면으로부터 5 m 높이에 있어요. 이 물체의 위치에너지는?',['10 J','49 J','98 J','196 J'],2,'위치에너지 = 9.8 × 질량 × 높이 = 9.8 × 2 × 5 = 98 J이에요.'],
+ ['질량 4 kg인 수레가 3 m/s의 속력으로 달리고 있어요. 이 수레의 운동에너지는?',['6 J','12 J','18 J','36 J'],2,'운동에너지 = ½ × 질량 × 속력² = ½ × 4 × 3² = 18 J이에요.'],
+ ['질량은 그대로이고 속력만 2배가 되면 운동에너지는 몇 배가 될까요?',['½배','2배','4배','변화 없음'],2,'운동에너지는 속력의 제곱에 비례하므로 2² = 4배가 돼요.'],
+ ['추를 떨어뜨려 말뚝을 박을 때, 말뚝이 가장 깊이 박히는 경우는?',['1 kg 추를 2 m에서','2 kg 추를 1 m에서','2 kg 추를 3 m에서','3 kg 추를 1 m에서'],2,'위치에너지는 질량 × 높이에 비례해요. 2 × 3 = 6으로 가장 커서 말뚝이 가장 깊이 박혀요.'],
+ ['공기 저항을 무시할 때, 떨어지는 물체에 대한 설명으로 옳은 것은?',['위치에너지가 증가한다','운동에너지가 감소한다','역학적 에너지가 일정하다','속력이 일정하다'],2,'떨어지는 동안 위치에너지는 운동에너지로 전환되고, 두 에너지의 합인 역학적 에너지는 일정하게 보존돼요.'],
+ ['질량 1 kg인 공을 10 m 높이에서 떨어뜨렸어요. 지면으로부터 4 m 높이를 지날 때 공의 운동에너지는? (공기 저항 무시)',['39.2 J','58.8 J','98 J','0 J'],1,'처음 역학적 에너지는 9.8 × 1 × 10 = 98 J, 4 m에서 위치에너지는 39.2 J이므로 운동에너지는 98 − 39.2 = 58.8 J이에요.'],
+ ['마찰이 없는 롤러코스터 레일에서 공의 속력이 가장 빠른 곳은?',['가장 높은 곳','가장 낮은 곳','중간 높이','모든 곳에서 같다'],1,'가장 낮은 곳에서 위치에너지가 가장 작으므로, 역학적 에너지가 일정하려면 운동에너지가 가장 커요. 그래서 속력도 가장 빨라요.'],
+ ['질량 3 kg인 물체를 지면으로부터 2 m 높이까지 들어 올렸어요. 물체의 위치에너지는?',['6 J','29.4 J','58.8 J','117.6 J'],2,'위치에너지 = 9.8 × 3 × 2 = 58.8 J이에요.'],
+ ['질량 2 kg인 공이 5 m/s로 굴러가고 있어요. 이 공의 운동에너지는?',['10 J','25 J','50 J','100 J'],1,'운동에너지 = ½ × 2 × 5² = 25 J이에요.'],
+ ['높이는 그대로 두고 물체의 질량만 3배로 하면 위치에너지는?',['⅓배','3배','6배','9배'],1,'위치에너지는 질량에 비례하므로 3배가 돼요.'],
+ ['질량이 같은 두 수레 A, B의 속력이 각각 1 m/s, 3 m/s일 때 B의 운동에너지는 A의 몇 배일까요?',['3배','6배','9배','같다'],2,'운동에너지는 속력의 제곱에 비례하므로 3² = 9배예요.'],
+ ['위치에너지의 크기를 정할 때 꼭 필요한 것은?',['물체의 속력','기준면','물체의 모양','물체의 색깔'],1,'위치에너지는 기준면으로부터의 높이로 정해요. 기준면이 달라지면 위치에너지의 값도 달라져요.'],
+ ['물체를 위로 던져 올렸어요. 올라가는 동안의 에너지 전환으로 옳은 것은? (공기 저항 무시)',['위치에너지 → 운동에너지','운동에너지 → 위치에너지','열에너지 → 운동에너지','전환이 일어나지 않는다'],1,'올라가면서 속력은 줄고 높이는 커지므로 운동에너지가 위치에너지로 전환돼요.'],
+ ['질량 2 kg인 공을 5 m 높이에서 떨어뜨렸어요. 지면에 닿기 직전 공의 운동에너지는? (공기 저항 무시)',['10 J','49 J','98 J','196 J'],2,'처음 위치에너지 9.8 × 2 × 5 = 98 J이 모두 운동에너지로 전환돼요.'],
+ ['나무 도막 밀기 실험에서 수레의 운동에너지가 클수록 나타나는 결과는?',['나무 도막이 덜 밀린다','나무 도막이 더 멀리 밀린다','수레가 더 느려진다','변화가 없다'],1,'운동에너지가 클수록 나무 도막에 더 많은 일을 해서 더 멀리 밀어내요.'],
+ ['공기 저항을 무시할 때, 롤러코스터에서 일정하게 유지되는 것은?',['위치에너지','운동에너지','속력','역학적 에너지'],3,'위치에너지와 운동에너지는 서로 전환되며 바뀌지만, 둘의 합인 역학적 에너지는 일정해요.']
+];
+const QN=7;let sc=0;$('sn').textContent=QN;
+function renderQ(){sc=0;$('sc').textContent=0;const pick=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,QN);$('quiz').innerHTML=pick.map((i,n)=>[Q[i],i,n]).map(([q,i,n])=>`<div class="card q" data-i="${i}"><div class="qh"><span class="badge">Q${n+1}</span><span>${q[0]}</span></div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div><div class="exp" hidden></div></div>`).join('')}
+$('quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;c.dataset.done=1;
+ const q=Q[+c.dataset.i],j=+b.dataset.j,ok=j===q[2];c.querySelectorAll('.opt').forEach((o,k)=>{if(k===q[2])o.classList.add('right')});if(!ok)b.classList.add('wrong');
+ const ex=c.querySelector('.exp');ex.hidden=false;ex.textContent=(ok?'정답이에요! ':'아쉬워요. ')+q[3];if(ok)$('sc').textContent=++sc};
+$('qr').onclick=renderQ;
+
+/* ---------- 탭 & 루프 ---------- */
+let cur=0;document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{cur=+t.dataset.t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i===cur))});
+reset0();reset1();reset2();renderQ();
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(cur===0){up0(dt);draw0()}else if(cur===1){up1(dt);draw1()}else if(cur===2){up2(dt);draw2()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+<a href="../#physics" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>
