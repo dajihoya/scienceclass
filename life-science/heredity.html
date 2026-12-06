@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사람의 유전</title>
+<style>
+/* VOICE 귀엽고 차분한 가족 앨범 / IDEA 가족사진 앨범 속 가계도 탐정 / PICTURE 얼굴이 있는 □○ 가계도
+   COLOUR 크림 단색 바탕, 숲초록 주색, 복숭아(형질), 금색 배지 / TYPE 이서윤체 / LAYOUT 위 제목·탭, 아래 카드 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{color-scheme:light;--bg:#F7F2EC;--card:#fff;--ink:#2F3A34;--sub:#6E776F;--main:#3E6B57;--mainL:#E3EDE6;--peach:#E99A83;--peachL:#FBE7DF;--gold:#C7A253;--goldL:#F6EDD6;--line:#E3DACB;--ok:#3E8A5E;--no:#C8604E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IsYun','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.tag{display:inline-block;background:var(--main);color:#fff;border-radius:99px;padding:3px 14px;font-size:14px}
+h1{font-size:clamp(30px,4.2vw,42px);line-height:1.1;margin:8px 0 4px;color:var(--main)}
+.subt{margin:0;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--main);background:#fff;color:var(--main);border-radius:99px;padding:9px 18px;min-height:44px}
+.tab.on{background:var(--main);color:#fff}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.badge{display:inline-block;background:var(--goldL);color:#8A6A22;border:1.5px solid var(--gold);border-radius:99px;padding:2px 12px;font-size:15px}
+.pill{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;min-height:44px}
+.pill.on{border-color:var(--main);background:var(--mainL);color:var(--main)}
+.btn{border:0;background:var(--main);color:#fff;border-radius:99px;padding:9px 18px;min-height:44px}
+.btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h2{font-size:22px;margin:0 0 8px;color:var(--main)}
+h3{font-size:18px;margin:0 0 6px}
+.view{display:none}.view.on{display:block}
+</style>
+<div class="wrap">
+<header class="top">
+  <div>
+    <span class="tag">중3 과학 · 생식과 유전</span>
+    <h1>사람의 유전</h1>
+    <p class="subt">가계도를 보고 사람의 형질이 어떻게 유전되는지 추리해 봐요</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-v="v1">① 가계도 분석</button>
+    <button class="tab" data-v="v2">② 자녀 예측</button>
+    <button class="tab" data-v="v3">③ 확인 퀴즈</button>
+  </nav>
+</header>
+
+<style>
+.g1{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.g1{grid-template-columns:1fr}}
+.fam svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:16px;height:16px;border:2px solid var(--ink);vertical-align:-3px;margin-right:4px;background:#fff}
+.legend i.c{border-radius:50%}.legend i.f{background:var(--peach)}
+.person{cursor:pointer}
+.person .sh{transition:transform .2s}
+.person.sel .ring{stroke:var(--gold);stroke-width:4}
+.person.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.clue{background:var(--peachL);border-radius:16px;padding:10px 14px;margin:10px 0;font-size:16px}
+.who{font-size:20px;color:var(--main)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.msg{border-radius:14px;padding:10px 14px;font-size:16px;display:none}
+.msg.ok{display:block;background:#E5F2E9;color:#245E3C}.msg.no{display:block;background:#FBE5E0;color:#8E3A2B}
+.mis{margin:10px 0 0;padding-left:20px;color:var(--sub);font-size:15.5px}
+.bar{height:10px;background:var(--mainL);border-radius:99px;overflow:hidden;margin-top:6px}.bar b{display:block;height:100%;background:var(--gold);transition:width .3s}
+</style>
+<section class="view on" id="v1">
+  <div class="row" style="margin-bottom:12px"><div class="row" id="scn"></div><button class="btn" id="mix">가계도 섞기</button><span style="font-size:15px;color:var(--sub)">누를 때마다 새로운 가족이 나와요</span></div>
+  <div class="g1">
+    <div class="card fam">
+      <div class="row" style="justify-content:space-between"><h2 id="tname">가계도</h2><span class="badge" id="prog">해결 0/7</span></div>
+      <svg id="ped" viewBox="40 0 440 385" role="img" aria-label="가계도"></svg>
+      <div class="legend"><span><i></i>정상 남자</span><span><i class="c"></i>정상 여자</span><span><i class="f"></i>남자(형질 나타남)</span><span><i class="c f"></i>여자(형질 나타남)</span></div>
+    </div>
+    <div class="card">
+      <h2>탐정 노트</h2>
+      <div id="gene" style="font-size:16px;color:var(--sub)"></div>
+      <div class="clue" id="clue"></div>
+      <div id="panel"><p class="who">구성원을 눌러 보세요!</p><p style="color:var(--sub);margin:0">얼굴을 누르면 유전자형을 골라 맞힐 수 있어요.</p></div>
+      <div class="bar"><b id="pbar" style="width:0"></b></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" id="reset">다시 하기</button></div>
+      <h3 style="margin-top:14px">탐구 미션</h3>
+      <ol class="mis">
+        <li>형질이 우성인지 열성인지 단서를 찾아 말해 보기</li>
+        <li>형질이 나타난 사람(색칠된 사람)의 유전자형부터 정하기</li>
+        <li>자녀를 보고 부모의 유전자형을 거꾸로 추리하기</li>
+        <li>유전자형을 하나로 정할 수 없는 사람은 누구인지 찾기</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+.pun{width:100%;border-collapse:separate;border-spacing:6px;text-align:center}
+.pun th{background:var(--goldL);border-radius:12px;padding:8px;font-weight:400;color:#8A6A22}
+.pun td{background:#FAF7F1;border:2px solid var(--line);border-radius:14px;padding:6px}
+.pun td svg{width:54px;height:54px;display:block;margin:0 auto}
+.res{margin-top:10px}
+.rrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
+.rbar{height:16px;background:#F1ECE2;border-radius:99px;overflow:hidden}.rbar b{display:block;height:100%;border-radius:99px;transition:width .35s}
+.rrow span:last-child{text-align:right}
+</style>
+<section class="view" id="v2">
+  <div class="row" style="margin-bottom:12px">
+    <button class="pill on" data-m="auto">상염색체 유전 (귓불 모양)</button>
+    <button class="pill" data-m="abo">ABO식 혈액형</button>
+    <button class="pill" data-m="sex">성염색체 유전 (적록 색맹)</button>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h2>부모 정하기</h2>
+      <p id="m2info" style="color:var(--sub);margin:0 0 8px;font-size:16px"></p>
+      <h3>아버지 □</h3><div class="row" id="fa"></div>
+      <h3 style="margin-top:12px">어머니 ○</h3><div class="row" id="mo"></div>
+      <h3 style="margin-top:16px">탐구 미션</h3>
+      <ol class="mis" id="mis2"></ol>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>자녀 예측표</h2><span class="badge">생식세포의 조합</span></div>
+      <table class="pun" id="pun"></table>
+      <div class="res" id="res"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.qlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.q .qn{color:#8A6A22}
+.q .op{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;margin:7px 0;min-height:44px}
+.q .op.r{border-color:var(--ok);background:#E5F2E9}.q .op.w{border-color:var(--no);background:#FBE5E0}
+.q .ex{display:none;background:var(--mainL);border-radius:14px;padding:10px 14px;font-size:16px;margin-top:6px}
+.q.done .ex{display:block}
+</style>
+<section class="view" id="v3">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">확인 퀴즈</h2><span class="badge" id="qs">0 / 6 정답</span></div>
+  <div class="qlist" id="ql"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="qr">새 문제 받기</button><span style="font-size:15px;color:var(--sub)" id="qinfo"></span></div>
+</section>
+</div>
+<style>
+@media(max-width:600px){
+ body{font-size:16px}
+ .wrap{padding:14px 12px 40px}
+ .top{gap:10px;margin-bottom:12px}
+ h1{font-size:28px}
+ .subt{font-size:15px}
+ .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+ .tab{padding:8px 4px;font-size:15px}
+ .card{padding:14px 12px;border-radius:18px}
+ h2{font-size:19px}h3{font-size:16.5px}
+ .pill,.btn{padding:7px 13px;font-size:15px}
+ #ped text{font-size:19px}
+ .legend{font-size:13.5px;gap:8px}
+ .clue,.msg,.mis{font-size:15px}
+ .pun{border-spacing:4px}.pun th{padding:6px 4px;font-size:14px}.pun td{padding:4px;font-size:14px}.pun td svg{width:44px;height:44px}
+ .rrow{grid-template-columns:5.2em minmax(0,1fr) 2.8em;font-size:15px}
+ .q .op{padding:8px 12px;font-size:15.5px}
+ .cpy{position:static!important;margin:10px 12px 14px!important}
+}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+});
+
+/* ---------- ① 가계도 ---------- */
+const P=[{id:1,s:'m',x:260,y:60},{id:2,s:'f',x:380,y:60},{id:5,s:'m',x:100,y:190},{id:3,s:'f',x:240,y:190},{id:4,s:'m',x:420,y:190},{id:6,s:'m',x:110,y:315},{id:7,s:'f',x:230,y:315}];
+const S={
+ ear:{nm:'귓불 모양',tr:'부착형 귓불',nt:'분리형 귓불',
+  gene:'대립유전자: E(분리형, 우성) · e(부착형, 열성)',
+  clue:'단서: 분리형인 1과 2 사이에서 부착형인 3이 태어났어요. 부모에게 없던 형질이 자녀에게 나타났으니 부착형은 <b>열성</b>이에요!',
+  aff:{1:0,2:0,3:1,4:0,5:0,6:1,7:0},
+  ans:{1:'Ee',2:'Ee',3:'ee',4:'E_',5:'Ee',6:'ee',7:'Ee'},
+  op:()=>[['EE','EE'],['Ee','Ee'],['ee','ee'],['E_','EE 또는 Ee']],
+  why:{1:'분리형이지만 부착형 딸(3, ee)에게 e를 물려주었으니 Ee예요.',2:'1과 마찬가지로 딸 3에게 e를 주었으니 Ee예요.',3:'부착형(열성 형질)이 나타났으니 ee예요.',4:'분리형이에요. 부모가 모두 Ee라서 EE일 수도, Ee일 수도 있어 하나로 정할 수 없어요.',5:'분리형인데 부착형 아들(6)이 있으니 e를 가진 Ee예요.',6:'부착형이 나타났으니 ee예요.',7:'분리형이지만 어머니(3, ee)에게서 반드시 e를 받았으니 Ee예요.'}},
+ ptc:{nm:'미맹',tr:'미맹',nt:'정상',
+  gene:'대립유전자: T(정상, 우성) · t(미맹, 열성)',
+  clue:'단서: 정상인 3과 5 사이에서 미맹인 7이 태어났어요. 그러니 미맹은 <b>열성</b>이에요!',
+  aff:{1:1,2:0,3:0,4:1,5:0,6:0,7:1},
+  ans:{1:'tt',2:'Tt',3:'Tt',4:'tt',5:'Tt',6:'T_',7:'tt'},
+  op:()=>[['TT','TT'],['Tt','Tt'],['tt','tt'],['T_','TT 또는 Tt']],
+  why:{1:'미맹(열성 형질)이 나타났으니 tt예요.',2:'정상이지만 미맹 아들(4, tt)에게 t를 주었으니 Tt예요.',3:'정상이지만 아버지(1, tt)에게서 t를 받았으니 Tt예요.',4:'미맹이 나타났으니 tt예요.',5:'정상인데 미맹 딸(7)에게 t를 주었으니 Tt예요.',6:'정상이에요. 부모가 모두 Tt라서 TT인지 Tt인지 정할 수 없어요.',7:'미맹이 나타났으니 tt예요.'}},
+ cb:{nm:'적록 색맹',tr:'적록 색맹',nt:'정상',
+  gene:'X: 정상 대립유전자(우성) · X′: 색맹 대립유전자(열성) — X 염색체에 있어요',
+  clue:'단서: 정상인 1과 2 사이에서 색맹 아들 4가 태어났어요 → 색맹은 <b>열성</b>! 유전자가 X 염색체에 있어서 아들은 X를 어머니에게서만 받아요.',
+  aff:{1:0,2:0,3:0,4:1,5:0,6:1,7:0},
+  ans:{1:'XY',2:"XX'",3:"XX'",4:"X'Y",5:'XY',6:"X'Y",7:'X?'},
+  op:s=>s==='m'?[['XY','XY'],["X'Y","X′Y"]]:[['XX','XX'],["XX'","XX′"],["X'X'","X′X′"],['X?','XX 또는 XX′']],
+  why:{1:'정상 남자이므로 XY예요.',2:'정상이지만 색맹 아들(4)에게 X′를 주었으니 보인자 XX′예요.',3:'정상이지만 색맹 아들(6)에게 X′를 주었으니 보인자 XX′예요.',4:'색맹 남자이므로 X′Y예요. X′는 어머니(2)에게서 받았어요.',5:'정상 남자이므로 XY예요.',6:'색맹 남자이므로 X′Y예요. X′는 어머니(3)에게서 받았어요.',7:'아버지(5)에게서 X를 받아 정상이에요. 어머니(3)에게서 X나 X′ 중 무엇을 받았는지 몰라 XX 또는 XX′예요.'}}
+};
+S.abo={nm:'ABO식 혈액형',ty:{1:'A',2:'B',3:'O',4:'AB',5:'A',6:'A',7:'O'},
+  gene:'대립유전자: A, B, O 세 가지 — A와 B는 O에 대해 우성, A와 B 사이에는 우열이 없어요',
+  clue:'단서: A형(1)과 B형(2) 사이에서 O형(3)이 태어났어요. 3은 OO이니 1과 2는 모두 O를 하나씩 가지고 있어요!',
+  aff:{1:0,2:0,3:0,4:0,5:0,6:0,7:0},
+  ans:{1:'AO',2:'BO',3:'OO',4:'AB',5:'AO',6:'AO',7:'OO'},
+  op:()=>['AA','AO','BB','BO','AB','OO'].map(g=>[g,g]),
+  why:{1:'A형이지만 O형 딸(3)에게 O를 주었으니 AO예요.',2:'B형이지만 O형 딸(3)에게 O를 주었으니 BO예요.',3:'O형은 OO 한 가지뿐이에요.',4:'AB형은 A와 B를 하나씩 가진 AB예요. A는 아버지(1), B는 어머니(2)에게서 받았어요.',5:'A형이지만 O형 딸(7)에게 O를 주었으니 AO예요.',6:'A형이고, O형 어머니(3)에게서 O를 받았으니 AO예요.',7:'O형은 OO예요. 부모 3과 5에게서 O를 하나씩 받았어요.'}};
+const ids=[1,2,3,4,5,6,7],PAR={3:[1,2],4:[1,2],6:[3,5],7:[3,5]},CH={1:[3,4],2:[3,4],3:[6,7],5:[6,7]};
+const pick=a=>a[Math.random()*a.length|0],tok=g=>g.match(/X'|X|Y|[A-Za-z]/g),pp=g=>g.replace(/'/g,'′');
+function genos(k,x){if(k==='cb')return x==='m'?['XY',"X'Y"]:['XX',"XX'","X'X'"];if(k==='abo')return['AA','AO','BB','BO','AB','OO'];const D=k==='ear'?'E':'T',r=D.toLowerCase();return[D+D,D+r,r+r]}
+function ph(k,g){if(k==='abo')return g==='AB'?'AB':g.includes('A')?'A':g.includes('B')?'B':'O';if(k==='cb')return g==="X'Y"||g==="X'X'"?1:0;return g===g.toLowerCase()?1:0}
+function kids(k,f,m,x){const o=new Set();for(const a of tok(f))for(const b of tok(m)){if(k==='cb'){if(x==='m'&&a==='Y')o.add(b+'Y');if(x==='f'&&a!=='Y')o.add([a,b].sort().join(''))}else o.add([a,b].sort().join(''))}return[...o]}
+function gen(k){
+ for(let t=0;t<400;t++){
+  const sx={1:'m',2:'f',3:'f',5:'m',4:pick(['m','f']),6:pick(['m','f']),7:pick(['m','f'])},g={1:pick(genos(k,'m')),2:pick(genos(k,'f')),5:pick(genos(k,'m'))};
+  g[3]=pick(kids(k,g[1],g[2],'f'));g[4]=pick(kids(k,g[1],g[2],sx[4]));g[6]=pick(kids(k,g[3],g[5],sx[6]));g[7]=pick(kids(k,g[3],g[5],sx[7]));
+  const F={};ids.forEach(i=>F[i]=ph(k,g[i]));const ok=x=>i=>y=>ph(k,y)===F[i];
+  const pos={};ids.forEach(i=>pos[i]=new Set());
+  for(const a of genos(k,'m').filter(ok()(1)))for(const b of genos(k,'f').filter(ok()(2)))for(const e of genos(k,'m').filter(ok()(5))){
+   const c4=kids(k,a,b,sx[4]).filter(ok()(4));if(!c4.length)continue;let hit=0;
+   for(const c of kids(k,a,b,'f').filter(ok()(3))){const c6=kids(k,c,e,sx[6]).filter(ok()(6)),c7=kids(k,c,e,sx[7]).filter(ok()(7));if(!c6.length||!c7.length)continue;
+    hit=1;pos[3].add(c);c6.forEach(y=>pos[6].add(y));c7.forEach(y=>pos[7].add(y))}
+   if(hit){pos[1].add(a);pos[2].add(b);pos[5].add(e);c4.forEach(y=>pos[4].add(y))}}
+  const kinds=new Set(ids.map(i=>F[i])).size,smart=ids.filter(i=>pos[i].size===1&&genos(k,sx[i]).filter(y=>ph(k,y)===F[i]).length>1).length;
+  if(kinds<(k==='abo'?3:2)||smart<2)continue;
+  const ans={},lab={},why={},aff={},ty={},hid=k==='cb'?"X'":k==='abo'?'O':(k==='ear'?'e':'t');
+  ids.forEach(i=>{const ps=[...pos[i]].sort();aff[i]=k==='abo'?0:F[i];ty[i]=F[i];
+   if(ps.length===1){ans[i]=ps[0];lab[i]=pp(ps[0])}else{ans[i]='?';lab[i]=ps.map(pp).join('/')}});
+  const nm=i=>k==='abo'?ty[i]+'형':(F[i]?cs0(k).tr:cs0(k).nt);
+  ids.forEach(i=>{const ps=[...pos[i]],same=genos(k,sx[i]).filter(y=>ph(k,y)===F[i]);
+   if(ps.length>1)why[i]=`${nm(i)}이지만 ${ps.map(pp).join(' 또는 ')} 모두 가능해서, 이 가계도만으로는 하나로 정할 수 없어요.`;
+   else if(same.length===1)why[i]=`${nm(i)}은(는) ${pp(ps[0])} 한 가지뿐이라 표현형만 보고 바로 정할 수 있어요.`;
+   else{const rs=[...(PAR[i]||[]),...(CH[i]||[])].filter(r=>ans[r]!=='?'&&tok(ans[r]).includes(hid));
+    why[i]=rs.length&&tok(ps[0]).includes(hid)?`${nm(i)}이지만 ${rs.map(r=>r+'번('+pp(ans[r])+')').join(', ')}과(와) 대립유전자 ${pp(hid)}를 주고받는 관계라서 ${pp(ps[0])}예요.`:`가족들의 표현형을 모두 따져 보면 ${pp(ps[0])}만 가능해요.`}});
+  let clue='단서: 형질이 나타난 사람이나 O형처럼 유전자형이 한 가지뿐인 사람부터 정하고, 부모와 자녀 사이의 관계를 따져 보세요.';
+  if(k!=='abo')for(const c of [3,4,6,7]){const[a,b]=PAR[c];if(!F[a]&&!F[b]&&F[c]){clue=`단서: ${cs0(k).nt}인 ${a}과 ${b} 사이에서 ${cs0(k).tr}인 ${c}가 태어났어요 → ${cs0(k).tr}은(는) <b>열성</b>이에요!`;break}}
+  return{nm:cs0(k).nm,tr:cs0(k).tr,nt:cs0(k).nt,gene:cs0(k).gene,clue,aff,ans,why,lab,sx,ty:k==='abo'?ty:null,
+   op:x=>genos(k,x).map(y=>[y,pp(y)]).concat([['?','하나로 정할 수 없음']])};
+ }
+ return S[k];
+}
+const cs0=k=>S[k];
+const sxOf=id=>cs.sx?cs.sx[id]:P.find(q=>q.id===id).s;
+$('#mix').onclick=()=>{cs=gen(cur);solved={};sel=null;draw();panel()};
+const fmt=g=>g.replace(/'/g,'′').replace('E_','E?').replace('T_','T?').replace('X?','X?');
+let cur='ear',cs=S.ear,solved={},sel=null;
+$('#scn').innerHTML=Object.keys(S).map(k=>`<button class="pill${k===cur?' on':''}" data-k="${k}">${S[k].nm}</button>`).join('');
+$('#scn').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;cur=b.dataset.k;cs=S[cur];solved={};sel=null;
+  $('#scn').querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===b));draw();panel();};
+function face(x,y,happy){return `<circle cx="${x-7}" cy="${y-3}" r="2.6" fill="#2F3A34"/><circle cx="${x+7}" cy="${y-3}" r="2.6" fill="#2F3A34"/>
+<ellipse cx="${x-12}" cy="${y+5}" rx="4" ry="2.4" fill="#F2A08C" opacity=".7"/><ellipse cx="${x+12}" cy="${y+5}" rx="4" ry="2.4" fill="#F2A08C" opacity=".7"/>
+<path d="M${x-5} ${y+5} Q${x} ${y+(happy?12:9)} ${x+5} ${y+5}" stroke="#2F3A34" stroke-width="2" fill="${happy?'#2F3A34':'none'}" stroke-linecap="round"/>`}
+function draw(){
+  const s=cs,L='stroke="#2F3A34" stroke-width="2.5" fill="none"';
+  let h=`<g ${L}><path d="M282 60H358M320 60V128M240 128H420M240 128V166M420 128V166M122 190H218M170 190V252M110 252H230M110 252V291M230 252V291"/></g>`;
+  h+=P.map(p=>{const f=s.aff[p.id]?'var(--peach)':'#fff',hp=!!solved[p.id],ps=sxOf(p.id);
+    const sh=ps==='m'?`<rect class="ring" x="${p.x-24}" y="${p.y-24}" width="48" height="48" rx="9" fill="${f}" stroke="#2F3A34" stroke-width="2.5"/><path d="M${p.x-4} ${p.y-24} q4 -9 9 -4" stroke="#2F3A34" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+      :`<circle class="ring" cx="${p.x}" cy="${p.y}" r="25" fill="${f}" stroke="#2F3A34" stroke-width="2.5"/><path d="M${p.x+8} ${p.y-24} l9 -6 v12z M${p.x+8} ${p.y-24} l-9 -6 v12z" fill="var(--gold)" transform="translate(4 2)"/>`;
+    const lab=hp?`<rect x="${p.x-37}" y="${p.y+42}" width="74" height="24" rx="12" fill="var(--mainL)"/><text x="${p.x}" y="${p.y+59}" text-anchor="middle" font-size="15" fill="var(--main)">${s.lab?s.lab[p.id]:s.op(ps).find(o=>o[0]===s.ans[p.id])[1].replace(' 또는 ','/')}</text>`
+      :`<text x="${p.x+26}" y="${p.y-18}" font-size="15" fill="var(--gold)">?</text>`;
+    return `<g class="person${sel===p.id?' sel':''}" data-id="${p.id}"><g class="sh">${sh}${face(p.x,p.y,hp)}</g>
+${s.ty?`<text x="${p.x-27}" y="${p.y-22}" text-anchor="end" font-size="16" fill="var(--main)">${s.ty[p.id]}형</text>`:''}<text x="${p.x}" y="${p.y+40}" text-anchor="middle" font-size="16" fill="#6E776F">${p.id}</text>${lab}</g>`}).join('');
+  $('#ped').innerHTML=h;
+  const n=Object.keys(solved).length;$('#prog').textContent=n===7?'가계도 해결 완료!':`해결 ${n}/7`;$('#pbar').style.width=n/7*100+'%';
+  $('#tname').textContent=s.nm+' 가계도';$('#gene').textContent=s.gene;$('#clue').innerHTML=s.clue;
+}
+function panel(msg){
+  const s=cs;if(!sel){$('#panel').innerHTML='<p class="who">구성원을 눌러 보세요!</p><p style="color:var(--sub);margin:0">얼굴을 누르면 유전자형을 골라 맞힐 수 있어요.</p>';return}
+  const px=sxOf(sel);
+  $('#panel').innerHTML=`<p class="who" style="margin:0">${sel}번 · ${px==='m'?'남자':'여자'} · ${s.ty?s.ty[sel]+'형':(s.aff[sel]?s.tr:s.nt)}</p>
+<div class="opts">${s.op(px).map(o=>`<button class="pill" data-g="${o[0]}">${o[1]}</button>`).join('')}</div>
+<div class="msg ${msg?msg[0]:''}">${msg?msg[1]:''}</div>`;
+}
+$('#ped').onclick=e=>{const g=e.target.closest('.person');if(!g)return;sel=+g.dataset.id;draw();panel(solved[sel]?['ok','이미 해결! '+cs.why[sel]]:null)};
+$('#panel').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const s=cs;
+  if(b.dataset.g===s.ans[sel]){solved[sel]=1;draw();panel(['ok','정답! '+s.why[sel]])}
+  else{panel(['no','다시 생각해 봐요. 이 사람의 부모나 자녀 중 형질이 나타난 사람이 있는지 살펴보세요.']);
+    const g=document.querySelector(`.person[data-id="${sel}"]`);g.classList.remove('shake');void g.getBBox();g.classList.add('shake')}};
+$('#reset').onclick=()=>{solved={};sel=null;draw();panel()};
+draw();
+
+/* ---------- ② 자녀 예측 ---------- */
+let mode='auto',fa='Ee',mo='Ee';
+const M={auto:{f:['EE','Ee','ee'],m:['EE','Ee','ee'],df:'Ee',dm:'Ee',info:'E(분리형)는 e(부착형)에 대해 우성이에요.',
+  mis:['부모가 모두 Ee일 때 부착형 자녀가 태어날 확률은?','부모가 모두 분리형인데 부착형 자녀가 태어날 수 있는 조합은?','어떤 조합에서 자녀가 모두 분리형이 될까?']},
+ abo:{f:['AA','AO','BB','BO','AB','OO'],m:['AA','AO','BB','BO','AB','OO'],df:'AO',dm:'BO',info:'A와 B는 O에 대해 우성이고, A와 B 사이에는 우열이 없어요.',
+  mis:['A형(AO)과 B형(BO) 부모 사이에서 나올 수 있는 혈액형을 모두 찾기','AB형 부모에게서 O형 자녀가 태어날 수 있을까?','O형 자녀가 태어날 수 없는 부모 조합 찾기']},
+ sex:{f:['XY',"X'Y"],m:['XX',"XX'","X'X'"],df:'XY',dm:"XX'",info:'X′(색맹)는 X(정상)에 대해 열성이에요. 아들의 X는 어머니에게서 와요.',
+  mis:['보인자 어머니(XX′)와 정상 아버지 사이의 아들이 색맹일 확률은?','색맹 아버지의 딸은 모두 어떤 유전자형을 가질까?','딸이 색맹이 되려면 부모가 어떤 유전자형이어야 할까?']}};
+const pr=g=>g.replace(/'/g,'′');
+function gam(g){return g.length===2?[g[0],g[1]]:(g[0]==='X'&&g.length>2?(g==="X'Y"?["X'",'Y']:g==="XX'"?['X',"X'"]:["X'","X'"]):[g])}
+function gametes(g){if(mode!=='sex')return[g[0],g[1]];return gam(g)}
+function kid(a,b){
+  if(mode==='abo'){const k=[a,b].sort().join(''),t=k==='AB'?'AB':k.includes('A')?'A':k.includes('B')?'B':'O';return{g:k,aff:0,sex:null,t,c:{A:'#FBE7DF',B:'#E3EDE6',AB:'#F6EDD6',O:'#fff'}[t]}}
+  if(mode==='auto'){const k=[a,b].sort((x,y)=>x===x.toUpperCase()?-1:1).join('');return{g:k,aff:k==='ee',sex:null}}
+  const male=a==='Y'||b==='Y';if(male){const x=a==='Y'?b:a;return{g:x+'Y',aff:x==="X'",sex:'m'}}
+  const k=[a,b].sort().join('');return{g:k,aff:k==="X'X'",sex:'f'}}
+function baby(k){const f=k.c||(k.aff?'#E99A83':'#fff'),x=27,y=27;
+  const sh=k.sex==='m'?`<rect x="5" y="5" width="44" height="44" rx="9" fill="${f}" stroke="#2F3A34" stroke-width="2.2"/>`:
+   k.sex==='f'?`<circle cx="27" cy="27" r="22" fill="${f}" stroke="#2F3A34" stroke-width="2.2"/>`:
+   `<rect x="5" y="5" width="44" height="44" rx="22" fill="${f}" stroke="#2F3A34" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+  return `<svg viewBox="0 0 54 54">${sh}${face(x,y-2,!k.aff)}</svg>`}
+function render2(){
+  const c=M[mode];
+  $('#m2info').textContent=c.info;
+  $('#fa').innerHTML=c.f.map(g=>`<button class="pill${g===fa?' on':''}" data-g="${g}">${pr(g)}</button>`).join('');
+  $('#mo').innerHTML=c.m.map(g=>`<button class="pill${g===mo?' on':''}" data-g="${g}">${pr(g)}</button>`).join('');
+  $('#mis2').innerHTML=c.mis.map(t=>`<li>${t}</li>`).join('');
+  const F=gametes(fa),Mo=gametes(mo),ks=[];
+  let h=`<tr><th style="background:none"></th>${F.map(g=>`<th>아버지<br>${pr(g)}</th>`).join('')}</tr>`;
+  Mo.forEach(m=>{h+=`<tr><th>어머니<br>${pr(m)}</th>`+F.map(f=>{const k=kid(f,m);ks.push(k);return `<td>${baby(k)}<div>${pr(k.g)}${k.t?` · ${k.t}형`:''}</div></td>`}).join('')+'</tr>'});
+  $('#pun').innerHTML=h;
+  let rows;
+  if(mode==='auto'){const a=ks.filter(k=>k.aff).length/4;
+    rows=[['분리형 자녀',1-a,'var(--main)'],['부착형 자녀',a,'var(--peach)']];}
+  else if(mode==='abo'){rows=['A','B','AB','O'].map(t=>[t+'형',ks.filter(k=>k.t===t).length/4,{A:'var(--peach)',B:'var(--main)',AB:'var(--gold)',O:'#B9B2A6'}[t]])}
+  else{const so=ks.filter(k=>k.sex==='m'),da=ks.filter(k=>k.sex==='f');
+    rows=[['정상 아들',so.filter(k=>!k.aff).length/4,'var(--main)'],['색맹 아들',so.filter(k=>k.aff).length/4,'var(--peach)'],
+      ['정상 딸',da.filter(k=>!k.aff).length/4,'var(--main)'],['색맹 딸',da.filter(k=>k.aff).length/4,'var(--peach)']];}
+  $('#res').innerHTML='<h3>자녀가 태어날 확률</h3>'+rows.map(r=>`<div class="rrow"><span>${r[0]}</span><div class="rbar"><b style="width:${r[1]*100}%;background:${r[2]}"></b></div><span>${Math.round(r[1]*100)}%</span></div>`).join('')
+   +(mode==='sex'?`<p style="font-size:15.5px;color:var(--sub);margin:8px 0 0">아들만 놓고 보면 색맹일 확률은 ${Math.round(ks.filter(k=>k.sex==='m'&&k.aff).length/2*100)}%예요.</p>`:'');
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;fa=M[mode].df;mo=M[mode].dm;
+  document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));render2()});
+$('#fa').onclick=e=>{const b=e.target.closest('[data-g]');if(b){fa=b.dataset.g;render2()}};
+$('#mo').onclick=e=>{const b=e.target.closest('[data-g]');if(b){mo=b.dataset.g;render2()}};
+render2();
+
+/* ---------- ③ 퀴즈 ---------- */
+const BANK=[
+ ['가계도에서 □ 기호가 나타내는 것은?',['여자','남자','형질이 나타난 사람','쌍둥이'],1,'가계도에서 □는 남자, ○는 여자를 나타내요.'],
+ ['가계도에서 기호를 색칠해 나타내는 것은?',['남자','나이가 많은 사람','형질이 나타난 사람','결혼하지 않은 사람'],2,'조사하려는 형질이 나타난 사람은 기호를 색칠해서 표시해요.'],
+ ['가계도에서 남자 기호와 여자 기호를 잇는 가로선이 뜻하는 것은?',['형제자매','부부(결혼)','쌍둥이','부모와 자녀'],1,'두 기호를 가로선으로 이으면 부부라는 뜻이고, 그 가운데에서 세로선을 내려 자녀를 나타내요.'],
+ ['형질이 나타나지 않은 부모 사이에서 그 형질이 나타난 자녀가 태어났어요. 이 형질은?',['우성 형질','열성 형질','반드시 성염색체 유전','유전되지 않는 형질'],1,'부모가 가진 열성 대립유전자가 우성에 가려져 있다가, 자녀가 두 개를 받아 형질이 나타난 거예요.'],
+ ['사람의 유전 연구가 어려운 까닭으로 옳지 않은 것은?',['한 세대가 길다','자손의 수가 적다','자유롭게 교배 실험을 할 수 없다','관찰할 수 있는 형질이 거의 없다'],3,'사람은 귓불 모양, 혀 말기, 혈액형 등 관찰할 형질이 많아요.'],
+ ['사람의 유전을 연구하는 방법이 아닌 것은?',['가계도 조사','쌍둥이 연구','집단 조사','원하는 사람끼리의 교배 실험'],3,'사람은 마음대로 교배 실험을 할 수 없어서 가계도 조사, 쌍둥이 연구, 집단 조사 등을 이용해요.'],
+ ['1란성 쌍둥이의 형질이 서로 다르게 나타났다면 그 까닭은?',['유전자가 서로 달라서','환경의 영향 때문에','성별이 달라서','부모가 달라서'],1,'1란성 쌍둥이는 유전 정보가 같아요. 그래서 형질의 차이는 환경의 영향으로 볼 수 있어요.'],
+ ['귓불 모양 유전자형이 Ee인 부모 사이에서 부착형(ee) 자녀가 태어날 확률은?',['0%','25%','50%','75%'],1,'Ee × Ee → EE : Ee : ee = 1 : 2 : 1이므로 ee는 25%예요.'],
+ ['분리형 귓불(우성)인 사람의 유전자형으로 가능한 것은?',['EE만','Ee만','EE 또는 Ee','ee'],2,'우성 형질은 우성 대립유전자가 하나만 있어도 나타나므로 EE와 Ee 모두 분리형이에요.'],
+ ['미맹(tt)인 부모 사이에서 정상인 자녀가 태어날 확률은?',['0%','25%','50%','100%'],0,'부모가 모두 t만 가지고 있으므로 자녀도 모두 tt, 미맹이에요.'],
+ ['정상(Tt)인 아버지와 미맹(tt)인 어머니 사이에서 미맹 자녀가 태어날 확률은?',['0%','25%','50%','75%'],2,'Tt × tt → Tt : tt = 1 : 1이므로 미맹(tt)은 50%예요.'],
+ ['귓불 모양이나 미맹 같은 상염색체 유전 형질의 특징은?',['남자에게만 나타난다','여자에게만 나타난다','남녀에 따라 나타나는 빈도 차이가 거의 없다','아버지에게서 아들로만 전달된다'],2,'유전자가 상염색체에 있어서 성별에 관계없이 나타나요.'],
+ ['적록 색맹이 여자보다 남자에게 더 많이 나타나는 까닭은?',['남자는 X 염색체가 1개라 색맹 대립유전자가 하나만 있어도 나타나서','색맹 유전자가 Y 염색체에 있어서','남자는 상염색체가 더 적어서','색맹은 우성 형질이어서'],0,'남자(XY)는 X′ 하나만 받아도 색맹이지만, 여자(XX)는 X′를 두 개 받아야 색맹이에요.'],
+ ['색맹인 아버지(X′Y)와 정상인 어머니(XX) 사이에서 아들이 색맹일 확률은?',['0%','25%','50%','100%'],0,'아들은 아버지에게서 Y, 어머니에게서 X를 받으므로 모두 정상(XY)이에요.'],
+ ['보인자 어머니(XX′)와 정상 아버지(XY) 사이에서 태어난 아들이 색맹일 확률은?',['0%','25%','50%','100%'],2,'아들은 어머니의 X 또는 X′를 받으므로 색맹(X′Y)일 확률은 50%예요.'],
+ ['색맹인 아버지(X′Y)의 딸에 대한 설명으로 옳은 것은?',['모두 정상(XX)이다','모두 X′를 하나 이상 가진다','모두 색맹이다','딸은 아버지에게서 Y를 받는다'],1,'딸은 아버지의 X 염색체를 반드시 받으므로 모두 X′를 가져요.'],
+ ['딸이 적록 색맹(X′X′)이 되려면 부모는?',['아버지만 색맹이면 된다','어머니만 색맹이면 된다','아버지는 색맹, 어머니는 X′를 가져야 한다','부모가 모두 정상이어도 늘 가능하다'],2,'딸은 아버지와 어머니에게서 X를 하나씩 받으므로, 둘 다 X′를 주어야 해요.'],
+ ['ABO식 혈액형을 결정하는 대립유전자의 종류는?',['A, B 두 가지','A, B, O 세 가지','A, B, AB, O 네 가지','O 한 가지'],1,'ABO식 혈액형은 A, B, O 세 가지 대립유전자로 결정돼요.'],
+ ['ABO식 혈액형 대립유전자 사이의 관계로 옳은 것은?',['O가 A, B에 대해 우성','A와 B는 O에 대해 우성, A와 B 사이는 우열이 없다','A가 B에 대해 우성','모두 우열이 없다'],1,'A와 B는 O에 대해 우성이고, A와 B가 함께 있으면 AB형이 돼요.'],
+ ['A형(AO)인 아버지와 B형(BO)인 어머니 사이에서 태어날 수 있는 자녀의 혈액형은?',['A형, B형만','AB형만','A형, B형, AB형만','A형, B형, AB형, O형 모두'],3,'자녀는 AB, AO, BO, OO가 될 수 있어서 네 가지 혈액형이 모두 나와요.'],
+ ['AB형인 아버지와 O형인 어머니 사이에서 태어날 수 있는 자녀의 혈액형은?',['A형, B형','AB형, O형','A형, B형, AB형','O형만'],0,'AB × OO → AO, BO이므로 A형과 B형만 나와요.'],
+ ['O형 자녀가 태어날 수 없는 부모 조합은?',['A형 × B형','A형 × O형','B형 × O형','AB형 × O형'],3,'AB형 부모는 O 대립유전자가 없어서 O형(OO) 자녀가 태어날 수 없어요.'],
+ ['O형인 사람의 유전자형은?',['AO','BO','OO','AB'],2,'O는 A, B에 대해 열성이므로 O형은 OO 한 가지뿐이에요.']
+];
+const QN=6;let Q=[],ans={};
+function deal(){Q=[...BANK].sort(()=>Math.random()-.5).slice(0,QN);ans={};rq()}
+function rq(){
+  $('#ql').innerHTML=Q.map((q,i)=>{const a=ans[i];return `<div class="card q${a!==undefined?' done':''}" data-i="${i}"><p class="qn" style="margin:0">문제 ${i+1}</p><h3>${q[0]}</h3>
+${q[1].map((o,j)=>`<button class="op${a!==undefined?(j===q[2]?' r':j===a?' w':''):''}" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}
+<div class="ex"><b>${a===q[2]?'정답이에요!':'아쉬워요!'}</b> ${q[3]}</div></div>`}).join('');
+  $('#qs').textContent=`${Object.keys(ans).filter(i=>ans[i]===Q[i][2]).length} / ${QN} 정답`;
+  $('#qinfo').textContent=`문제은행 ${BANK.length}문제 중 ${QN}문제가 무작위로 나와요`;
+}
+$('#ql').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.closest('.q').dataset.i;if(ans[i]!==undefined)return;ans[i]=+b.dataset.j;rq()};
+$('#qr').onclick=deal;
+deal();
+}
+</script>
+<!--mfix--><style>@media(max-width:700px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}#tabs button{white-space:nowrap;font-size:14.5px;padding:8px 6px}.tools{left:10px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:13px;padding:5px 8px;white-space:nowrap}}</style><!--/mfix-->
+<a href="../#life-science" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>

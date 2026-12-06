@@ -12,5 +12,6 @@
   {"id": "forces", "artifact": "https://claude.ai/artifact/LyrBASjGLc9iU42Pt1SDbP", "file": "physics/forces.html", "back": "../#physics"},
   {"id": "ohm", "artifact": "https://claude.ai/artifact/4GEPzDFz7rAU56MsHqndW6", "file": "physics/ohm.html", "back": "../#physics"},
   {"id": "induction", "artifact": "https://claude.ai/artifact/MQB54nwvBqP4kUnxgNFzYT", "file": "physics/induction.html", "back": "../#physics"},
-  {"id": "energy", "artifact": "https://claude.ai/artifact/1ZyBaXCqgTH7kxNrmSET5o", "file": "physics/energy.html", "back": "../#physics"}
+  {"id": "energy", "artifact": "https://claude.ai/artifact/1ZyBaXCqgTH7kxNrmSET5o", "file": "physics/energy.html", "back": "../#physics"},
+  {"id": "heredity", "artifact": "https://claude.ai/artifact/XYu2baQngD11QFLwjT4sp9", "file": "life-science/heredity.html", "back": "../#life-science"}
 ]
