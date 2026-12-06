@@ -51,6 +51,8 @@ def build(src: str, back: str) -> str:
         i = out.lower().rfind("</html>")
     if i < 0:
         i = len(out)
+    if 'id="only-light"' not in out:  # 폰 다크 모드가 화면을 검게 바꾸지 않게
+        out = re.sub(r"<head[^>]*>", lambda m: m.group(0) + '<meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>', out, count=1, flags=re.I)
     fix = MFIX if "life-science" in back else ""
     return out[:i] + fix + BTN.format(back=back) + WM + out[i:]
 
