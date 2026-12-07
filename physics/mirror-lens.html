@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거울과 렌즈의 상</title>
+<style>
+/* VOICE: 귀엽지만 세련된 수업용 실험실 / IDEA: 병아리 삐약이가 거울·렌즈 앞에 서 보는 빛 실험실 / PICTURE: 광선 그림 캔버스
+   COLOUR: 연한 라벤더 단색 바탕, 인디고 주제색, 광선 노랑·분홍·하늘, 금색 배지 / TYPE: 이서윤체 / LAYOUT: 왼쪽 위 제목, 오른쪽 위 알약 탭 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{color-scheme:light;--bg:#F1EFF8;--ink:#2E3048;--sub:#666A86;--theme:#5A5EA6;--soft:#E6E5F4;--line:#D9D8EA;--gold:#C9A24B;--r1:#F0A22E;--r2:#E8789A;--r3:#3FA2C9;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun',system-ui,sans-serif;overflow-x:clip}
+button,input{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.tag{display:inline-block;background:var(--theme);color:#fff;border-radius:999px;padding:3px 14px;font-size:14px}
+h1{margin:8px 0 2px;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--theme)}
+.sub{margin:0;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:9px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.tab.on{background:var(--theme);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.grid2{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:19px}
+.badge{background:var(--gold);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#FBFAFE;touch-action:pan-y;cursor:grab}
+.hint{font-size:14px;color:var(--sub);margin:0}
+.foot{margin-top:10px}
+.cvw{position:relative}
+.rayb{position:absolute;right:10px;bottom:10px;border:0;background:var(--theme);color:#fff;border-radius:999px;font-size:15px;padding:6px 14px;min-height:38px;cursor:pointer}
+.rayb:not(.on){opacity:.65}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:rgba(40,40,70,.07);border-radius:15px;padding:4px}
+.seg button{border:0;background:transparent;color:#6F6A85;border-radius:12px;font-size:17px;padding:6px 14px;min-height:36px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--theme);box-shadow:0 2px 0 rgba(40,40,70,.14),0 0 0 1.5px rgba(40,40,70,.08)}
+.ch .seg+.badge{margin-left:auto}
+.ctl{margin-bottom:12px}.ctl label{display:flex;justify-content:space-between}.ctl b{color:var(--theme)}
+input[type=range]{width:100%;accent-color:var(--theme);height:30px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:8px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.pill.main,.pill.on{background:var(--theme);color:#fff}
+.pill.sm{font-size:15px;padding:5px 14px;min-height:38px}
+.fm{background:var(--soft);border-radius:14px;padding:10px 12px;margin:6px 0 12px;font-size:15px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.lg i{display:inline-block;width:22px;height:4px;border-radius:4px;vertical-align:middle;margin-right:5px}
+.res{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;align-items:center;margin-bottom:8px}
+.res span{color:var(--sub);font-size:15px}.res b{font-size:19px;color:var(--ink);font-weight:normal}
+.chip{display:inline-block;border-radius:999px;padding:1px 12px;background:var(--soft);color:var(--theme)}
+.msg{font-size:15px;color:var(--theme);background:#FFF8E8;border:2px dashed #EBD7A4;border-radius:14px;padding:8px 12px;min-height:2.2em}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--sub);font-weight:normal;white-space:nowrap}
+tr.now td{background:#FFF6DE}
+td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto}
+.mi{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.mi summary{cursor:pointer;list-style:none}.mi summary::-webkit-details-marker{display:none}
+.mi summary span{color:var(--gold)}.mi p{margin:8px 0 0;color:var(--theme)}
+.q{margin-bottom:14px}.qh{display:flex;gap:8px;align-items:flex-start;font-size:18px;margin-bottom:10px}
+.opts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16px;cursor:pointer;min-height:44px;color:var(--ink)}
+.opt.right{border-color:#5BA57A;background:#EAF6EE}.opt.wrong{border-color:var(--r2);background:#FCEBF0}
+.exp{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--theme)}
+.score{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <span class="tag">중학교 과학 · 빛과 파동</span>
+    <h1>거울과 렌즈의 상</h1>
+    <p class="sub">병아리 삐약이를 거울과 렌즈 앞에 세우고, 상의 크기와 모습이 어떻게 바뀌는지 관찰해 봐요</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-t="0">① 거울의 상</button>
+    <button class="tab" data-t="1">② 렌즈의 상</button>
+    <button class="tab" data-t="2">③ 확인 퀴즈</button>
+  </nav>
+</header>
+
+<!-- ① 거울 -->
+<section class="panel on" id="p0">
+ <div class="grid">
+  <div class="card"><div class="ch"><div class="seg" id="k0"><button class="on" data-k="plane">평면거울</button><button data-k="concave">오목거울</button><button data-k="convex">볼록거울</button></div><span class="badge">실험 ①</span>거울에 비친 삐약이</div><div class="cvw"><canvas id="c0"></canvas><button class="rayb on" id="ray0">빛의 경로 보기</button></div>
+   <div class="foot"><p class="hint">👆 삐약이를 손가락으로 끌어서 거울과의 거리를 바꿀 수 있어요. 흐린 삐약이가 상이에요.</p></div></div>
+  <div class="card">
+   <div class="ctl"><label>물체와 거울 사이 거리 <span><b id="d0v">25</b> cm</span></label><input type="range" id="d0" min="3" max="34" step="1" value="25"></div>
+   <div class="fm" id="fm0"></div>
+   <div class="res"><span>상의 크기</span><b id="s0"></b><span>상의 모습</span><b id="o0"></b></div>
+   <div class="msg" id="m0"></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">정리</span>거울에 생기는 상</div>
+   <div class="scroll"><table><thead><tr><th>거울</th><th>물체의 위치</th><th>상의 모습</th><th>생활 속 이용</th></tr></thead><tbody id="t0">
+    <tr data-r="plane"><td>평면거울</td><td>어디든</td><td>물체와 같은 크기, 바로 선 상 (좌우가 바뀜)</td><td>거울, 잠망경</td></tr>
+    <tr data-r="concave-n"><td>오목거울</td><td>가까이 (초점 안쪽)</td><td>크고 바로 선 상</td><td>화장용 거울, 치과용 거울</td></tr>
+    <tr data-r="concave-f"><td>오목거울</td><td>멀리 (초점 밖)</td><td>거꾸로 선 상</td><td>손전등 반사경, 태양열 조리기 <small>(빛을 모으거나 나란하게 보냄)</small></td></tr>
+    <tr data-r="convex"><td>볼록거울</td><td>어디든</td><td>작고 바로 선 상 (넓은 범위가 보임)</td><td>자동차 측면 거울, 굽은 도로 반사경</td></tr>
+   </tbody></table></div></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 평면거울에서 삐약이를 멀리 옮기면 상의 크기는 어떻게 될까요?</summary><p>상의 크기는 변하지 않고 언제나 물체와 같아요. 상은 거울 뒤, 물체와 같은 거리에 있는 것처럼 보여요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 볼록거울에서 거리를 아무리 바꿔도 변하지 않는 것은?</summary><p>상은 항상 물체보다 작고 바로 서 있어요. 작게 보이는 대신 넓은 범위를 볼 수 있어서 자동차 측면 거울에 써요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 오목거울에서 바로 선 상이 거꾸로 선 상으로 바뀌는 곳은 어디일까요?</summary><p>초점(F)을 지날 때 바뀌어요. 초점보다 가까우면 크고 바로 선 상, 초점보다 멀면 거꾸로 선 상이 생겨요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ② 렌즈 -->
+<section class="panel" id="p1">
+ <div class="grid">
+  <div class="card"><div class="ch"><div class="seg" id="k1"><button class="on" data-k="convex">볼록렌즈</button><button data-k="concave">오목렌즈</button></div><span class="badge">실험 ②</span>렌즈로 본 삐약이</div><div class="cvw"><canvas id="c1"></canvas><button class="rayb on" id="ray1">빛의 경로 보기</button></div>
+   <div class="foot"><p class="hint">👆 삐약이를 손가락으로 끌어서 렌즈와의 거리를 바꿀 수 있어요. 흐린 삐약이가 상이에요.</p></div></div>
+  <div class="card">
+   <div class="ctl"><label>물체와 렌즈 사이 거리 <span><b id="d1v">6</b> cm</span></label><input type="range" id="d1" min="3" max="34" step="1" value="6"></div>
+   <div class="fm" id="fm1"></div>
+   <div class="res"><span>상의 크기</span><b id="s1"></b><span>상의 모습</span><b id="o1"></b></div>
+   <div class="msg" id="m1"></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">정리</span>렌즈로 보이는 상</div>
+   <div class="scroll"><table><thead><tr><th>렌즈</th><th>물체의 위치</th><th>상의 모습</th><th>생활 속 이용</th></tr></thead><tbody id="t1">
+    <tr data-r="convex-n"><td>볼록렌즈</td><td>가까이 (초점 안쪽)</td><td>크고 바로 선 상</td><td>돋보기, 원시 교정 안경</td></tr>
+    <tr data-r="convex-f"><td>볼록렌즈</td><td>멀리 (초점 밖)</td><td>거꾸로 선 상</td><td>사진기, 현미경, 망원경</td></tr>
+    <tr data-r="concave"><td>오목렌즈</td><td>어디든</td><td>작고 바로 선 상</td><td>근시 교정 안경, 현관문 렌즈</td></tr>
+   </tbody></table></div></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 볼록렌즈를 돋보기로 쓰려면 삐약이를 어디에 두어야 할까요?</summary><p>초점(F)보다 렌즈에 가까이 두어야 해요. 그러면 크고 바로 선 상이 보여요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 볼록렌즈에서 거꾸로 선 상이 삐약이와 같은 크기가 되는 거리는?</summary><p>초점 거리의 2배(2F, 20 cm)에 두면 같은 크기의 거꾸로 선 상이 생겨요. 그보다 멀면 작아지고, 가까우면(초점 밖) 커져요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 오목렌즈로 바꾸고 거리를 바꿔 보세요. 상은 어떤가요?</summary><p>물체가 어디에 있든 항상 작고 바로 선 상이 보여요. 오목렌즈는 빛을 퍼지게 하기 때문이에요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ③ 확인 퀴즈 -->
+<section class="panel" id="p2">
+ <div class="card score"><div class="ch" style="margin:0"><span class="badge">확인 퀴즈</span>맞힌 문제 <b id="sc" style="color:var(--theme)">0</b> / <span id="sn"></span></div><button class="pill" id="qr">↺ 새 문제 풀기</button></div>
+ <div id="quiz"></div>
+</section>
+</div>
+
+<script>
+{
+const W=1000,H=460,A=230,K=12,F=10,OH=72,HALF=150;
+const $=id=>document.getElementById(id);
+const col={r1:'#F0A22E',r2:'#E8789A',r3:'#3FA2C9',ink:'#2E3048',sub:'#8A8DA8',theme:'#5A5EA6'};
+function cv(id){const c=$(id),d=Math.min(window.devicePixelRatio||1,2);c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+
+/* 귀여운 병아리: 발이 축 위, 키 OH(px). h<0 이면 거꾸로, dir=-1 이면 왼쪽을 봄 */
+function chick(x,X,Y,h,dir,alpha){
+ if(Math.abs(h)<1)return;const s=Math.abs(h)/60;
+ x.save();x.globalAlpha=alpha;x.translate(X,Y);x.scale(dir*s,(h>0?1:-1)*s);
+ x.fillStyle='#F29A3A';x.fillRect(-8,-4,3,4);x.fillRect(3,-4,3,4);x.fillRect(-11,-1.5,8,1.5);x.fillRect(0,-1.5,8,1.5);
+ x.fillStyle='#FFD45C';x.beginPath();x.ellipse(0,-22,20,18,0,0,7);x.fill();
+ x.beginPath();x.arc(6,-44,13,0,7);x.fill();
+ x.beginPath();x.moveTo(3,-55);x.quadraticCurveTo(4,-62,9,-60);x.quadraticCurveTo(7,-57,7,-55);x.fill();
+ x.fillStyle='#F5BE3A';x.beginPath();x.ellipse(-5,-22,10,7,-.3,0,7);x.fill();
+ x.fillStyle='#2E3048';x.beginPath();x.arc(11,-46,2.4,0,7);x.fill();
+ x.fillStyle='rgba(240,120,140,.5)';x.beginPath();x.arc(9,-39.5,3.2,0,7);x.fill();
+ x.fillStyle='#F29A3A';x.beginPath();x.moveTo(18,-46);x.lineTo(26,-42.5);x.lineTo(18,-39);x.closePath();x.fill();
+ x.restore();}
+
+function arrowOn(x,x1,y1,dx,dy,c){const L=Math.hypot(dx,dy);if(!L)return;const ux=dx/L,uy=dy/L;
+ x.fillStyle=c;x.beginPath();x.moveTo(x1+ux*7,y1+uy*7);x.lineTo(x1-ux*5-uy*5,y1-uy*5+ux*5);x.lineTo(x1-ux*5+uy*5,y1-uy*5-ux*5);x.closePath();x.fill()}
+
+/* 하나의 모의실험(거울 또는 렌즈) */
+function Sim(o){
+ const x=cv(o.cv);const S={kind:o.kind,type:o.type,d:+$(o.sl).value,rays:true};
+ const X0=o.kind==='mirror'?560:500;          // 거울/렌즈 위치(px)
+ const sy=y=>A-y;
+ function fpx(){ // 초점 거리(px, 부호): 모으는 쪽 +, 퍼뜨리는 쪽 -, 평면은 Infinity
+  if(S.type==='plane')return Infinity;
+  const conv=(S.kind==='mirror'&&S.type==='concave')||(S.kind==='lens'&&S.type==='convex');return (conv?1:-1)*F*K}
+ function image(){const f=fpx(),d=S.d*K;
+  if(f===Infinity)return{di:-d,m:1};
+  if(Math.abs(d-f)<1e-6)return null;
+  const di=d*f/(d-f);return{di,m:-di/d}}
+ // 출발 후 광선: 위치 t에 대한 점 (렌즈: 오른쪽으로, 거울: 왼쪽으로 진행)
+ function outSlope(yh,s){const f=fpx();return f===Infinity?s:s-yh/f}
+ function drawElement(){
+  x.lineWidth=4;x.strokeStyle='#7C80BE';x.fillStyle='rgba(150,205,240,.45)';
+  if(S.kind==='mirror'){const c=(S.type==='concave'?-1:S.type==='convex'?1:0)*14/(HALF*HALF);
+   x.beginPath();for(let y=-HALF;y<=HALF;y+=5){const px=X0+c*y*y;y===-HALF?x.moveTo(px,sy(y)):x.lineTo(px,sy(y))}x.stroke();
+   x.lineWidth=1.6;x.strokeStyle='#B5B7D9';for(let y=-HALF+6;y<=HALF;y+=13){const px=X0+c*y*y+2;x.beginPath();x.moveTo(px,sy(y));x.lineTo(px+10,sy(y-8));x.stroke()}
+  }else{x.beginPath();
+   if(S.type==='convex'){x.moveTo(X0,sy(HALF));x.quadraticCurveTo(X0+34,A,X0,sy(-HALF));x.quadraticCurveTo(X0-34,A,X0,sy(HALF))}
+   else{x.moveTo(X0-17,sy(HALF));x.lineTo(X0+17,sy(HALF));x.quadraticCurveTo(X0-1,A,X0+17,sy(-HALF));x.lineTo(X0-17,sy(-HALF));x.quadraticCurveTo(X0+1,A,X0-17,sy(HALF))}
+   x.closePath();x.fill();x.lineWidth=2.5;x.stroke()}
+ }
+ function mark(px,t){if(px<10||px>W-10)return;x.fillStyle=col.theme;x.beginPath();x.arc(px,A,4.5,0,7);x.fill();
+  x.font='22px IsYun,sans-serif';x.textAlign='center';x.fillText(t,px,A+28)}
+ function draw(){
+  x.clearRect(0,0,W,H);
+  // 광축
+  x.setLineDash([6,6]);x.strokeStyle='#C9C8E0';x.lineWidth=1.5;x.beginPath();x.moveTo(0,A);x.lineTo(W,A);x.stroke();x.setLineDash([]);
+  // 초점 표시
+  if(S.type!=='plane'){const f=F*K;
+   if(S.kind==='mirror'){if(S.type==='concave'){mark(X0-f,'F');mark(X0-2*f,'2F')}else{mark(X0+f,'F')}}
+   else{mark(X0-f,'F');mark(X0+f,'F');mark(X0-2*f,'2F');mark(X0+2*f,'2F')}}
+  drawElement();
+  const xo=X0-S.d*K,img=image(),f=fpx();
+  // 광선
+  if(S.rays){
+   const list=[[OH,0,col.r1],[0,-OH/(X0-xo),col.r2]]; // [닿는 높이, 들어오는 기울기]
+   if(f!==Infinity){const P=X0-f;if(Math.abs(P-xo)>1e-6){const s=(0-OH)/(P-xo),yh=OH+s*(X0-xo);if(Math.abs(yh)<HALF-4)list.push([yh,s,col.r3])}}
+   x.lineWidth=2.6;
+   list.forEach(([yh,s,c])=>{const so=outSlope(yh,s),dir=S.kind==='mirror'?-1:1;
+    x.strokeStyle=c;x.setLineDash([]);
+    x.beginPath();x.moveTo(xo,sy(OH));x.lineTo(X0,sy(yh));x.stroke();
+    arrowOn(x,(xo+X0)/2,sy((OH+yh)/2),X0-xo,-(yh-OH),c);
+    const T=1400;x.beginPath();x.moveTo(X0,sy(yh));x.lineTo(X0+dir*T,sy(yh+so*T));x.stroke();
+    arrowOn(x,X0+dir*90,sy(yh+so*90),dir,-so,c);
+    // 상이 거울 뒤/렌즈 앞쪽에 생기면 점선으로 연장
+    if(img&&img.di<0){const t=-img.di;x.setLineDash([5,6]);x.globalAlpha=.75;x.beginPath();x.moveTo(X0,sy(yh));x.lineTo(X0-dir*t,sy(yh-so*t));x.stroke();x.setLineDash([]);x.globalAlpha=1}
+   });
+  }
+  // 물체
+  chick(x,xo,A,OH,1,1);
+  x.font='21px IsYun,sans-serif';x.textAlign='center';x.fillStyle=col.ink;x.fillText('물체',xo,A+28);
+  // 상
+  if(img){const xi=S.kind==='mirror'?X0-img.di:X0+img.di,hi=img.m*OH;
+   x.save();x.beginPath();x.rect(0,0,W,H);x.clip();
+   chick(x,xi,A,hi,S.kind==='mirror'?-1:1,.5);
+   if(xi>-20&&xi<W+20&&Math.abs(hi)<A-10){x.fillStyle=col.theme;x.fillText('상',xi,hi>0?A+28:A-hi+24)}
+   x.restore()}
+  // 이름표
+  x.font='22px IsYun,sans-serif';x.fillStyle=col.theme;x.textAlign='center';x.fillText(o.names[S.type],X0,sy(HALF)-12);
+ }
+ function info(){const img=image(),f=fpx();
+  $(o.dv).textContent=S.d;
+  const fmTxt=S.kind==='mirror'
+   ?(S.type==='plane'?'평면거울은 빛을 <b>반사</b>해요. 반사된 빛을 거꾸로 이은 곳에 상이 보여요.':'거울은 빛을 <b>반사</b>해요. 초점 거리(F) = 10 cm')
+   :'렌즈는 빛을 <b>굴절</b>시켜요. 초점 거리(F) = 10 cm';
+  const lg=`<div class="lg"><span><i style="background:${col.r1}"></i>나란히 들어온 빛</span><span><i style="background:${col.r2}"></i>${S.kind==='mirror'?'거울 중심으로 간 빛':'렌즈 중심을 지난 빛'}</span>${S.type==='plane'?'':`<span><i style="background:${col.r3}"></i>초점 쪽으로 간 빛</span>`}</div>`;
+  $(o.fm).innerHTML=fmTxt+lg;
+  let sz,or,msg,row;
+  if(!img){sz='—';or='—';msg=`삐약이가 초점(F)에 있으면 ${S.kind==='mirror'?'반사된':'굴절된'} 빛이 나란히 나아가서 상이 생기지 않아요.`;row=null}
+  else{const a=Math.abs(img.m);
+   sz=a>1.02?`물체보다 커요 <span class="chip">약 ${a.toFixed(1)}배</span>`:a<0.98?`물체보다 작아요 <span class="chip">약 ${a.toFixed(1)}배</span>`:'물체와 같아요';
+   or=img.m>0?'바로 선 상':'거꾸로 선 상';
+   if(a>3.5)sz+=' <small>(화면 밖까지 커져요)</small>';
+   const conv=f!==Infinity&&f>0,near=S.d<F;
+   if(S.type==='plane'){or+=' · 좌우가 바뀜';msg=`삐약이가 거울에서 ${S.d} cm 떨어져 있으면, 상은 거울 뒤 ${S.d} cm에 있는 것처럼 보여요.`;row='plane'}
+   else if(!conv){msg='물체가 어디에 있든 항상 작고 바로 선 상이 생겨요.';row=S.kind==='mirror'?'convex':'concave'}
+   else{row=S.type+(near?'-n':'-f');const use=S.kind==='mirror'?'화장용 거울':'돋보기';
+    msg=near?`초점보다 가까워요 → 크고 바로 선 상! (${use}처럼)`
+     :S.d===2*F?'초점 거리의 2배(2F)에 있어요 → 같은 크기의 거꾸로 선 상'
+     :S.d<2*F?'초점과 2F 사이에 있어요 → 크고 거꾸로 선 상'
+     :'2F보다 멀리 있어요 → 작고 거꾸로 선 상'}}
+  $(o.s).innerHTML=sz;$(o.o).textContent=or;$(o.m).textContent=msg;
+  document.querySelectorAll('#'+o.tb+' tr').forEach(r=>r.classList.toggle('now',r.dataset.r===row));
+  draw()}
+ $(o.sl).oninput=e=>{S.d=+e.target.value;info()};
+ document.querySelectorAll('#'+o.kb+' button').forEach(b=>b.onclick=()=>{S.type=b.dataset.k;document.querySelectorAll('#'+o.kb+' button').forEach(p=>p.classList.toggle('on',p===b));info()});
+ $(o.rb).onclick=()=>{S.rays=!S.rays;$(o.rb).classList.toggle('on',S.rays);$(o.rb).textContent=S.rays?'빛의 경로 보기':'빛의 경로 숨김';draw()};
+ // 끌기
+ const c=$(o.cv);let drag=false;
+ function setX(e){const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;const d=Math.round((X0-px)/K);S.d=Math.max(3,Math.min(34,d));$(o.sl).value=S.d;info()}
+ c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;if(px<X0-10){drag=true;c.setPointerCapture(e.pointerId);setX(e)}});
+ c.addEventListener('pointermove',e=>{if(drag)setX(e)});
+ ['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>drag=false));
+ info();
+ if(document.fonts)document.fonts.ready.then(draw);
+}
+Sim({kind:'mirror',type:'plane',cv:'c0',sl:'d0',dv:'d0v',fm:'fm0',s:'s0',o:'o0',m:'m0',tb:'t0',kb:'k0',rb:'ray0',names:{plane:'평면거울',concave:'오목거울',convex:'볼록거울'}});
+Sim({kind:'lens',type:'convex',cv:'c1',sl:'d1',dv:'d1v',fm:'fm1',s:'s1',o:'o1',m:'m1',tb:'t1',kb:'k1',rb:'ray1',names:{convex:'볼록렌즈',concave:'오목렌즈'}});
+
+/* ---------- 확인 퀴즈 (문제은행) ---------- */
+const Q=[
+ ['평면거울에 비친 상에 대한 설명으로 옳은 것은?',['물체보다 크다','거꾸로 선 상이다','물체와 크기가 같고 좌우가 바뀌어 보인다','거울에서 멀어질수록 상이 작아진다'],2,'평면거울의 상은 물체와 크기가 같은 바로 선 상이고, 좌우가 바뀌어 보여요.'],
+ ['평면거울에서 2 m 떨어져 서 있어요. 나와 거울 속 상 사이의 거리는?',['1 m','2 m','4 m','8 m'],2,'상은 거울 뒤 2 m에 있는 것처럼 보이므로, 나와 상 사이는 2 + 2 = 4 m예요.'],
+ ['구급차 앞에 글자를 좌우가 바뀌게 써 놓는 까닭은?',['멀리서도 잘 보이게 하려고','앞차 운전자가 평면거울(룸미러)로 볼 때 바르게 읽히도록','글자를 크게 보이게 하려고','빛을 모으려고'],1,'평면거울에 비친 상은 좌우가 바뀌므로, 미리 바꿔 써 두면 거울로 볼 때 바르게 보여요.'],
+ ['볼록거울에 생기는 상의 모습은?',['항상 크고 바로 선 상','항상 작고 바로 선 상','항상 거꾸로 선 상','거리에 따라 거꾸로 서기도 한다'],1,'볼록거울은 물체가 어디에 있든 항상 작고 바로 선 상이 생겨요.'],
+ ['자동차 측면 거울이나 굽은 도로의 반사경에 볼록거울을 쓰는 까닭은?',['상이 크게 보여서','넓은 범위를 볼 수 있어서','빛을 한 점에 모을 수 있어서','상이 거꾸로 보여서'],1,'볼록거울은 상이 작게 보이는 대신 넓은 범위를 볼 수 있어요.'],
+ ['오목거울에 얼굴을 아주 가까이 대면 보이는 상은?',['작고 바로 선 상','크고 바로 선 상','작고 거꾸로 선 상','상이 생기지 않는다'],1,'물체가 초점보다 가까우면 오목거울에는 크고 바로 선 상이 생겨요. 그래서 화장용 거울로 써요.'],
+ ['숟가락의 오목한 면을 멀리서 들여다보면 얼굴이 어떻게 보일까요?',['크고 바로 선 모습','작고 바로 선 모습','거꾸로 선 모습','좌우만 바뀐 같은 크기의 모습'],2,'숟가락 안쪽은 오목거울이에요. 초점보다 멀리 있는 얼굴은 거꾸로 선 상으로 보여요.'],
+ ['오목거울에 거울의 축과 나란하게 들어온 빛은 반사된 후 어떻게 될까요?',['한 점(초점)에 모인다','넓게 퍼진다','같은 방향으로 되돌아간다','거울을 통과한다'],0,'오목거울은 나란한 빛을 반사하여 초점에 모아요. 태양열 조리기가 이 성질을 이용해요.'],
+ ['볼록렌즈를 돋보기로 쓸 때 물체를 두어야 하는 곳은?',['초점보다 렌즈에 가까운 곳','초점 위','초점 거리의 2배보다 먼 곳','어디든 상관없다'],0,'물체가 초점보다 가까이 있을 때 볼록렌즈로 크고 바로 선 상을 볼 수 있어요.'],
+ ['볼록렌즈로 멀리 있는 창밖 풍경을 보면 어떻게 보일까요?',['크고 바로 선 모습','거꾸로 선 모습','항상 같은 크기','아무것도 보이지 않는다'],1,'물체가 초점보다 멀리 있으면 볼록렌즈에는 거꾸로 선 상이 생겨요.'],
+ ['오목렌즈로 물체를 보았을 때 상의 모습은?',['항상 작고 바로 선 상','항상 크고 바로 선 상','항상 거꾸로 선 상','멀리 있으면 거꾸로 선 상'],0,'오목렌즈는 빛을 퍼지게 하여, 물체가 어디에 있든 항상 작고 바로 선 상이 보여요.'],
+ ['근시인 사람이 쓰는 안경 렌즈는?',['볼록렌즈','오목렌즈','평면거울','볼록거울'],1,'근시 교정에는 빛을 퍼지게 하는 오목렌즈를 써요. 원시 교정에는 볼록렌즈를 써요.'],
+ ['물체의 위치에 따라 거꾸로 선 상이 생길 수 있는 것끼리 짝지은 것은?',['평면거울, 볼록거울','볼록거울, 오목렌즈','오목거울, 볼록렌즈','평면거울, 오목렌즈'],2,'오목거울과 볼록렌즈는 물체가 초점보다 멀리 있으면 거꾸로 선 상이 생겨요.'],
+ ['거울과 렌즈에서 상이 생기는 까닭을 바르게 짝지은 것은?',['거울 - 굴절, 렌즈 - 반사','거울 - 반사, 렌즈 - 굴절','둘 다 반사','둘 다 굴절'],1,'거울은 빛의 반사로, 렌즈는 빛의 굴절로 상을 만들어요.'],
+ ['볼록렌즈에서 물체를 초점 거리의 2배(2F)에 두면 생기는 상은?',['크고 바로 선 상','작고 거꾸로 선 상','같은 크기의 거꾸로 선 상','상이 생기지 않는다'],2,'2F에 있는 물체는 볼록렌즈 반대편에 같은 크기의 거꾸로 선 상을 만들어요.'],
+ ['렌즈의 축과 나란하게 들어온 빛이 렌즈를 지난 후 넓게 퍼지는 렌즈는?',['볼록렌즈','오목렌즈','두 렌즈 모두','어느 렌즈도 아니다'],1,'오목렌즈는 빛을 퍼지게 하고, 볼록렌즈는 빛을 초점에 모아요.']
+];
+const QN=8;let sc=0;$('sn').textContent=QN;
+function renderQ(){sc=0;$('sc').textContent=0;const pick=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,QN);$('quiz').innerHTML=pick.map((i,n)=>[Q[i],i,n]).map(([q,i,n])=>`<div class="card q" data-i="${i}"><div class="qh"><span class="badge">Q${n+1}</span><span>${q[0]}</span></div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div><div class="exp" hidden></div></div>`).join('')}
+$('quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;c.dataset.done=1;
+ const q=Q[+c.dataset.i],j=+b.dataset.j,ok=j===q[2];c.querySelectorAll('.opt').forEach((o,k)=>{if(k===q[2])o.classList.add('right')});if(!ok)b.classList.add('wrong');
+ const ex=c.querySelector('.exp');ex.hidden=false;ex.textContent=(ok?'정답이에요! ':'아쉬워요. ')+q[3];if(ok)$('sc').textContent=++sc};
+$('qr').onclick=renderQ;
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{const n=+t.dataset.t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i===n))});
+renderQ();
+}
+</script>
+<a href="../#physics" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--qslide--><script src="../qslide.js"></script><!--/qslide-->
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>
