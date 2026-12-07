@@ -29,6 +29,9 @@ h1{font-size:clamp(30px,4.2vw,42px);line-height:1.1;margin:8px 0 4px;color:var(-
 .badge{display:inline-block;background:var(--goldL);color:#8A6A22;border:1.5px solid var(--gold);border-radius:99px;padding:2px 12px;font-size:15px}
 .pill{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;min-height:44px}
 .pill.on{border-color:var(--main);background:var(--mainL);color:var(--main)}
+.seg{display:inline-flex;flex-wrap:nowrap;gap:0!important;border:2px solid var(--line);border-radius:99px;background:#fff;padding:4px;max-width:100%}
+.seg .pill{border:0;border-radius:99px;flex:1 1 auto;white-space:nowrap}
+.seg .pill.on{background:var(--main);color:#fff}
 .btn{border:0;background:var(--main);color:#fff;border-radius:99px;padding:9px 18px;min-height:44px}
 .btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -109,7 +112,7 @@ h3{font-size:18px;margin:0 0 6px}
 .rrow span:last-child{text-align:right}
 </style>
 <section class="view" id="v2">
-  <div class="row" style="margin-bottom:12px">
+  <div class="row seg" style="margin-bottom:12px">
     <button class="pill on" data-m="auto">상염색체 유전 (귓불 모양)</button>
     <button class="pill" data-m="abo">ABO식 혈액형</button>
     <button class="pill" data-m="sex">성염색체 유전 (적록 색맹)</button>
