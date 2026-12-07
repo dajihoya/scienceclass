@@ -57,6 +57,27 @@ summary{cursor:pointer;color:var(--main)}
 .op.wrong{border-color:var(--grav);background:#FBEAE8}
 .ex{display:none;margin-top:6px;font-size:15px;color:var(--sub);background:var(--soft);border-radius:10px;padding:8px 10px}
 .ex.on{display:block}
+/* 확인 퀴즈 — 다른 시뮬레이션과 같은 형식 */
+.qb{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.qb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qb-head h2{margin:0;font-size:24px;font-weight:normal;color:var(--main)}
+.qb-badge{background:#CBA258;color:#fff;border-radius:999px;padding:5px 13px;font-size:15px}
+.qb-tip{margin:0;color:var(--main);opacity:.8;font-size:16px}
+#qs{display:flex;flex-direction:column;gap:14px}
+.qb-card{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.qb-q{display:flex;gap:10px;font-size:19px;line-height:1.55;margin-bottom:10px;word-break:keep-all}
+.qb-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px}
+.qb-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.qb-opts .op{margin:0;background:var(--soft);border:2px solid var(--line);border-radius:14px;font-size:17px;padding:11px 13px;line-height:1.4;min-height:48px;word-break:keep-all}
+.qb-opts .op:disabled{cursor:default;color:var(--ink)}
+.qb-opts .op.right{background:#EAF7EF;border-color:#2FA36B;color:#1F6E46}
+.qb-opts .op.wrong{background:#FDECEC;border-color:#E25555;color:#A33}
+.qb-card .ex{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.55;word-break:keep-all}
+.qb-card .ex.ok{background:#EAF7EF;color:#1F6E46}.qb-card .ex.no{background:#FFF1F1;color:#A33}
+.qb-foot{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.qb-score{font-size:19px;color:var(--main)}
+.qb-btn{font-family:inherit;border:none;border-radius:999px;background:var(--main);color:#fff;font-size:18px;padding:11px 22px;cursor:pointer}
+@media(max-width:600px){.qb-opts{grid-template-columns:1fr}}
 .copy{position:fixed;left:10px;bottom:8px;font-size:12px;color:var(--sub);opacity:.8;pointer-events:none;z-index:9}
 </style>
 </head>
@@ -206,8 +227,12 @@ summary{cursor:pointer;color:var(--main)}
 
 <!-- ⑤ 확인 퀴즈 -->
 <section class="panel" id="p5">
-  <div class="qtop"><span class="badge" id="score" style="margin:0;font-size:15px">맞힌 문제 0 / 8</span><button class="pill" id="q_rst">새 문제 풀기</button></div>
+  <div class="qb">
+  <div class="qb-head"><h2>🎯 확인 퀴즈</h2><span class="qb-badge" id="qbBadge">문제은행</span></div>
+  <p class="qb-tip">풀 때마다 새로운 문제가 나와요. 답을 고르면 바로 해설이 나와요.</p>
   <div class="qs" id="qs"></div>
+  <div class="qb-foot"><div class="qb-score" id="score"></div><button type="button" class="qb-btn" id="q_rst">🔄 새 문제 8개 풀기</button></div>
+  </div>
 </section>
 </div>
 
@@ -415,20 +440,22 @@ const Q=[
  {q:'멈춰 있는 상자를 10 N의 힘으로 당겼는데 움직이지 않았어요. 이때 마찰력은?',o:['0 N','5 N','10 N','20 N'],a:2,e:'상자가 멈춰 있으면 마찰력은 당기는 힘과 크기가 같고 방향이 반대예요.'},
  {q:'중력 때문에 나타나는 현상은?',o:['물이 높은 곳에서 낮은 곳으로 흐른다','고무줄 새총으로 돌을 날린다','배가 물에 뜬다','운동화가 잘 미끄러지지 않는다'],a:0,e:'지구가 물을 지구 중심 방향으로 당겨서 물이 아래로 흘러요.'}
 ];
-const N=8;let L=[];
-let score=0;
+const N=8,QL=['①','②','③','④'];let L=[];
+let score=0,done=0;
+function qScore(){const s=$('score');if(done<N){s.textContent='푼 문제 '+done+' / '+N+' · 맞힌 문제 '+score+'개';return;}
+  const r=score/N;s.textContent=(r===1?'🏆 ':r>=0.7?'🌟 ':r>=0.4?'🙂 ':'💪 ')+N+'문제 중 '+score+'문제 맞혔어요!'+(r===1?' 완벽해요!':r>=0.7?' 아주 잘했어요!':' 모의실험으로 다시 확인해 봐요!');}
 function renderQ(){
   L=Q.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).slice(0,N).map(v=>v[1]);
-  score=0;$('score').textContent='맞힌 문제 0 / '+N;
-  $('qs').innerHTML=L.map((x,i)=>`<div class="card" data-i="${i}"><div class="qn">Q${i+1}</div><p class="qq">${x.q}</p>
-  ${x.o.map((o,j)=>`<button class="op" data-j="${j}">${j+1}. ${o}</button>`).join('')}<div class="ex"></div></div>`).join('');
-  $('qs').querySelectorAll('.card').forEach(card=>{
-    const x=L[+card.dataset.i];let done=false;
+  score=0;done=0;$('qbBadge').textContent='문제은행 '+Q.length+'문제 중 '+N+'문제';qScore();
+  $('qs').innerHTML=L.map((x,i)=>`<div class="qb-card" data-i="${i}"><div class="qb-q"><span class="qb-n">${i+1}</span><div>${x.q}</div></div>
+  <div class="qb-opts">${x.o.map((o,j)=>`<button type="button" class="op" data-j="${j}">${QL[j]} ${o}</button>`).join('')}</div><div class="ex"></div></div>`).join('');
+  $('qs').querySelectorAll('.qb-card').forEach(card=>{
+    const x=L[+card.dataset.i];
     card.querySelectorAll('.op').forEach(b=>b.onclick=()=>{
-      if(done)return;done=true;const j=+b.dataset.j,ok=j===x.a;
+      if(card.dataset.done)return;card.dataset.done='1';const j=+b.dataset.j,ok=j===x.a;card.querySelectorAll('.op').forEach(y=>y.disabled=true);
       card.querySelectorAll('.op')[x.a].classList.add('right');if(!ok)b.classList.add('wrong');
-      if(ok){score++;$('score').textContent='맞힌 문제 '+score+' / '+N;}
-      const ex=card.querySelector('.ex');ex.innerHTML=(ok?'⭕ 정답! ':'❌ 아쉬워요. ')+x.e;ex.classList.add('on');
+      if(ok)score++;done++;qScore();
+      const ex=card.querySelector('.ex');ex.innerHTML=(ok?'⭕ 정답이에요! ':'❌ 아쉬워요. 정답은 '+QL[x.a]+'번이에요. ')+x.e;ex.className='ex on '+(ok?'ok':'no');
     });
   });
 }
