@@ -4,7 +4,7 @@
 if(window.__tabbar)return;window.__tabbar=1;
 var NUM='①②③④⑤⑥⑦⑧⑨';
 var css='.tbx{box-sizing:border-box;width:100%;flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-family:inherit}'+
-'.tbx button{font-family:inherit;cursor:pointer;white-space:nowrap;touch-action:manipulation;line-height:1.2}'+
+'.tbx button{font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation;line-height:1.2}'+
 '.tbx-l{display:inline-flex;flex-wrap:wrap;gap:3px;background:rgba(40,40,70,.07);border-radius:15px;padding:4px;box-shadow:inset 0 2px 0 rgba(40,40,70,.06)}'+
 '.tbx-l button{border:0;background:transparent;color:#6F6A85;border-radius:12px;font-size:17px;padding:6px 13px;min-height:36px}'+
 '.tbx-l button.on{background:#fff;color:#2E3445;box-shadow:0 2px 0 rgba(40,40,70,.14),0 0 0 1.5px rgba(40,40,70,.08)}'+
