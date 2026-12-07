@@ -118,6 +118,8 @@ header p{margin:2px 0 0;color:var(--muted);max-width:66ch}
 .side{display:flex;flex-direction:column;gap:14px}
 .group{display:flex;flex-direction:column;gap:8px}
 .group+.group{border-top:2px dashed var(--line);padding-top:14px}
+.under-sphere{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 6px;padding-top:12px;border-top:2px dashed var(--line)}.under-sphere .group+.group{border-top:0;padding-top:0}
+@media(max-width:600px){.under-sphere{grid-template-columns:1fr}}
 .big{font-family:var(--display);font-size:30px;line-height:1.1}
 .sub{font-size:13.5px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -182,19 +184,7 @@ dl.row dd small{display:block;font-weight:400;color:var(--muted);font-size:12.5p
         </div>
       </div>
       <canvas id="sphere" tabindex="0" aria-label="지구를 중심으로 한 천구 모형. 마우스를 누른 채 끌거나 화살표 키로 돌려 볼 수 있음"></canvas>
-      <div class="hint" id="viewTxt">마우스를 누른 채 끌면 모형이 따라 돌아요.</div>
-      <div class="legend">
-        <span><i style="border-color:var(--pole)"></i>천구의 적도</span>
-        <span><i style="border-color:var(--sun)"></i>관찰 별의 일주권</span>
-        <span><i style="border-color:var(--gold);border-top-style:dashed"></i>태양의 일주권</span>
-        <span><i style="border-color:var(--teal)"></i>일주운동 선 (적위 +75°, ±60°, ±30°)</span>
-        <span><i style="border-color:var(--bound);border-top-style:dashed"></i>주극성·전몰성 경계</span>
-        <span><i style="border-color:var(--hz)"></i>지평선</span>
-        <span><i style="border-color:#e5383b"></i>지구의 자전 방향</span>
-      </div>
-    </div>
-
-    <div class="card side">
+      <div class="under-sphere">
       <div class="group">
         <div class="label">관측자의 위도</div>
         <div class="big" id="latTxt">북위 37.5°</div>
@@ -224,6 +214,20 @@ dl.row dd small{display:block;font-weight:400;color:var(--muted);font-size:12.5p
         <div class="sub">천구는 1시간에 15°씩, 하루에 한 바퀴 돌아요.</div>
       </div>
 
+      </div>
+      <div class="hint" id="viewTxt">마우스를 누른 채 끌면 모형이 따라 돌아요.</div>
+      <div class="legend">
+        <span><i style="border-color:var(--pole)"></i>천구의 적도</span>
+        <span><i style="border-color:var(--sun)"></i>관찰 별의 일주권</span>
+        <span><i style="border-color:var(--gold);border-top-style:dashed"></i>태양의 일주권</span>
+        <span><i style="border-color:var(--teal)"></i>일주운동 선 (적위 +75°, ±60°, ±30°)</span>
+        <span><i style="border-color:var(--bound);border-top-style:dashed"></i>주극성·전몰성 경계</span>
+        <span><i style="border-color:var(--hz)"></i>지평선</span>
+        <span><i style="border-color:#e5383b"></i>지구의 자전 방향</span>
+      </div>
+    </div>
+
+    <div class="card side">
       <div class="group">
         <div class="label">낮과 밤</div>
         <div class="dn" id="dnTxt">—</div>
