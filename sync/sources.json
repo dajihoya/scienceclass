@@ -15,5 +15,6 @@
   {"id": "energy", "artifact": "https://claude.ai/artifact/1ZyBaXCqgTH7kxNrmSET5o", "file": "physics/energy.html", "back": "../#physics"},
   {"id": "heredity", "artifact": "https://claude.ai/artifact/XYu2baQngD11QFLwjT4sp9", "file": "life-science/heredity.html", "back": "../#life-science"},
   {"id": "cell-division", "artifact": "https://claude.ai/artifact/YUifg88VgPPU7sgDs43n9U", "file": "life-science/cell-division.html", "back": "../#life-science"},
-  {"id": "mirror-lens", "artifact": "https://claude.ai/artifact/RBwtuSgJxtxasnbginzTYg", "file": "physics/mirror-lens.html", "back": "../#physics"}
+  {"id": "mirror-lens", "artifact": "https://claude.ai/artifact/RBwtuSgJxtxasnbginzTYg", "file": "physics/mirror-lens.html", "back": "../#physics"},
+  {"id": "ion-precipitation", "artifact": "https://claude.ai/artifact/3bPXztFHHWikd5jt5P2pXe", "file": "chemistry/ion-precipitation.html", "back": "../#chemistry"}
 ]

@@ -59,8 +59,9 @@ def build(src: str, back: str) -> str:
     if 'id="only-light"' not in out:  # 폰 다크 모드가 화면을 검게 바꾸지 않게
         out = re.sub(r"<head[^>]*>", lambda m: m.group(0) + '<meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>', out, count=1, flags=re.I)
     fix = MFIX if "life-science" in back else ""
-    qs = QS if "퀴즈" in out else ""  # 확인 퀴즈를 한 문제씩 옆으로 넘기기
-    tb = TB if "퀴즈" in out and "class=\"maintabs\"" not in out else ""  # 금속 물체(정전기 유도) 페이지는 원래 탭 그대로
+    own = "data-own-tabs" in out  # 탭·퀴즈를 이미 통일 형식으로 만든 페이지
+    qs = QS if "퀴즈" in out and not own else ""  # 확인 퀴즈를 한 문제씩 옆으로 넘기기
+    tb = TB if "퀴즈" in out and "class=\"maintabs\"" not in out and not own else ""  # 금속 물체(정전기 유도) 페이지는 원래 탭 그대로
     return out[:i] + fix + tb + qs + BTN.format(back=back) + WM + out[i:]
 
 def set_card_title(page: pathlib.Path, sid: str, title: str) -> bool:

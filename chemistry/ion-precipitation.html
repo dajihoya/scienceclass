@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko" data-own-tabs>
+<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이온의 이동과 앙금 생성 반응</title>
+<style>
+/* VOICE 실험실 학습지처럼 차분하고 귀엽게 / IDEA 비커와 스포이트로 섞어 보는 실험대
+   PICTURE 비커 속 앙금 + 이온 모형 / COLOUR 연한 민트 단색 바탕, 청록 주제색, 금색 배지
+   TYPE 이서윤체 / LAYOUT 아이패드 기준 2단, 좁으면 1단 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#EAF2EF,#10201E);--card:light-dark(#fff,#172E2B);--ink:light-dark(#1D2B2A,#E6EFEC);--sub:light-dark(#5B6E6B,#A9BDB8);--line:light-dark(#CFE0DA,#2C4A46);--main:light-dark(#1F6F6B,#6CC5BD);--soft:light-dark(#F3F8F6,#1C3936);--gold:#C9A227;--liq:light-dark(#D6EBF2,#2A4C57);--ok:#2E8B57;--no:#C0504D;--pos:#D65B5B;--neg:#3A3F55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.badge{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer}
+.pill.on{background:var(--main);border-color:var(--main);color:var(--card)}
+.card{box-shadow:0 4px 0 rgba(40,40,70,.07)}
+.pill,.chip,.op,.tube{box-shadow:0 3px 0 rgba(40,40,70,.12);transition:transform .08s,box-shadow .08s}
+.pill:active,.chip:active,.op:active,.go:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(40,40,70,.12)}
+.go{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.chip.on,.pill.on{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sw{background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 55%)!important;box-shadow:inset -2px -3px 4px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="hl" cx=".35" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="sh" cx=".4" cy=".35" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs></svg>
+<div class="wrap">
+
+<style>
+.head h1{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:6px 0 4px;color:var(--main)}
+.head p{margin:0;color:var(--sub)}
+.tbx{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.tbx button{font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation;line-height:1.2}
+.tbx-l{display:inline-flex;flex-wrap:wrap;gap:3px;background:rgba(40,40,70,.07);border-radius:15px;padding:4px;box-shadow:inset 0 2px 0 rgba(40,40,70,.06)}
+.tbx-l button{border:0;background:transparent;color:#6F6A85;border-radius:12px;font-size:17px;padding:6px 13px;min-height:36px}
+.tbx-l button.on{background:#fff;color:#2E3445;box-shadow:0 2px 0 rgba(40,40,70,.14),0 0 0 1.5px rgba(40,40,70,.08)}
+.tbx-r{margin-left:auto;display:inline-flex;gap:4px;background:#fff;border:2px solid rgba(40,40,70,.1);border-radius:999px;padding:3px;box-shadow:0 3px 0 rgba(40,40,70,.08)}
+.tbx-r button{border:0;background:transparent;color:#6F6A85;border-radius:999px;font-size:17px;padding:6px 18px;min-height:36px}
+.tbx-r button.on{background:#1F6F6B;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tbx-l.off{visibility:hidden}
+@media(max-width:700px){.tbx-l button,.tbx-r button{font-size:15px;padding:6px 10px}.tbx-r{margin-left:0}}
+</style>
+<header class="head">
+  <span class="badge">화학 · 이온</span>
+  <h1>이온의 이동과 앙금 생성 반응</h1>
+  <p>전류를 흘려 이온이 이동하는 방향을 확인하고, 두 수용액을 섞어 앙금이 생기는 조합을 찾아보자.</p>
+</header>
+<div class="tbx">
+  <div class="tbx-l" id="ctabs"><button type="button" class="on" data-t="lab">① 앙금 만들기</button><button type="button" data-t="det">② 이온 탐정</button><button type="button" data-t="p1">③ 색깔 이온의 이동</button><button type="button" data-t="p2">④ 전류와 이온</button><button type="button" data-t="sum">⑤ 정리하기</button></div>
+  <div class="tbx-r" id="mtabs"><button type="button" class="on" data-m="sim">① 모의실험</button><button type="button" data-m="quiz">② 확인 퀴즈</button></div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid h3{margin:0 0 8px;font-size:19px}.grid h3 small{color:var(--sub);font-size:14px;font-weight:400}
+.grid .res{margin-top:0}.go.stop{background:var(--no)}.side{display:grid;gap:14px;align-content:start}
+</style>
+<section id="v-p1" class="grid">
+  <div class="card">
+    <h3>거름종이 실험 <small>질산 칼륨 수용액을 적신 거름종이 가운데에 색깔 용액을 떨어뜨렸어요</small></h3>
+    <div class="chips" id="dyes">
+      <button class="chip on" data-d="cu"><b><span class="sw" style="background:#3E8EDE"></span>황산 구리(Ⅱ)</b><span>파란색</span></button>
+      <button class="chip on" data-d="mn"><b><span class="sw" style="background:#9B4DCA"></span>과망가니즈산 칼륨</b><span>보라색</span></button>
+    </div>
+    <div class="fig"><svg id="paper" viewBox="0 0 600 300" role="img" aria-label="거름종이 실험"></svg></div>
+    <div class="row"><button class="go" id="pw1">전원 켜기</button><button class="pill" id="sw1">전극 바꾸기</button><button class="pill" id="rs1">처음으로</button></div>
+  </div>
+  <div class="side">
+    <div class="card"><h3>관찰 결과</h3><div class="res" id="res1"></div></div>
+    <div class="card"><h3>탐구 미션</h3><ul class="mis" id="mis1"></ul></div>
+  </div>
+</section>
+
+<section id="v-p2" class="grid" style="display:none">
+  <div class="card">
+    <h3>비커 속 이온 모형 <small>수용액을 골라 전류를 흘려 보세요</small></h3>
+    <div class="chips" id="sols"></div>
+    <div class="fig"><svg id="bk" viewBox="0 0 380 300" role="img" aria-label="이온 모형"></svg></div>
+    <div class="row"><button class="go" id="pw2">전원 켜기</button><button class="pill" id="sw2">전극 바꾸기</button></div>
+  </div>
+  <div class="side">
+    <div class="card"><h3>관찰 결과</h3><div class="res" id="res2"></div></div>
+    <div class="card"><h3>탐구 미션</h3><ul class="mis" id="mis2"></ul></div>
+  </div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab h3,.det h3{margin:0 0 8px;font-size:19px}
+.lab h3 small{color:var(--sub);font-size:14px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:5px 10px;cursor:pointer;line-height:1.2;text-align:center;min-height:44px}
+.chip b{display:block;font-size:16px}.chip span{font-size:13px;color:var(--sub)}
+.chip.on{border-color:var(--main);background:var(--main);color:var(--card)}.chip.on span{color:inherit}
+.chip:disabled{opacity:.35;cursor:default}
+.fig{position:relative}
+.fig svg{width:100%;height:auto;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.go{background:var(--main);color:var(--card);border:0;border-radius:999px;padding:8px 22px;min-height:44px;cursor:pointer;font-size:18px}
+.go:disabled{opacity:.4}
+.res{margin-top:12px;background:var(--soft);border-radius:16px;padding:12px 14px;min-height:110px}
+#res{min-height:190px}
+.res .big{font-size:22px;color:var(--main)}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;border:1.5px solid #999;vertical-align:-3px;margin-right:4px}
+.eq{font-size:20px;margin:6px 0;white-space:nowrap;overflow-x:auto}
+.ion{display:inline-block;border-radius:999px;padding:1px 10px;margin:2px;font-size:15px;border:1px solid var(--line);background:var(--card)}
+.mis{list-style:none;padding:0;margin:0}
+.mis li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:center}
+.mis li:last-child{border:0}
+.mis2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.mis2 li{border-bottom:1px dashed var(--line)!important}
+.mis i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;flex:none}
+.mis li.done i{background:var(--gold);border-color:var(--gold);color:#fff}
+.mis em{margin-left:auto;font-style:normal;color:var(--sub);font-size:15px}
+</style>
+<section id="v-lab" class="lab" style="display:none">
+  <div class="card">
+    <div class="fig"><svg id="beaker" viewBox="0 0 300 300" role="img" aria-label="비커 실험"></svg></div>
+    <div class="row" style="margin:6px 0 0"><button class="go" id="mix" disabled style="display:none">섞기</button><button class="pill" id="reset">다시 하기</button></div>
+  </div>
+  <div class="card">
+    <h3>이온 모형 <small id="mlabel">섞기 전</small></h3>
+      <div class="fig"><svg id="model" viewBox="0 0 360 250" role="img" aria-label="이온 모형"></svg></div>
+      <div class="res" id="res">비커와 스포이트에 넣을 수용액을 하나씩 고르면 바로 섞여요.</div>
+  </div>
+  <div class="card">
+    <h3>비커 (A) <small>먼저 담을 수용액</small></h3>
+    <div class="chips" id="chA"></div>
+  </div>
+  <div class="card">
+    <h3>스포이트 (B) <small>떨어뜨릴 수용액</small></h3>
+      <div class="chips" id="chB"></div>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h3>탐구 미션</h3>
+    <ul class="mis mis2" id="mis"></ul>
+  </div>
+</section>
+
+<style>
+.det{display:none}
+.tubes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.tubes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tube{border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:center;cursor:pointer;background:var(--soft)}
+.tube.on{border-color:var(--main);box-shadow:0 0 0 2px var(--main) inset}
+.tube svg{width:56px;height:120px}
+.tube h4{margin:0;font-size:20px}
+.log{font-size:14px;color:var(--sub);min-height:42px;text-align:left}
+.tube select{margin-top:6px;width:100%;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.mark{font-size:16px;min-height:22px}
+</style>
+<section id="v-det" class="det card">
+  <h3>이온 탐정 미션</h3>
+  <p style="margin:0 0 10px;color:var(--sub)">시험관 가~라에는 <b>염화 나트륨, 아이오딘화 칼륨, 황산 나트륨, 질산 칼륨</b> 수용액이 하나씩 들어 있어요. 시험관을 고르고 시약을 떨어뜨려 각 시험관에 들어 있는 <b>음이온</b>을 알아내 보세요.</p>
+  <div class="row" style="margin:0 0 12px"><span>시약:</span><button class="pill" data-r="AgNO3">질산 은 AgNO₃</button><button class="pill" data-r="BaNO3">질산 바륨 Ba(NO₃)₂</button></div>
+  <div class="tubes" id="tubes"></div>
+  <div class="row"><button class="go" id="check">정답 확인</button><button class="pill" id="newm">새 미션</button><span id="score" style="font-size:18px"></span></div>
+</section>
+
+<style>
+.sumt{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;min-width:620px}
+.sumt th,.sumt td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}
+.sumt thead th{background:var(--main);color:var(--card);font-weight:600}
+.sumt thead th:first-child{border-radius:12px 0 0 0}.sumt thead th:last-child{border-radius:0 12px 0 0}
+.sumt tbody th{background:var(--soft);white-space:nowrap}
+.sumt td b{display:block;font-size:17px}.sumt td span{font-size:14px;color:var(--sub)}
+.sumt td.x{color:var(--sub)}
+.pts{margin:0;padding-left:1.2em}.pts li{margin:4px 0}
+</style>
+<section id="v-sum" class="card" style="display:none">
+  <h3 style="margin:0 0 4px;font-size:21px">앙금 생성 표</h3>
+  <p style="margin:0 0 10px;color:var(--sub)">양이온(세로)과 음이온(가로)이 만났을 때 생기는 앙금과 그 색이에요. ―는 앙금이 생기지 않아요.</p>
+  <div class="scroll" style="overflow-x:auto"><table class="sumt" id="sumt"></table></div>
+  <h3 style="margin:18px 0 6px;font-size:21px">핵심 정리</h3>
+  <ul class="pts">
+    <li><b>앙금 생성 반응</b>: 특정한 양이온과 음이온이 만나 물에 잘 녹지 않는 고체(앙금)를 만드는 반응</li>
+    <li><b>구경꾼 이온</b>: 반응에 참여하지 않고 수용액 속에 그대로 남아 있는 이온</li>
+    <li>Na⁺, K⁺, NO₃⁻은 어떤 이온과도 거의 앙금을 만들지 않아요.</li>
+    <li>앙금의 색: 흰색 AgCl, CaCO₃, BaSO₄ 등 · 노란색 AgI, PbI₂ · 검은색 Ag₂S, PbS</li>
+    <li>앙금 생성 반응으로 수용액 속 이온을 확인할 수 있어요. (예: Cl⁻ 확인 ← Ag⁺, SO₄²⁻ 확인 ← Ba²⁺)</li>
+    <li><b>이온의 이동</b>: 전류를 흘리면 양이온은 (−)극으로, 음이온은 (+)극으로 이동해요.</li>
+  </ul>
+</section>
+
+<style>
+.quiz{display:none}
+.qs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px}
+.qs::-webkit-scrollbar{display:none}
+.qc{flex:0 0 100%;scroll-snap-align:center;padding:22px}
+.qc .n{color:var(--gold);font-size:17px}
+.qc h2{font-size:clamp(21px,2.6vw,26px);line-height:1.4;margin:6px 0 14px}
+.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 14px;margin:8px 0;font-size:19px;cursor:pointer;min-height:48px}
+.op.ok{background:#E3F4EA;border-color:var(--ok);color:#1d4a30}.op.bad{background:#F8E4E3;border-color:var(--no);color:#5a2321}
+.ex{display:none;margin-top:10px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:18px}
+.ex.show{display:block}.ex b{color:var(--main)}
+.qnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;font-size:18px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--main)}.dots i.r{background:var(--ok)}.dots i.w{background:var(--no)}
+.dots i.on.r,.dots i.on.w{outline:2px solid var(--main);outline-offset:1px}
+</style>
+<section id="v-quiz" class="quiz">
+  <div class="qs" id="qs"></div>
+  <div class="qnav"><button class="pill" id="qp">‹ 이전</button><span id="qi">1 / 10</span><button class="pill" id="qn">다음 ›</button></div>
+  <div class="dots" id="dots"></div>
+  <div class="row" style="justify-content:center"><span id="qscore"></span><button class="pill" id="qnew">새 문제 뽑기</button></div>
+</section>
+
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ION={Na:['Na⁺',1,'#9CC3E6'],K:['K⁺',1,'#C2B3E6'],Ag:['Ag⁺',1,'#BFC6CD'],Ca:['Ca²⁺',2,'#A9DCC0'],Ba:['Ba²⁺',2,'#EBC39C'],Pb:['Pb²⁺',2,'#9AA6B4'],
+NO3:['NO₃⁻',1,'#F4CFCB'],Cl:['Cl⁻',1,'#C4E69A'],I:['I⁻',1,'#E1B3DE'],CO3:['CO₃²⁻',2,'#F2DC9A'],SO4:['SO₄²⁻',2,'#A9DEE3'],S:['S²⁻',2,'#F2E38A']};
+const SOL=[['AgNO3','질산 은','AgNO₃','Ag','NO3'],['NaCl','염화 나트륨','NaCl','Na','Cl'],['KI','아이오딘화 칼륨','KI','K','I'],['Na2CO3','탄산 나트륨','Na₂CO₃','Na','CO3'],['Na2SO4','황산 나트륨','Na₂SO₄','Na','SO4'],['Na2S','황화 나트륨','Na₂S','Na','S'],['CaCl2','염화 칼슘','CaCl₂','Ca','Cl'],['BaNO3','질산 바륨','Ba(NO₃)₂','Ba','NO3'],['PbNO3','질산 납','Pb(NO₃)₂','Pb','NO3'],['KNO3','질산 칼륨','KNO₃','K','NO3']].map(([id,n,f,c,a])=>({id,n,f,c,a}));
+const byId=id=>SOL.find(s=>s.id==id);
+const PPT={'Ag-Cl':['AgCl','염화 은','흰색','#FFFFFF'],'Ag-I':['AgI','아이오딘화 은','노란색','#F2D33C'],'Ag-S':['Ag₂S','황화 은','검은색','#2A2A2A'],'Ag-CO3':['Ag₂CO₃','탄산 은','연한 노란색','#F4E9B4'],
+'Ca-CO3':['CaCO₃','탄산 칼슘','흰색','#FFFFFF'],'Ca-SO4':['CaSO₄','황산 칼슘','흰색','#FFFFFF'],'Ba-CO3':['BaCO₃','탄산 바륨','흰색','#FFFFFF'],'Ba-SO4':['BaSO₄','황산 바륨','흰색','#FFFFFF'],
+'Pb-I':['PbI₂','아이오딘화 납','노란색','#F2C81E'],'Pb-S':['PbS','황화 납','검은색','#2A2A2A'],'Pb-CO3':['PbCO₃','탄산 납','흰색','#FFFFFF'],'Pb-SO4':['PbSO₄','황산 납','흰색','#FFFFFF'],'Pb-Cl':['PbCl₂','염화 납','흰색','#FFFFFF']};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const ratio=(c,a)=>{const qc=ION[c][1],qa=ION[a][1],g=gcd(qc,qa);return[qa/g,qc/g]};
+const reacts=(A,B)=>[[A,B],[B,A]].map(([X,Y])=>{const p=PPT[X.c+'-'+Y.a];return p&&{c:X.c,a:Y.a,p}}).filter(Boolean);
+const co=n=>n>1?n:'';
+const eqStr=r=>{const[m,n]=ratio(r.c,r.a);return `${co(m)}${ION[r.c][0]} + ${co(n)}${ION[r.a][0]} → ${r.p[0]}↓`};
+
+/* 탭 */
+let mode='sim',tab='lab';
+function show(){const D={p1:'grid',p2:'grid',lab:'grid',det:'block',sum:'block'};for(const k in D)$('#v-'+k).style.display=mode=='sim'&&tab==k?D[k]:'none';$('#v-quiz').style.display=mode=='quiz'?'block':'none';$('#ctabs').classList.toggle('off',mode!='sim');
+document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==mode))}
+$('#ctabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;show()}};
+$('#mtabs').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}};
+
+/* ① 앙금 만들기 */
+let A=null,B=null,mixed=false;const found=new Set();let noneFound=false;
+const chip=s=>`<button class="chip" data-id="${s.id}"><b>${s.f}</b><span>${s.n}</span></button>`;
+$('#chA').innerHTML=SOL.map(chip).join('');$('#chB').innerHTML=SOL.map(chip).join('');
+function paintChips(){document.querySelectorAll('#chA .chip').forEach(b=>{b.classList.toggle('on',A&&b.dataset.id==A.id);b.disabled=B&&b.dataset.id==B.id});
+document.querySelectorAll('#chB .chip').forEach(b=>{b.classList.toggle('on',B&&b.dataset.id==B.id);b.disabled=A&&b.dataset.id==A.id});$('#mix').disabled=!(A&&B)||mixed}
+$('#chA').onclick=e=>{const b=e.target.closest('.chip');if(b&&!b.disabled){A=byId(b.dataset.id);resetLab();if(A&&B)$('#mix').onclick()}};
+$('#chB').onclick=e=>{const b=e.target.closest('.chip');if(b&&!b.disabled){B=byId(b.dataset.id);resetLab();if(A&&B)$('#mix').onclick()}};
+
+const bk=$('#beaker');
+const BODY='M72 160 L72 258 Q72 273 87 273 L213 273 Q228 273 228 258 L228 160 Z';
+bk.innerHTML=`<defs><clipPath id="lq"><path d="${BODY}"/></clipPath></defs>
+<g id="drp"><ellipse cx="150" cy="22" rx="17" ry="14" fill="#E9A3A0"/><rect x="144" y="32" width="12" height="48" rx="3" fill="var(--card)" stroke="#9FB3B0" stroke-width="1.5"/><path d="M144 80 L156 80 L151 92 L149 92 Z" fill="var(--card)" stroke="#9FB3B0" stroke-width="1.5"/></g>
+<text id="lbB" x="176" y="56" font-size="15" fill="var(--sub)"></text>
+<ellipse cx="150" cy="281" rx="88" ry="7" fill="#000" opacity=".1"/><path d="${BODY}" fill="var(--liq)"/><ellipse cx="150" cy="160" rx="78" ry="6" fill="#fff" opacity=".45"/>
+<g clip-path="url(#lq)"><rect id="haze" x="70" y="158" width="160" height="120" fill="#fff" opacity="0"/><g id="pp"></g></g>
+<g id="dd"></g>
+<path d="M62 100 L72 108 L72 258 Q72 275 88 275 L212 275 Q228 275 228 258 L228 108 L238 100" fill="none" stroke="#8FA9A5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M84 116 L84 250" stroke="#fff" stroke-width="6" opacity=".55" stroke-linecap="round"/><path d="M96 116 L96 200" stroke="#fff" stroke-width="2.5" opacity=".45" stroke-linecap="round"/>
+<g id="face"><circle cx="128" cy="132" r="3.6" fill="#3A4A48"/><circle cx="172" cy="132" r="3.6" fill="#3A4A48"/><circle cx="129.2" cy="130.8" r="1.1" fill="#fff"/><circle cx="173.2" cy="130.8" r="1.1" fill="#fff"/><ellipse cx="118" cy="141" rx="6" ry="3.2" fill="#F4A6A6" opacity=".6"/><ellipse cx="182" cy="141" rx="6" ry="3.2" fill="#F4A6A6" opacity=".6"/><path id="mouth" d="M143 140 Q150 146 157 140" stroke="#3A4A48" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+<g id="spark"></g>
+<g stroke="#8FA9A5" stroke-width="2">${[180,205,230,255].map(y=>`<line x1="72" x2="86" y1="${y}" y2="${y}"/>`).join('')}</g>
+<text id="lbA" x="150" y="292" font-size="15" text-anchor="middle" fill="var(--sub)"></text>`;
+let drops=[],parts=[],haze=0,hazeCol='#fff',run=false;
+function bkLoop(){let busy=false;
+ drops.forEach(d=>{if(d.t>0){d.t--;busy=true;return}if(d.y<160){d.y+=4.5;busy=true;if(d.y>=160&&d.last)spawn()}});
+ parts.forEach(p=>{if(p.y<p.ty){p.y+=p.v;p.x+=Math.sin(p.y/9)*.3;busy=true}});
+ const settled=parts.length?parts.filter(p=>p.y>=p.ty).length/parts.length:0;
+ const hz=parts.length?Math.max(.08,.5-settled*.45):0;haze+=(hz-haze)*.05;if(Math.abs(hz-haze)>.01)busy=true;
+ $('#dd').innerHTML=drops.filter(d=>d.t<=0&&d.y<160).map(d=>`<ellipse cx="150" cy="${d.y}" rx="4" ry="5.5" fill="var(--liq)" stroke="#8FA9A5"/>`).join('');
+ $('#pp').innerHTML=parts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="${p.c}" stroke="${p.c=='#FFFFFF'?'#B9C4C2':'none'}" stroke-width=".8"/>`).join('');
+ const h=$('#haze');h.setAttribute('opacity',haze.toFixed(3));h.setAttribute('fill',hazeCol);
+ if(busy)requestAnimationFrame(bkLoop);else run=false}
+function startBk(){if(!run){run=true;requestAnimationFrame(bkLoop)}}
+let curR=[];
+function spawn(){$('#mouth').setAttribute('d',curR.length?'M145 141 Q150 150 155 141 Q150 136 145 141 Z':'M144 142 L156 142');
+ $('#spark').innerHTML=curR.length?[[96,118],[206,114],[220,140]].map(([x,y])=>`<path d="M${x} ${y-8} L${x+2} ${y-2} L${x+8} ${y} L${x+2} ${y+2} L${x} ${y+8} L${x-2} ${y+2} L${x-8} ${y} L${x-2} ${y-2} Z" fill="var(--gold)"/>`).join(''):'';
+ if(!curR.length)return;hazeCol=curR[0].p[3]=='#2A2A2A'?'#555':curR[0].p[3];
+ for(let i=0;i<70;i++){const r=curR[i%curR.length];parts.push({x:80+Math.random()*140,y:165+Math.random()*60,ty:262+Math.random()*9-Math.abs(150-(80+i*2%140))*0,v:.25+Math.random()*.5,r:1.6+Math.random()*1.6,c:r.p[3]})}
+ parts.forEach(p=>{p.ty=271-Math.random()*(12-Math.abs(p.x-150)/14)})}
+
+/* 이온 모형 */
+const md=$('#model');let ions=[];
+function addIons(s,x0,x1){const[m,n]=ratio(s.c,s.a),u=m+n==2?4:3;
+ for(let i=0;i<u*m;i++)ions.push(mk(s.c,x0,x1));for(let i=0;i<u*n;i++)ions.push(mk(s.a,x0,x1))}
+function mk(k,x0,x1){return{k,x:x0+18+Math.random()*(x1-x0-36),y:22+Math.random()*196,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,x0,x1,tx:null}}
+function buildModel(){ions=[];if(A)addIons(A,4,178);if(B)addIons(B,182,356);$('#mlabel').textContent=A&&B?`섞기 전 · 왼쪽 A(${A.f}) | 오른쪽 B(${B.f})`:'섞기 전'}
+function mdLoop(){
+ ions.forEach(o=>{if(o.tx!=null){o.x+=(o.tx-o.x)*.04;o.y+=(o.ty-o.y)*.04;return}
+  o.x+=o.vx;o.y+=o.vy;if(o.x<o.x0+16||o.x>o.x1-16)o.vx*=-1;if(o.y<20||o.y>(mixed?190:228))o.vy*=-1;o.x=Math.min(Math.max(o.x,o.x0+16),o.x1-16);o.y=Math.min(Math.max(o.y,20),228)});
+ md.innerHTML=`<rect x="2" y="2" width="356" height="246" rx="16" fill="var(--liq)" opacity=".55"/>`+(mixed||!(A&&B)?'':`<line x1="180" x2="180" y1="8" y2="242" stroke="var(--sub)" stroke-dasharray="5 5"/>`)+
+ ions.map(o=>{const[t,,c]=ION[o.k];return `<g transform="translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})"><circle r="16.5" fill="${c}" stroke="${o.tx!=null?'#7A6B2E':'#6D8582'}" stroke-width="${o.tx!=null?2:1}"/><circle r="16.5" fill="url(#sh)"/><circle r="16.5" fill="url(#hl)"/><circle cx="-4.5" cy="-7" r="1.6" fill="#2B2B2B"/><circle cx="4.5" cy="-7" r="1.6" fill="#2B2B2B"/><ellipse cx="-9" cy="-3.5" rx="2.6" ry="1.5" fill="#F29A9A" opacity=".7"/><ellipse cx="9" cy="-3.5" rx="2.6" ry="1.5" fill="#F29A9A" opacity=".7"/>${o.tx!=null?'<path d="M-3 -4 Q0 -1 3 -4" stroke="#2B2B2B" stroke-width="1.2" fill="none"/>':''}<text text-anchor="middle" dy="8" font-size="${t.length>3?8.5:10.5}" fill="#1D2B2A">${t}</text></g>`}).join('');
+ requestAnimationFrame(mdLoop)}
+
+function resetLab(){$('#mouth').setAttribute('d','M143 140 Q150 146 157 140');$('#spark').innerHTML='';mixed=false;drops=[];parts=[];haze=0;curR=[];$('#lbA').textContent=A?`A: ${A.f}`:'A: ?';$('#lbB').textContent=B?`B: ${B.f}`:'B: ?';
+ buildModel();paintChips();startBk();$('#res').innerHTML=A&&B?`<b>${A.n}</b> 수용액에 <b>${B.n}</b> 수용액을 떨어뜨리는 중이에요…`:'비커와 스포이트에 넣을 수용액을 하나씩 고르면 바로 섞여요.'}
+$('#reset').onclick=()=>{A=B=null;resetLab()};
+$('#mix').onclick=()=>{if(!(A&&B)||mixed)return;mixed=true;paintChips();curR=reacts(A,B);
+ drops=[0,1,2].map(i=>({y:92,t:i*22,last:i==2}));startBk();
+ ions.forEach(o=>{o.x0=4;o.x1=356;o.vx=(Math.random()-.5)*1.4;o.vy=(Math.random()-.5)*1.4});
+ let slot=0;const place=()=>{const col=slot%10,row=Math.floor(slot/10);slot++;return[26+col*34,228-row*32]};
+ curR.forEach(r=>{const[m,n]=ratio(r.c,r.a);const cs=ions.filter(o=>o.k==r.c&&o.tx==null),as=ions.filter(o=>o.k==r.a&&o.tx==null);const u=Math.min(Math.floor(cs.length/m),Math.floor(as.length/n));
+  for(let i=0;i<u;i++){[...cs.splice(0,m),...as.splice(0,n)].forEach(o=>{[o.tx,o.ty]=place()})}});
+ $('#mlabel').textContent='섞은 후';
+ setTimeout(()=>showRes(),900)};
+function showRes(){const kinds=[...new Set(ions.map(o=>o.k))],used=new Set(curR.flatMap(r=>[r.c,r.a]));
+ const left={};ions.filter(o=>o.tx==null).forEach(o=>left[o.k]=(left[o.k]||0)+1);
+ const leftTxt=Object.entries(left).map(([k,n])=>`<span class="ion">${ION[k][0]} ${n}개</span>`).join('')||'없음';
+ if(curR.length){curR.forEach(r=>found.add(r.p[0]));
+  $('#res').innerHTML=curR.map(r=>`<div class="big"><span class="sw" style="background:${r.p[3]}"></span>${r.p[2]} 앙금 생성! — ${r.p[1]} (${r.p[0]})</div><div class="eq">${eqStr(r)}</div>`).join('')+
+  `<div>구경꾼 이온: ${kinds.filter(k=>!used.has(k)).map(k=>`<span class="ion">${ION[k][0]}</span>`).join('')}</div><div style="margin-top:4px">물속에 남아 있는 이온: ${leftTxt}</div>`}
+ else{noneFound=true;$('#res').innerHTML=`<div class="big">앙금이 생기지 않아요</div><div>섞어도 서로 결합해 물에 녹지 않는 물질을 만드는 이온이 없어서 모든 이온이 물속에 그대로 섞여 있어요.</div><div style="margin-top:4px">물속의 이온: ${leftTxt}</div>`}
+ drawMis()}
+const MIS=[['노란색 앙금 2가지 만들기',()=>['AgI','PbI₂'].filter(f=>found.has(f)).length,2],['검은색 앙금 만들기',()=>['Ag₂S','PbS'].some(f=>found.has(f))?1:0,1],['서로 다른 흰색 앙금 3가지 만들기',()=>[...found].filter(f=>Object.values(PPT).find(p=>p[0]==f)[2]=='흰색').length,3],['앙금이 생기지 않는 조합 찾기',()=>noneFound?1:0,1],['황산 이온(SO₄²⁻)을 찾을 수 있는 앙금 만들기',()=>['BaSO₄','CaSO₄','PbSO₄'].some(f=>found.has(f))?1:0,1]];
+function drawMis(){$('#mis').innerHTML=MIS.map(([t,f,g])=>{const v=Math.min(f(),g);return `<li class="${v>=g?'done':''}"><i>${v>=g?'✓':''}</i>${t}<em>${v} / ${g}</em></li>`}).join('')}
+
+/* ② 이온 탐정 */
+const UNK=['NaCl','KI','Na2SO4','KNO3'],LET=['가','나','다','라'],ANS={NaCl:'Cl',KI:'I',Na2SO4:'SO4',KNO3:'NO3'};
+let tubes=[],sel=0;
+function newMission(){const s=[...UNK].sort(()=>Math.random()-.5);tubes=s.map(id=>({id,log:[],col:null,g:''}));sel=0;$('#score').textContent='';drawTubes()}
+function tubeSvg(c){return `<svg viewBox="0 0 56 120"><path d="M14 6 L14 100 Q14 114 28 114 Q42 114 42 100 L42 6" fill="none" stroke="#8FA9A5" stroke-width="2.5"/><path d="M16 50 L16 100 Q16 112 28 112 Q40 112 40 100 L40 50 Z" fill="var(--liq)"/><ellipse cx="28" cy="50" rx="12" ry="2.5" fill="#fff" opacity=".5"/><path d="M19 14 L19 98" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/><circle cx="23" cy="66" r="2" fill="#3A4A48"/><circle cx="33" cy="66" r="2" fill="#3A4A48"/><path d="M25 72 Q28 ${c?77:75} 31 72" stroke="#3A4A48" stroke-width="1.5" fill="none" stroke-linecap="round"/>${c?`<path d="M17 96 Q28 90 39 96 L39 100 Q39 111 28 111 Q17 111 17 100 Z" fill="${c}" stroke="${c=='#FFFFFF'?'#B9C4C2':'none'}"/>`:''}</svg>`}
+function drawTubes(){$('#tubes').innerHTML=tubes.map((t,i)=>`<div class="tube ${i==sel?'on':''}" data-i="${i}"><h4>${LET[i]}</h4>${tubeSvg(t.col)}<div class="log">${t.log.join('<br>')||'아직 실험 전'}</div>
+<select data-i="${i}"><option value="">음이온은?</option>${['Cl','I','SO4','NO3'].map(k=>`<option value="${k}" ${t.g==k?'selected':''}>${ION[k][0]}</option>`).join('')}</select><div class="mark" id="mk${i}"></div></div>`).join('')}
+$('#tubes').onclick=e=>{if(e.target.tagName=='SELECT'||e.target.tagName=='OPTION')return;const d=e.target.closest('.tube');if(d){sel=+d.dataset.i;drawTubes()}};
+$('#tubes').onchange=e=>{tubes[+e.target.dataset.i].g=e.target.value};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const t=tubes[sel],r=reacts(byId(t.id),byId(b.dataset.r));const name=byId(b.dataset.r).n;
+ t.col=r.length?r[0].p[3]:null;const msg=`${name} → ${r.length?r[0].p[2]+' 앙금':'변화 없음'}`;if(!t.log.includes(msg))t.log.push(msg);drawTubes()});
+$('#check').onclick=()=>{let n=0;tubes.forEach((t,i)=>{const ok=t.g==ANS[t.id];if(ok)n++;$('#mk'+i).innerHTML=t.g?(ok?`<span style="color:var(--ok)">정답! ${byId(t.id).n}</span>`:`<span style="color:var(--no)">다시 생각해 봐요</span>`):''});$('#score').textContent=`${n} / 4 맞음${n==4?' — 멋진 이온 탐정!':''}`};
+$('#newm').onclick=newMission;
+
+/* 이온의 이동 */
+{
+const face=(r,smile)=>`<circle cx="${-r*.3}" cy="${-r*.42}" r="${r*.1}" fill="#2B2B2B"/><circle cx="${r*.3}" cy="${-r*.42}" r="${r*.1}" fill="#2B2B2B"/><ellipse cx="${-r*.58}" cy="${-r*.18}" rx="${r*.16}" ry="${r*.09}" fill="#F29A9A" opacity=".7"/><ellipse cx="${r*.58}" cy="${-r*.18}" rx="${r*.16}" ry="${r*.09}" fill="#F29A9A" opacity=".7"/>${smile?`<path d="M${-r*.18} ${-r*.25} Q0 ${-r*.05} ${r*.18} ${-r*.25}" stroke="#2B2B2B" stroke-width="1.2" fill="none"/>`:''}`;
+/* 공통: 전극 표시 */
+const elec=(x,y,sign)=>`<g transform="translate(${x} ${y})"><circle r="14" fill="${sign=='+'?'var(--pos)':'var(--neg)'}"/><text text-anchor="middle" dy="6" font-size="19" fill="#fff">${sign=='+'?'+':'−'}</text></g>`;
+
+/* ① 색깔 이온의 이동 */
+const DY={cu:{n:'황산 구리(Ⅱ)',ion:'Cu²⁺',q:1,c:'#3E8EDE',y:125,hid:'SO₄²⁻'},mn:{n:'과망가니즈산 칼륨',ion:'MnO₄⁻',q:-1,c:'#9B4DCA',y:180,hid:'K⁺'}};
+let on1=false,leftPlus=true,sp={},seen1=new Set();
+function reset1(){on1=false;sp={};document.querySelectorAll('#dyes .chip.on').forEach(b=>sp[b.dataset.d]={x:300,x0:300});$('#pw1').textContent='전원 켜기';$('#pw1').classList.remove('stop');draw1();txt1()}
+function draw1(){const L=leftPlus?'+':'-',R=leftPlus?'-':'+',w=on1?'var(--gold)':'#9AA0B8';
+ $('#paper').innerHTML=`<rect x="20" y="70" width="560" height="170" rx="10" fill="var(--soft)" stroke="var(--line)"/>
+ <rect x="62" y="90" width="476" height="130" rx="4" fill="#FBFAF4" stroke="#D9D4C3"/>
+ <path d="M60 84 L60 26 L262 26 M338 26 L540 26 L540 84" fill="none" stroke="${w}" stroke-width="4" stroke-linejoin="round"/>
+ <g transform="translate(300 26)"><rect x="-38" y="-18" width="76" height="36" rx="10" fill="var(--card)" stroke="${w}" stroke-width="2.5"/><line x1="-8" x2="-8" y1="-11" y2="11" stroke="var(--ink)" stroke-width="3"/><line x1="4" x2="4" y1="-6" y2="6" stroke="var(--ink)" stroke-width="5"/><text x="-24" y="5" font-size="13" fill="var(--sub)" text-anchor="middle">${leftPlus?'+':'−'}</text><text x="24" y="5" font-size="13" fill="var(--sub)" text-anchor="middle">${leftPlus?'−':'+'}</text></g>
+ <rect x="50" y="84" width="22" height="142" rx="5" fill="#9AA0B8"/><rect x="528" y="84" width="22" height="142" rx="5" fill="#9AA0B8"/>
+ ${elec(61,262,L)}${elec(539,262,R)}<text x="300" y="268" text-anchor="middle" font-size="14" fill="var(--sub)">질산 칼륨 수용액을 적신 거름종이</text>
+ ${Object.entries(sp).map(([k,s])=>{const d=DY[k],a=Math.min(s.x0,s.x),b=Math.max(s.x0,s.x);return `<rect x="${a-10}" y="${d.y-9}" width="${b-a+20}" height="18" rx="9" fill="${d.c}" opacity=".22"/><g transform="translate(${s.x.toFixed(1)} ${d.y})"><ellipse rx="17" ry="13" fill="${d.c}"/><ellipse rx="17" ry="13" fill="url(#sh)"/><ellipse rx="17" ry="13" fill="url(#hl)"/>${face(15,on1)}</g><text x="${s.x.toFixed(1)}" y="${d.y+30}" text-anchor="middle" font-size="13" fill="${d.c}">${d.ion}</text>`}).join('')}`}
+function loop1(){if(on1){const negX=leftPlus?530:70,posX=leftPlus?70:530;let moving=false;
+  for(const k in sp){const s=sp[k],t=DY[k].q>0?negX:posX,dir=Math.sign(t-s.x);if(Math.abs(t-s.x)>22){s.x+=dir*.55;moving=true}
+   if(Math.abs(s.x-s.x0)>60)seen1.add(k+(leftPlus?'L':'R'))}
+  draw1();if(moving)txt1(true)}
+ requestAnimationFrame(loop1)}
+function txt1(live){const ks=Object.keys(sp);
+ if(!ks.length){$('#res1').innerHTML='떨어뜨릴 색깔 용액을 골라 주세요.';return}
+ if(!on1&&!live){$('#res1').innerHTML='거름종이 가운데에 '+ks.map(k=>`<span class="sw" style="background:${DY[k].c}"></span>${DY[k].n}`).join(', ')+' 용액을 떨어뜨렸어요. <b>전원 켜기</b>를 눌러 보세요.';drawMis1();return}
+ $('#res1').innerHTML=ks.map(k=>{const d=DY[k],side=(d.q>0)==leftPlus?'오른쪽':'왼쪽';return `<div class="big"><span class="sw" style="background:${d.c}"></span>${d.c=='#3E8EDE'?'파란색':'보라색'} → <b>(${d.q>0?'−':'+'})극</b> 쪽(${side})으로</div><div>${d.ion}은 ${d.q>0?'(+)전하를 띤 양이온':'(−)전하를 띤 음이온'}이라 ${d.q>0?'(−)':'(+)'}극으로 끌려가요. 함께 있는 ${d.hid}은 색이 없어 보이지 않지만 ${d.q>0?'(+)':'(−)'}극으로 이동해요.</div>`}).join('<hr style="border:0;border-top:1px dashed var(--line)">');drawMis1()}
+const MIS1=[['파란색 이온이 이동하는 극 확인하기',()=>seen1.has('cuL')||seen1.has('cuR')],['보라색 이온이 이동하는 극 확인하기',()=>seen1.has('mnL')||seen1.has('mnR')],['전극을 바꿔 이동 방향이 바뀌는 것 확인하기',()=>[...seen1].some(a=>seen1.has(a.slice(0,2)+(a[2]=='L'?'R':'L')))]];
+function drawMis1(){$('#mis1').innerHTML=MIS1.map(([t,f])=>`<li class="${f()?'done':''}"><i>${f()?'✓':''}</i>${t}</li>`).join('')}
+$('#dyes').onclick=e=>{const b=e.target.closest('.chip');if(b){b.classList.toggle('on');reset1()}};
+$('#pw1').onclick=()=>{on1=!on1;$('#pw1').textContent=on1?'전원 끄기':'전원 켜기';$('#pw1').classList.toggle('stop',on1);if(!on1){draw1();$('#res1').insertAdjacentHTML('beforeend','<div style="margin-top:6px;color:var(--sub)">전원을 끄면 이온을 끌어당기는 힘이 없어 이동이 멈춰요.</div>')}};
+$('#sw1').onclick=()=>{leftPlus=!leftPlus;for(const k in sp)sp[k].x0=sp[k].x;draw1();if(on1)txt1(true)};
+$('#rs1').onclick=()=>{leftPlus=true;reset1()};
+
+/* ② 이온 모형 */
+const IC={Na:['Na⁺',1,'#F2C99B'],K:['K⁺',1,'#C9BDE8'],Cu:['Cu²⁺',2,'#6FA8E8'],Cl:['Cl⁻',-1,'#BEE38E'],SO4:['SO₄²⁻',-2,'#A9DEE3'],MnO4:['MnO₄⁻',-1,'#B98BDD'],S:['설탕',0,'#E8DFC9']};
+const SOLS=[['nacl','염화 나트륨','NaCl',[['Na',6],['Cl',6]]],['cucl','염화 구리(Ⅱ)','CuCl₂',[['Cu',4],['Cl',8]]],['cuso','황산 구리(Ⅱ)','CuSO₄',[['Cu',5],['SO4',5]]],['kmno','과망가니즈산 칼륨','KMnO₄',[['K',6],['MnO4',6]]],['sugar','설탕물','설탕',[['S',8]]],['water','증류수','H₂O',[]]];
+let sol='cucl',on2=false,lp2=true,P=[],tried=new Set();
+$('#sols').innerHTML=SOLS.map(s=>`<button class="chip ${s[0]==sol?'on':''}" data-s="${s[0]}"><b>${s[2]}</b><span>${s[1]}</span></button>`).join('');
+function fill(){P=[];SOLS.find(s=>s[0]==sol)[3].forEach(([k,n])=>{for(let i=0;i<n;i++)P.push({k,x:110+Math.random()*160,y:130+Math.random()*130,vx:0,vy:0})});txt2()}
+const LX=92,RX=288;
+function loop2(){const posX=lp2?LX:RX,negX=lp2?RX:LX;
+ P.forEach(p=>{const q=IC[p.k][1];p.vx+=(Math.random()-.5)*.35;p.vy+=(Math.random()-.5)*.35;
+  if(on2&&q){const t=q>0?negX:posX;p.vx+=Math.sign(t-p.x)*.06*Math.abs(q)}
+  p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;p.x=Math.min(Math.max(p.x,LX+22),RX-22);p.y=Math.min(Math.max(p.y,128),268)});
+ const cond=P.some(p=>IC[p.k][1]),lit=on2&&cond,w=on2?'var(--gold)':'#9AA0B8';
+ $('#bk').innerHTML=`<path d="M${LX} 90 L${LX} 30 L160 30 M220 30 L${RX} 30 L${RX} 90" fill="none" stroke="${w}" stroke-width="4" stroke-linejoin="round"/>
+ <g transform="translate(190 30)">${lit?'<circle r="28" fill="#FFE27A" opacity=".45"/>':''}<circle r="17" fill="${lit?'#FFE27A':'var(--card)'}" stroke="#9AA0B8" stroke-width="2.5"/><circle r="17" fill="url(#sh)"/><circle r="17" fill="url(#hl)"/><path d="M-6 3 L-3 -5 L0 3 L3 -5 L6 3" stroke="${lit?'#B8860B':'#9AA0B8'}" stroke-width="1.8" fill="none"/></g>
+ <text x="190" y="66" text-anchor="middle" font-size="13" fill="var(--sub)">전구</text>
+ <ellipse cx="190" cy="294" rx="128" ry="6" fill="#000" opacity=".1"/><path d="M52 112 L62 118 L62 272 Q62 288 78 288 L302 288 Q318 288 318 272 L318 118 L328 112" fill="var(--liq)" stroke="#8FA0B8" stroke-width="3" stroke-linejoin="round"/><ellipse cx="190" cy="126" rx="124" ry="6" fill="#fff" opacity=".45"/><path d="M72 134 L72 272" stroke="#fff" stroke-width="6" opacity=".5" stroke-linecap="round"/>
+ <rect x="${LX-8}" y="82" width="16" height="196" rx="4" fill="#8E93A8"/><rect x="${RX-8}" y="82" width="16" height="196" rx="4" fill="#8E93A8"/>
+ ${elec(LX-30,100,lp2?'+':'-')}${elec(RX+30,100,lp2?'-':'+')}
+ ${P.map(p=>{const[t,q,c]=IC[p.k];return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">${q?`<circle r="15" fill="${c}" stroke="#6D7088"/><circle r="15" fill="url(#sh)"/><circle r="15" fill="url(#hl)"/>`:`<rect x="-15" y="-13" width="30" height="26" rx="8" fill="${c}" stroke="#A89F86"/>`}${face(15,on2&&q)}<text text-anchor="middle" dy="8" font-size="${t.length>3?8.5:10}" fill="#22253A">${t}</text></g>`}).join('')}`;
+ requestAnimationFrame(loop2)}
+function txt2(){const s=SOLS.find(x=>x[0]==sol),ks=s[3].map(a=>a[0]);
+ if(!on2){$('#res2').innerHTML=`<b>${s[1]}</b>${ks.length?' 속 입자들이 물속에서 자유롭게 움직이고 있어요.':'에는 이온이 거의 없어요.'} <b>전원 켜기</b>를 눌러 보세요.`;drawMis2();return}
+ tried.add(sol);const cat=ks.filter(k=>IC[k][1]>0),an=ks.filter(k=>IC[k][1]<0);
+ $('#res2').innerHTML=cat.length?`<div class="big">전류가 흘러 전구에 불이 켜져요</div><div>양이온 ${cat.map(k=>IC[k][0]).join(', ')} → <b>(−)극</b>으로<br>음이온 ${an.map(k=>IC[k][0]).join(', ')} → <b>(+)극</b>으로</div><div style="margin-top:4px;color:var(--sub)">이온이 전극으로 이동하며 전하를 옮기기 때문에 전류가 흘러요.</div>`
+ :`<div class="big">전구에 불이 켜지지 않아요</div><div>${sol=='sugar'?'설탕은 물에 녹아도 이온으로 나누어지지 않아요.':'증류수에는 이온이 거의 없어요.'} 전하를 옮길 이온이 없으니 전류가 흐르지 않아요.</div>`;drawMis2()}
+const MIS2=[['양이온이 (−)극으로 이동하는 것 관찰하기',()=>[...tried].some(s=>s!='sugar'&&s!='water')],['전구에 불이 켜지지 않는 수용액 찾기',()=>tried.has('sugar')||tried.has('water')],['수용액 4가지 이상 실험하기',()=>tried.size>=4]];
+function drawMis2(){$('#mis2').innerHTML=MIS2.map(([t,f])=>`<li class="${f()?'done':''}"><i>${f()?'✓':''}</i>${t}</li>`).join('')}
+$('#sols').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;sol=b.dataset.s;document.querySelectorAll('#sols .chip').forEach(c=>c.classList.toggle('on',c==b));fill()};
+$('#pw2').onclick=()=>{on2=!on2;$('#pw2').textContent=on2?'전원 끄기':'전원 켜기';$('#pw2').classList.toggle('stop',on2);txt2()};
+$('#sw2').onclick=()=>{lp2=!lp2;txt2()};
+
+reset1();fill();requestAnimationFrame(loop1);requestAnimationFrame(loop2);
+}
+
+/* 확인 퀴즈 (문제은행) */
+const BANK=[
+['앙금 생성 반응에 대한 설명으로 옳은 것은?',['두 수용액을 섞을 때 물에 잘 녹지 않는 물질이 생기는 반응','두 수용액을 섞을 때 기체가 발생하는 반응','물질이 산소와 결합하는 반응','수용액의 온도가 올라가는 반응'],0,'특정한 양이온과 음이온이 만나 <b>물에 잘 녹지 않는 고체(앙금)</b>를 만드는 반응이에요.'],
+['질산 은 수용액과 염화 나트륨 수용액을 섞을 때 생기는 앙금은?',['염화 은(흰색)','질산 나트륨(흰색)','염화 은(노란색)','앙금이 생기지 않는다'],0,'Ag⁺ + Cl⁻ → AgCl↓ 로 <b>흰색 염화 은</b> 앙금이 생겨요. 질산 나트륨은 물에 잘 녹아요.'],
+['질산 은 수용액과 염화 나트륨 수용액의 반응에서 구경꾼 이온을 모두 고른 것은?',['Na⁺, NO₃⁻','Ag⁺, Cl⁻','Ag⁺, NO₃⁻','Na⁺, Cl⁻'],0,'반응에 참여하지 않고 물속에 그대로 남는 <b>Na⁺과 NO₃⁻</b>이 구경꾼 이온이에요.'],
+['질산 납 수용액에 아이오딘화 칼륨 수용액을 넣었을 때 생기는 앙금의 색은?',['노란색','흰색','검은색','파란색'],0,'Pb²⁺ + 2I⁻ → PbI₂↓ 로 <b>노란색</b> 아이오딘화 납 앙금이 생겨요.'],
+['황화 이온(S²⁻)과 만나 검은색 앙금을 만드는 이온은?',['Pb²⁺','Na⁺','K⁺','Ca²⁺'],0,'황화 납(PbS), 황화 은(Ag₂S)은 <b>검은색</b> 앙금이에요. Na⁺, K⁺은 앙금을 거의 만들지 않아요.'],
+['어떤 수용액에 질산 바륨 수용액을 넣었더니 흰색 앙금이 생겼다. 이 수용액에 들어 있을 수 있는 이온은?',['SO₄²⁻','NO₃⁻','Cl⁻','K⁺'],0,'Ba²⁺ + SO₄²⁻ → BaSO₄↓ (흰색). <b>황산 이온</b>을 확인할 때 바륨 이온을 써요.'],
+['수돗물에 질산 은 수용액을 떨어뜨렸더니 뿌옇게 흐려졌다. 수돗물에 들어 있는 이온은?',['염화 이온(Cl⁻)','나트륨 이온(Na⁺)','질산 이온(NO₃⁻)','칼륨 이온(K⁺)'],0,'수돗물 소독 과정에서 들어간 <b>염화 이온</b>이 은 이온과 만나 흰색 염화 은 앙금이 생겨요.'],
+['탄산 칼슘(CaCO₃) 앙금을 만들 수 있는 수용액 조합은?',['염화 칼슘 + 탄산 나트륨','염화 칼슘 + 질산 칼륨','염화 나트륨 + 질산 칼륨','질산 은 + 질산 칼륨'],0,'Ca²⁺ + CO₃²⁻ → CaCO₃↓ (흰색). 칼슘 이온과 <b>탄산 이온</b>이 모두 있어야 해요.'],
+['질산 칼륨 수용액과 염화 나트륨 수용액을 섞었을 때의 결과로 옳은 것은?',['앙금이 생기지 않는다','흰색 앙금이 생긴다','노란색 앙금이 생긴다','검은색 앙금이 생긴다'],0,'K⁺, Na⁺, NO₃⁻은 거의 앙금을 만들지 않고, 이 조합엔 앙금을 만드는 짝이 없어서 <b>변화가 없어요</b>.'],
+['다음 중 앙금 생성 반응을 이온 반응식으로 바르게 나타낸 것은?',['Pb²⁺ + 2I⁻ → PbI₂↓','Pb²⁺ + I⁻ → PbI↓','Na⁺ + NO₃⁻ → NaNO₃↓','K⁺ + Cl⁻ → KCl↓'],0,'납 이온은 +2, 아이오딘화 이온은 −1이므로 <b>1 : 2</b>로 결합해 PbI₂가 돼요.'],
+['대부분의 경우 앙금을 만들지 않는 이온끼리 묶은 것은?',['Na⁺, K⁺, NO₃⁻','Ag⁺, Pb²⁺, Ba²⁺','Cl⁻, I⁻, S²⁻','Ca²⁺, CO₃²⁻, SO₄²⁻'],0,'<b>나트륨 이온, 칼륨 이온, 질산 이온</b>은 어떤 이온과도 거의 앙금을 만들지 않아요.'],
+['미지 용액에 질산 은 수용액을 넣었더니 노란색 앙금이 생겼다. 미지 용액에 들어 있는 음이온은?',['I⁻','Cl⁻','NO₃⁻','SO₄²⁻'],0,'Ag⁺ + I⁻ → AgI↓ 는 <b>노란색</b>이에요. Cl⁻이었다면 흰색 앙금이 생겨요.'],
+['Ag⁺ 4개가 든 질산 은 수용액에 Cl⁻ 2개가 든 염화 나트륨 수용액을 넣었다. 반응 후 물속에 남는 Ag⁺의 수는?',['2개','0개','4개','6개'],0,'Ag⁺과 Cl⁻은 1 : 1로 결합해요. Cl⁻ 2개가 Ag⁺ 2개와 앙금을 만들고 <b>Ag⁺ 2개</b>가 남아요.'],
+['앙금 생성 반응을 이용하는 예로 알맞지 않은 것은?',['물을 끓여 수증기를 만든다','폐수 속 납 이온을 앙금으로 만들어 없앤다','황산 바륨을 X선 촬영 조영제로 쓴다','수돗물 속 염화 이온을 확인한다'],0,'물이 끓는 것은 <b>상태 변화</b>예요. 나머지는 모두 앙금 생성 반응을 이용해요.'],
+['탄산 나트륨 수용액과 질산 바륨 수용액을 섞을 때 생기는 앙금과 색은?',['BaCO₃, 흰색','NaNO₃, 흰색','BaCO₃, 노란색','앙금이 생기지 않는다'],0,'Ba²⁺ + CO₃²⁻ → BaCO₃↓ 로 <b>흰색</b> 탄산 바륨 앙금이 생겨요.'],
+['질산 칼륨 수용액을 적신 거름종이 가운데에 황산 구리(Ⅱ) 수용액을 떨어뜨리고 전류를 흘렸더니 파란색이 (−)극 쪽으로 이동했다. 파란색을 나타내는 이온은?',['Cu²⁺','SO₄²⁻','K⁺','NO₃⁻'],0,'파란색은 <b>구리 이온(Cu²⁺)</b>이에요. 양이온이라 (−)극으로 끌려가요.'],
+['과망가니즈산 칼륨 수용액의 보라색이 이동하는 극과 그 이유로 옳은 것은?',['(+)극, MnO₄⁻이 음이온이라서','(−)극, MnO₄⁻이 음이온이라서','(+)극, K⁺이 양이온이라서','(−)극, K⁺이 양이온이라서'],0,'보라색은 <b>과망가니즈산 이온(MnO₄⁻)</b>이에요. 음이온이라 (+)극 쪽으로 이동해요.'],
+['색깔 이온이 이동하는 중에 전원의 두 극을 바꾸어 연결하면 어떻게 될까?',['이동 방향이 반대로 바뀐다','이동이 더 빨라진다','이동이 멈춘다','색깔이 사라진다'],0,'이온은 자신과 반대 전하를 띤 극으로 끌려가요. 극을 바꾸면 <b>이동 방향도 반대</b>가 돼요.'],
+['거름종이를 질산 칼륨 수용액에 적시는 까닭은?',['거름종이에 전류가 흐르게 하려고','색깔을 더 진하게 하려고','앙금을 만들려고','거름종이가 찢어지지 않게 하려고'],0,'질산 칼륨 수용액 속 이온들이 전하를 옮겨 <b>거름종이에 전류가 흐를 수 있게</b> 해요.'],
+['전류를 흘려 줄 때 양이온이 이동하는 쪽은?',['(−)극','(+)극','두 극 모두','움직이지 않는다'],0,'양이온은 (+)전하를 띠므로 반대 전하인 <b>(−)극</b>으로 이동해요.'],
+['설탕물에 전극을 넣고 전원을 연결해도 전구에 불이 켜지지 않는 까닭은?',['설탕물에는 이온이 없기 때문에','설탕이 물에 녹지 않기 때문에','설탕물이 너무 진하기 때문에','설탕이 음이온이기 때문에'],0,'설탕은 물에 녹아도 이온으로 나누어지지 않아 <b>전하를 옮길 이온이 없어요</b>.'],
+['황산 구리(Ⅱ) 수용액에 전류를 흘릴 때 (+)극으로 이동하는 이온은?',['SO₄²⁻','Cu²⁺','Cu⁺','H⁺'],0,'(+)극으로는 음이온이 이동해요. 황산 구리(Ⅱ)의 음이온은 <b>황산 이온(SO₄²⁻)</b>이에요.'],
+['염화 나트륨 수용액에 전류를 흘릴 때 나트륨 이온(Na⁺)이 이동하는 극은?',['(−)극','(+)극','이동하지 않는다','두 극을 오간다'],0,'Na⁺은 양이온이므로 <b>(−)극</b>으로 이동해요. 염화 이온(Cl⁻)은 (+)극으로 가요.'],
+['고체 염화 나트륨에는 전류가 흐르지 않지만 수용액에는 전류가 흐르는 까닭은?',['수용액에서는 이온이 자유롭게 움직일 수 있어서','고체에는 이온이 없어서','물이 전기를 잘 통해서','수용액에서 전자가 새로 생겨서'],0,'고체에서는 이온이 단단히 묶여 있지만, 물에 녹으면 <b>이온이 자유롭게 움직여</b> 전하를 옮길 수 있어요.'],
+['색깔 이온의 이동 실험으로 알 수 있는 사실은?',['이온은 전하를 띤다','이온은 질량이 없다','모든 이온은 색깔이 있다','이온은 물에 녹지 않는다'],0,'이온이 전극 쪽으로 끌려가는 것은 <b>이온이 전하를 띠고 있기</b> 때문이에요.'],
+['과망가니즈산 칼륨 수용액에서 칼륨 이온(K⁺)의 이동이 눈에 보이지 않는 까닭은?',['칼륨 이온은 색이 없어서','칼륨 이온은 이동하지 않아서','칼륨 이온은 전하가 없어서','칼륨 이온은 물에 녹지 않아서'],0,'K⁺도 (−)극으로 이동하지만 <b>색이 없어서</b> 보이지 않아요.'],
+['염화 구리(Ⅱ) 수용액에 전류를 흘릴 때 (+)극 쪽으로 이동하는 이온은?',['Cl⁻','Cu²⁺','Na⁺','K⁺'],0,'염화 구리(Ⅱ)는 Cu²⁺과 <b>Cl⁻</b>으로 나누어져요. 음이온인 Cl⁻이 (+)극으로 가요.'],
+['이온이 이동하던 중 전원을 끄면 어떻게 될까?',['이온이 한쪽 극으로 이동하지 않는다','이온이 모두 사라진다','이온이 반대 방향으로 이동한다','이온이 앙금이 된다'],0,'전극이 이온을 끌어당기지 않으므로 <b>한쪽으로 이동하지 않고</b> 제자리에서 흩어지기만 해요.'],
+['양이온에 대한 설명으로 옳은 것은?',['원자가 전자를 잃어 (+)전하를 띤 입자','원자가 전자를 얻어 (+)전하를 띤 입자','원자가 전자를 얻어 (−)전하를 띤 입자','전하를 띠지 않는 입자'],0,'원자가 <b>전자를 잃으면</b> (+)전하가 많아져 양이온이 돼요.']];
+const QN=10;let Q=[],qi=0;
+function newQuiz(){Q=[...BANK].sort(()=>Math.random()-.5).slice(0,QN).map(([q,o,a,e])=>{const idx=o.map((_,i)=>i).sort(()=>Math.random()-.5);return{q,o:idx.map(i=>o[i]),a:idx.indexOf(a),e,pick:null}});
+ $('#qs').innerHTML=Q.map((x,i)=>`<div class="card qc"><div class="n">문제 ${i+1}</div><h2>${x.q}</h2>${x.o.map((t,j)=>`<button class="op" data-q="${i}" data-j="${j}">${'①②③④'[j]} ${t}</button>`).join('')}<div class="ex" id="ex${i}"></div></div>`).join('');
+ $('#qs').scrollLeft=0;qi=0;$('#qscore').textContent='';updQ()}
+function updQ(){$('#qi').textContent=`${qi+1} / ${QN}`;$('#dots').innerHTML=Q.map((x,i)=>`<i class="${i==qi?'on':''} ${x.pick==null?'':x.pick==x.a?'r':'w'}"></i>`).join('')}
+$('#qs').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j,x=Q[i];if(x.pick!=null)return;x.pick=j;
+ document.querySelectorAll(`.op[data-q="${i}"]`).forEach(o=>{const k=+o.dataset.j;if(k==x.a)o.classList.add('ok');else if(k==j)o.classList.add('bad')});
+ const ex=$('#ex'+i);ex.innerHTML=(j==x.a?'⭕ 정답이에요! ':'❌ 아쉬워요. ')+x.e;ex.classList.add('show');updQ();
+ const done=Q.filter(q=>q.pick!=null);if(done.length==QN)$('#qscore').textContent=`${QN}문제 중 ${done.filter(q=>q.pick==q.a).length}문제 맞힘 · `};
+const go=i=>{qi=Math.max(0,Math.min(QN-1,i));const c=$('#qs').children[qi];$('#qs').scrollTo({left:c.offsetLeft-$('#qs').offsetLeft,behavior:'smooth'});updQ()};
+$('#qp').onclick=()=>go(qi-1);$('#qn').onclick=()=>go(qi+1);$('#qnew').onclick=newQuiz;
+$('#qs').addEventListener('scroll',()=>{const w=$('#qs').clientWidth+14,i=Math.round($('#qs').scrollLeft/w);if(i!=qi){qi=i;updQ()}},{passive:true});
+document.addEventListener('keydown',e=>{if(mode!='quiz')return;if(e.key=='ArrowLeft')go(qi-1);if(e.key=='ArrowRight')go(qi+1)});
+
+{const CA=['Ag','Ca','Ba','Pb','Na','K'],AN=['Cl','I','CO3','SO4','S','NO3'];
+ $('#sumt').innerHTML=`<thead><tr><th>양이온 \\ 음이온</th>${AN.map(a=>`<th>${ION[a][0]}</th>`).join('')}</tr></thead><tbody>`+CA.map(c=>`<tr><th>${ION[c][0]}</th>${AN.map(a=>{const q=PPT[c+'-'+a];return q?`<td><span class="sw" style="background:${q[3]}"></span><b>${q[0]}</b><span>${q[2]}</span></td>`:'<td class="x">―</td>'}).join('')}</tr><a href="../#chemistry" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+`).join('')+'</tbody>'}
+resetLab();drawMis();newMission();newQuiz();show();requestAnimationFrame(mdLoop);
+}
+</script>
+</body>
+</html>
