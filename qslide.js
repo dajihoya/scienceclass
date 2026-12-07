@@ -1,7 +1,7 @@
 (function(){
 // 확인 퀴즈 문제 카드를 한 장씩 옆으로 넘기는 방식으로 보여 준다 (원본 퀴즈 코드는 그대로 둠)
 if(window.__qslide)return;window.__qslide=1;
-var css='.qs-hide{display:none!important}'+
+var css='.qs-hide,.qb-badge{display:none!important}'+
 '.qs-card{zoom:1.25;grid-column:1/-1}'+
 '.qs-nav{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;font-family:inherit;user-select:none;-webkit-user-select:none}'+
 '.qs-nav button{font-family:inherit;font-size:19px;border-radius:999px;padding:11px 22px;cursor:pointer;background:#fff;color:#2E3445;border:2px solid var(--qs-c,#ccc);min-width:92px;touch-action:manipulation}'+
