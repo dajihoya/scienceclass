@@ -97,7 +97,7 @@ section.tabbed,#by-grade > section,#hs-view > section{background:rgba(244,241,23
 .level{margin-left:auto;align-self:flex-start;display:inline-flex;gap:2px;border:1.5px solid rgba(244,241,230,.35);border-radius:999px;padding:3px;background:rgba(255,255,255,.06);flex:none}
 .level button{font-family:var(--display);font-size:14px;color:var(--chalk);background:none;border:0;border-radius:999px;padding:3px 11px;line-height:1.3;cursor:pointer;min-height:0}
 .level button[aria-pressed="true"]{background:var(--chalk);color:#2F4B3C}
-header{position:relative}#hs-view .unit-h{word-break:keep-all}
+header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:22px;color:#FFE08A}.hs-subj~.hs-subj{margin-top:22px}#hs-view .unit-h{word-break:keep-all}
 @media(max-width:640px){header{padding-top:34px}header .level{position:absolute;top:0;right:0}header .level button{font-size:12.5px;padding:2px 8px}}
 .modes{display:inline-flex;align-self:flex-start;gap:4px;border:2px solid rgba(244,241,230,.35);border-radius:999px;padding:4px;background:rgba(255,255,255,.06)}
 .mode{font-family:var(--display);font-size:18px;color:var(--chalk);text-decoration:none;padding:6px 16px;border-radius:999px;line-height:1.3}
@@ -397,9 +397,14 @@ header{position:relative}#hs-view .unit-h{word-break:keep-all}
       var x = a.split('|'), y = b.split('|');
       return (HS_SUBJ.indexOf(x[0]) - HS_SUBJ.indexOf(y[0])) || ((ro[x[1]] || 9) - (ro[y[1]] || 9));
     });
+    var lastSubj = '';
     keys.forEach(function (k) {
       var p = k.split('|');
-      sec.appendChild(group(p[0] + ' <span class="rn">' + p[1] + '.</span>' + p[2], list.filter(function (c) { return c.dataset.hs === k; }), true));
+      if (p[0] !== lastSubj) {
+        var sj = document.createElement('h3'); sj.className = 'hs-subj'; sj.textContent = p[0];
+        sec.appendChild(sj); lastSubj = p[0];
+      }
+      sec.appendChild(group('<span class="rn">' + p[1] + '.</span>' + p[2], list.filter(function (c) { return c.dataset.hs === k; }), true));
     });
     hsBox.appendChild(sec); hsPanes.push(sec);
     var bd = document.querySelector('#' + t[0] + ' h2 .badge');
