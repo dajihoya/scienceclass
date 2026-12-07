@@ -34,6 +34,8 @@ WM = ("<!--wm-->\n<!-- © " + SITE + " · https://dajihoya.github.io/scienceclas
   "fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>\n"
   "<!--/wm-->\n")
 
+QS = '<!--qslide--><script src="../qslide.js"></script><!--/qslide-->\n'
+
 # 생명과학 시뮬레이션 핸드폰 화면 보정 (아래 고정 버튼에 내용이 가리지 않게, 탭·도구 버튼 정리)
 MFIX = ("<!--mfix--><style>@media(max-width:700px){"
   "body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}"
@@ -46,6 +48,7 @@ def build(src: str, back: str) -> str:
     out = re.sub(r'<a [^>]*data-sync-home[^>]*>.*?</a>\n?', "", out, flags=re.S)  # 예전 버튼 지우기
     out = re.sub(r'<!--wm-->.*?<!--/wm-->\n?', "", out, flags=re.S)  # 예전 표시 지우기
     out = re.sub(r'<!--mfix-->.*?<!--/mfix-->\n?', "", out, flags=re.S)
+    out = re.sub(r'<!--qslide-->.*?<!--/qslide-->\n?', "", out, flags=re.S)
     i = out.lower().rfind("</body>")
     if i < 0:
         i = out.lower().rfind("</html>")
@@ -54,7 +57,8 @@ def build(src: str, back: str) -> str:
     if 'id="only-light"' not in out:  # 폰 다크 모드가 화면을 검게 바꾸지 않게
         out = re.sub(r"<head[^>]*>", lambda m: m.group(0) + '<meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>', out, count=1, flags=re.I)
     fix = MFIX if "life-science" in back else ""
-    return out[:i] + fix + BTN.format(back=back) + WM + out[i:]
+    qs = QS if "퀴즈" in out else ""  # 확인 퀴즈를 한 문제씩 옆으로 넘기기
+    return out[:i] + fix + qs + BTN.format(back=back) + WM + out[i:]
 
 def set_card_title(page: pathlib.Path, sid: str, title: str) -> bool:
     if not page.exists():
