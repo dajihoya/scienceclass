@@ -29,8 +29,8 @@ h1{font-size:clamp(30px,4.2vw,42px);line-height:1.1;margin:8px 0 4px;color:var(-
 .badge{display:inline-block;background:var(--goldL);color:#8A6A22;border:1.5px solid var(--gold);border-radius:99px;padding:2px 12px;font-size:15px}
 .pill{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;min-height:44px}
 .pill.on{border-color:var(--main);background:var(--mainL);color:var(--main)}
-.seg{display:inline-flex;flex-wrap:nowrap;gap:0!important;border:2px solid var(--line);border-radius:99px;background:#fff;padding:4px;max-width:100%}
-.seg .pill{border:0;border-radius:99px;flex:1 1 auto;white-space:nowrap}
+.seg{display:inline-flex!important;width:fit-content;flex-wrap:nowrap;gap:0!important;border:2px solid var(--line);border-radius:99px;background:#fff;padding:4px;max-width:100%}
+.seg .pill{border:0;border-radius:99px;flex:none;white-space:nowrap;padding:8px 14px}
 .seg .pill.on{background:var(--main);color:#fff}
 .btn{border:0;background:var(--main);color:#fff;border-radius:99px;padding:9px 18px;min-height:44px}
 .btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
@@ -74,7 +74,7 @@ h3{font-size:18px;margin:0 0 6px}
 .bar{height:10px;background:var(--mainL);border-radius:99px;overflow:hidden;margin-top:6px}.bar b{display:block;height:100%;background:var(--gold);transition:width .3s}
 </style>
 <section class="view on" id="v1">
-  <div class="row" style="margin-bottom:12px"><div class="row" id="scn"></div><button class="btn" id="mix">가계도 섞기</button><span style="font-size:15px;color:var(--sub)">누를 때마다 새로운 가족이 나와요</span></div>
+  <div class="row" style="margin-bottom:12px"><div class="row seg" id="scn"></div><button class="btn" id="mix">가계도 섞기</button><span style="font-size:15px;color:var(--sub)">누를 때마다 새로운 가족이 나와요</span></div>
   <div class="g1">
     <div class="card fam">
       <div class="row" style="justify-content:space-between"><h2 id="tname">가계도</h2><span class="badge" id="prog">해결 0/7</span></div>
