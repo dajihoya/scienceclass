@@ -141,11 +141,35 @@ h3{font-size:18px;margin:0 0 6px}
 .q .op.r{border-color:var(--ok);background:#E5F2E9}.q .op.w{border-color:var(--no);background:#FBE5E0}
 .q .ex{display:none;background:var(--mainL);border-radius:14px;padding:10px 14px;font-size:16px;margin-top:6px}
 .q.done .ex{display:block}
+/* 확인 퀴즈 — 다른 시뮬레이션과 같은 형식 */
+.qb{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.qb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qb-head h2{margin:0;font-size:24px;color:var(--main)}
+.qb-badge{background:#CBA258;color:#fff;border-radius:999px;padding:5px 13px;font-size:15px}
+.qb-tip{margin:0;color:var(--main);opacity:.8;font-size:16px}
+#ql{display:flex;flex-direction:column;gap:14px}
+.qb-card{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.qb-q{display:flex;gap:10px;font-size:19px;line-height:1.55;margin-bottom:10px;word-break:keep-all}
+.qb-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px}
+.qb-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.q .qb-opts .op{margin:0;background:#FBF8F3;border:2px solid var(--line);font-size:17px;padding:11px 13px;line-height:1.4;min-height:48px;word-break:keep-all;color:var(--ink)}
+.q .qb-opts .op:disabled{cursor:default}
+.q .qb-opts .op.r{background:#EAF7EF;border-color:#2FA36B;color:#1F6E46}
+.q .qb-opts .op.w{background:#FDECEC;border-color:#E25555;color:#A33}
+.qb-card .ex{margin-top:10px;border-radius:12px;padding:10px 12px;line-height:1.55;word-break:keep-all}
+.qb-card .ex.ok{background:#EAF7EF;color:#1F6E46}.qb-card .ex.no{background:#FFF1F1;color:#A33}
+.qb-foot{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.qb-score{font-size:19px;color:var(--main)}
+.qb-btn{font-family:inherit;border:none;border-radius:999px;background:var(--main);color:#fff;font-size:18px;padding:11px 22px;cursor:pointer}
+@media(max-width:600px){.qb-opts{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v3">
-  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">확인 퀴즈</h2><span class="badge" id="qs">0 / 6 정답</span></div>
+  <div class="qb">
+  <div class="qb-head"><h2>🎯 확인 퀴즈</h2><span class="qb-badge" id="qinfo">문제은행</span></div>
+  <p class="qb-tip">풀 때마다 새로운 문제가 나와요. 답을 고르면 바로 해설이 나와요.</p>
   <div class="qlist" id="ql"></div>
-  <div class="row" style="margin-top:14px"><button class="btn" id="qr">새 문제 받기</button><span style="font-size:15px;color:var(--sub)" id="qinfo"></span></div>
+  <div class="qb-foot"><div class="qb-score" id="qs"></div><button type="button" class="qb-btn" id="qr">🔄 새 문제 6개 풀기</button></div>
+  </div>
 </section>
 </div>
 <style>
@@ -358,14 +382,18 @@ const BANK=[
 ];
 const QN=6;let Q=[],ans={};
 function deal(){Q=[...BANK].sort(()=>Math.random()-.5).slice(0,QN);ans={};rq()}
+function qsc(){const d=Object.keys(ans).length,sc=Object.keys(ans).filter(i=>ans[i]===Q[i][2]).length;
+  if(d<QN){$('#qs').textContent=`푼 문제 ${d} / ${QN} · 맞힌 문제 ${sc}개`;return}
+  const r=sc/QN;$('#qs').textContent=(r===1?'🏆 ':r>=0.7?'🌟 ':r>=0.4?'🙂 ':'💪 ')+`${QN}문제 중 ${sc}문제 맞혔어요!`+(r===1?' 완벽해요!':r>=0.7?' 아주 잘했어요!':' 모의실험으로 다시 확인해 봐요!')}
 function rq(){
-  $('#ql').innerHTML=Q.map((q,i)=>{const a=ans[i];return `<div class="card q${a!==undefined?' done':''}" data-i="${i}"><p class="qn" style="margin:0">문제 ${i+1}</p><h3>${q[0]}</h3>
-${q[1].map((o,j)=>`<button class="op${a!==undefined?(j===q[2]?' r':j===a?' w':''):''}" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}
-<div class="ex"><b>${a===q[2]?'정답이에요!':'아쉬워요!'}</b> ${q[3]}</div></div>`}).join('');
-  $('#qs').textContent=`${Object.keys(ans).filter(i=>ans[i]===Q[i][2]).length} / ${QN} 정답`;
-  $('#qinfo').textContent=`문제은행 ${BANK.length}문제 중 ${QN}문제가 무작위로 나와요`;
+  $('#ql').innerHTML=Q.map((q,i)=>`<div class="qb-card q" data-i="${i}"><div class="qb-q"><span class="qb-n">${i+1}</span><div>${q[0]}</div></div>
+<div class="qb-opts">${q[1].map((o,j)=>`<button type="button" class="op" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div>
+<div class="ex"></div></div>`).join('');
+  $('#qinfo').textContent=`문제은행 ${BANK.length}문제 중 ${QN}문제`;qsc();
 }
-$('#ql').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.closest('.q').dataset.i;if(ans[i]!==undefined)return;ans[i]=+b.dataset.j;rq()};
+$('#ql').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const c=b.closest('.q'),i=+c.dataset.i;if(ans[i]!==undefined)return;const a=ans[i]=+b.dataset.j,q=Q[i],bs=c.querySelectorAll('.op');
+  bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add('r');if(a!==q[2])b.classList.add('w');c.classList.add('done');
+  const ex=c.querySelector('.ex');ex.className='ex '+(a===q[2]?'ok':'no');ex.innerHTML=(a===q[2]?'⭕ 정답이에요! ':`❌ 아쉬워요. 정답은 ${'①②③④'[q[2]]}번이에요. `)+q[3];qsc()};
 $('#qr').onclick=deal;
 deal();
 }
