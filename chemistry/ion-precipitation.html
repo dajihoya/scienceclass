@@ -53,7 +53,7 @@ button,select{font:inherit;color:inherit}
   <p>전류를 흘려 이온이 이동하는 방향을 확인하고, 두 수용액을 섞어 앙금이 생기는 조합을 찾아보자.</p>
 </header>
 <div class="tbx">
-  <div class="tbx-l" id="ctabs"><button type="button" class="on" data-t="lab">① 앙금 만들기</button><button type="button" data-t="det">② 이온 탐정</button><button type="button" data-t="p1">③ 색깔 이온의 이동</button><button type="button" data-t="p2">④ 전류와 이온</button><button type="button" data-t="sum">⑤ 정리하기</button></div>
+  <div class="tbx-l" id="ctabs"><button type="button" class="on" data-t="lab">① 앙금 만들기</button><button type="button" data-t="det">② 이온 탐정</button><button type="button" data-t="p1">③ 색깔 이온의 이동</button><button type="button" data-t="p2">④ 전류와 이온</button></div>
   <div class="tbx-r" id="mtabs"><button type="button" class="on" data-m="sim">① 모의실험</button><button type="button" data-m="quiz">② 확인 퀴즈</button></div>
 </div>
 
@@ -143,6 +143,10 @@ button,select{font:inherit;color:inherit}
     <h3>탐구 미션</h3>
     <ul class="mis mis2" id="mis"></ul>
   </div>
+  <div class="card" style="grid-column:1/-1">
+    <h3>앙금 생성 표 <small>양이온(세로)과 음이온(가로)이 만날 때 · ―는 앙금 없음</small></h3>
+    <div style="overflow-x:auto"><table class="sumt" id="sumt"></table></div>
+  </div>
 </section>
 
 <style>
@@ -166,29 +170,15 @@ button,select{font:inherit;color:inherit}
 </section>
 
 <style>
-.sumt{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;min-width:620px}
-.sumt th,.sumt td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center}
+.sumt{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:480px}
+.sumt th,.sumt td{border-bottom:1px solid var(--line);padding:4px 4px;text-align:center}
 .sumt thead th{background:var(--main);color:var(--card);font-weight:600}
 .sumt thead th:first-child{border-radius:12px 0 0 0}.sumt thead th:last-child{border-radius:0 12px 0 0}
 .sumt tbody th{background:var(--soft);white-space:nowrap}
-.sumt td b{display:block;font-size:17px}.sumt td span{font-size:14px;color:var(--sub)}
+.sumt td b{font-size:14px}.sumt td span:not(.sw){font-size:12px;color:var(--sub);margin-left:3px}.sumt .sw{width:11px;height:11px;margin-right:3px}
 .sumt td.x{color:var(--sub)}
 .pts{margin:0;padding-left:1.2em}.pts li{margin:4px 0}
 </style>
-<section id="v-sum" class="card" style="display:none">
-  <h3 style="margin:0 0 4px;font-size:21px">앙금 생성 표</h3>
-  <p style="margin:0 0 10px;color:var(--sub)">양이온(세로)과 음이온(가로)이 만났을 때 생기는 앙금과 그 색이에요. ―는 앙금이 생기지 않아요.</p>
-  <div class="scroll" style="overflow-x:auto"><table class="sumt" id="sumt"></table></div>
-  <h3 style="margin:18px 0 6px;font-size:21px">핵심 정리</h3>
-  <ul class="pts">
-    <li><b>앙금 생성 반응</b>: 특정한 양이온과 음이온이 만나 물에 잘 녹지 않는 고체(앙금)를 만드는 반응</li>
-    <li><b>구경꾼 이온</b>: 반응에 참여하지 않고 수용액 속에 그대로 남아 있는 이온</li>
-    <li>Na⁺, K⁺, NO₃⁻은 어떤 이온과도 거의 앙금을 만들지 않아요.</li>
-    <li>앙금의 색: 흰색 AgCl, CaCO₃, BaSO₄ 등 · 노란색 AgI, PbI₂ · 검은색 Ag₂S, PbS</li>
-    <li>앙금 생성 반응으로 수용액 속 이온을 확인할 수 있어요. (예: Cl⁻ 확인 ← Ag⁺, SO₄²⁻ 확인 ← Ba²⁺)</li>
-    <li><b>이온의 이동</b>: 전류를 흘리면 양이온은 (−)극으로, 음이온은 (+)극으로 이동해요.</li>
-  </ul>
-</section>
 
 <style>
 .quiz{display:none}
@@ -234,7 +224,7 @@ const eqStr=r=>{const[m,n]=ratio(r.c,r.a);return `${co(m)}${ION[r.c][0]} + ${co(
 
 /* 탭 */
 let mode='sim',tab='lab';
-function show(){const D={p1:'grid',p2:'grid',lab:'grid',det:'block',sum:'block'};for(const k in D)$('#v-'+k).style.display=mode=='sim'&&tab==k?D[k]:'none';$('#v-quiz').style.display=mode=='quiz'?'block':'none';$('#ctabs').classList.toggle('off',mode!='sim');
+function show(){const D={p1:'grid',p2:'grid',lab:'grid',det:'block'};for(const k in D)$('#v-'+k).style.display=mode=='sim'&&tab==k?D[k]:'none';$('#v-quiz').style.display=mode=='quiz'?'block':'none';$('#ctabs').classList.toggle('off',mode!='sim');
 document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==mode))}
 $('#ctabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;show()}};
 $('#mtabs').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}};
