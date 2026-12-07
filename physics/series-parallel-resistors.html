@@ -518,6 +518,7 @@ $('quiz').addEventListener('click',e=>{
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$('tab-sim').style.display=t==='sim'?'':'none';$('tab-quiz').style.display=t==='quiz'?'':'none';window.scrollTo(0,0);});
 renderCtl();draw();requestAnimationFrame(tick);
 </script>
+<!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
 <!--qslide--><script src="../qslide.js"></script><!--/qslide-->
 <!--wm-->
 <!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
