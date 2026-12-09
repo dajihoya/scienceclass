@@ -103,6 +103,18 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
 .mode{font-family:var(--display);font-size:18px;color:var(--chalk);text-decoration:none;padding:6px 16px;border-radius:999px;line-height:1.3}
 .mode[aria-current="true"]{background:var(--chalk);color:#2F4B3C}
 .mode:focus-visible{outline:3px solid #FFE08A;outline-offset:3px}
+.view-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:-30px}
+.view-toolbar .tabs{margin-bottom:0;min-width:0;flex:0 1 auto}
+.view-toolbar .modes{flex:none;margin-left:auto;align-self:flex-end;margin-bottom:5px}
+.view-toolbar .mode{white-space:nowrap}
+@media(max-width:760px){
+  .view-toolbar{flex-wrap:wrap;gap:8px}
+  .view-toolbar .modes{order:-1;margin:0 0 0 auto;padding:3px;gap:2px}
+  .view-toolbar .mode{font-size:15px;padding:5px 12px}
+  .view-toolbar .tabs{flex:1 0 100%}
+  .view-toolbar .tabs .tab{flex:1;justify-content:center;white-space:nowrap}
+  .view-toolbar .tabs .tab .badge{display:none}
+}
 #by-grade{display:flex;flex-direction:column;gap:30px}
 .row.g1{--c:#FF9DB5}.row.g2{--c:#FFE08A}.row.g3{--c:#9CC4FF}
 .row h2 .unit{font-family:var(--body);font-size:14.5px;color:var(--chalk-dim);border:1.5px solid rgba(244,241,230,.3);border-radius:999px;padding:1px 11px;white-space:nowrap}
@@ -148,12 +160,15 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
   <!-- 모의실험 & 시뮬레이션 제목 -->
   <div class="row sims-head" style="--c:#9CC4FF"><h2 id="hSims"><span class="badge" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M14 5v9L6.5 27.5Q5 32 10 32h16q5 0 3.5-4.5L22 14V5z" fill="#fff" stroke="#2b2f55" stroke-width="2" stroke-linejoin="round"/><path d="M9.6 22h16.8l2.6 5.5Q30 31 26 31H10q-4 0-3-3.5z" fill="#9CC4FF"/><circle cx="15" cy="26" r="1.8" fill="#fff"/><circle cx="21" cy="24" r="1.3" fill="#fff"/><path d="M12 4.5h12" stroke="#2b2f55" stroke-width="2.4" stroke-linecap="round"/></svg></span>모의실험 &amp; 시뮬레이션<span class="line" aria-hidden="true"></span></h2></div>
 
-  <nav class="modes" aria-label="보기 방식">
-    <a class="mode" href="#topic" data-mode="topic">주제별 보기</a>
-    <a class="mode" href="#grade" data-mode="grade">학년별 보기</a>
-  </nav>
-
-  <div class="tabs" id="topicTabs" role="tablist" aria-label="과목"></div>
+  <div class="view-toolbar">
+    <div class="tabs" id="topicTabs" role="tablist" aria-label="과목"></div>
+    <div class="tabs" id="gradeTabs" role="tablist" aria-label="학년" hidden></div>
+    <div class="tabs" id="hsTabs" role="tablist" aria-label="고등 과목" hidden></div>
+    <nav class="modes" aria-label="보기 방식">
+      <a class="mode" href="#topic" data-mode="topic">주제별</a>
+      <a class="mode" href="#grade" data-mode="grade">학년별</a>
+    </nav>
+  </div>
   <!-- 물리 / 화학: 자료를 올리면 section.row#physics, #chemistry 로 추가 -->
 
   <!-- 물리 -->
@@ -289,8 +304,8 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
   </section>
 
   <!-- 학년별 보기: 카드의 data-grade, data-unit을 보고 자동으로 채움 (2022 개정 교육과정 기준) -->
-  <div id="hs-view" hidden><div class="tabs" id="hsTabs" role="tablist" aria-label="고등 과목"></div></div>
-  <div id="by-grade" hidden><div class="tabs" id="gradeTabs" role="tablist" aria-label="학년"></div></div>
+  <div id="hs-view" hidden></div>
+  <div id="by-grade" hidden></div>
 
   <!-- 학습도우미: 학년·과목과 상관없이 늘 보임 -->
   <section class="row helpers" style="--c:#C8A15A;margin-top:34px" aria-labelledby="hHelp">
@@ -364,7 +379,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
     if (!sec) {
       sec = document.createElement('section'); sec.className = 'row'; sec.id = t[0];
       sec.innerHTML = '<p class="empty">아직 올린 자료가 없어요.</p>';
-      topicTabs.parentNode.insertBefore(sec, document.getElementById('life-science'));
+      topicTabs.parentNode.parentNode.insertBefore(sec, document.getElementById('life-science'));
     }
     sec.classList.add('tabbed'); topicPanes.push(sec);
     var mine = [].slice.call(sec.querySelectorAll('a.note')), box0 = sec.querySelector('.notes');
@@ -447,6 +462,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
     var dict = document.querySelector('.helpers a[href^="helper/dictionary.html"]'); if(dict) dict.setAttribute('href','helper/dictionary.html'+(hs?'?lv=hs':''));
     var grade = !hs && location.hash === '#grade';
     box.hidden = !grade; hsBox.hidden = !hs;
+    gradeTabs.hidden = !grade; hsTabs.hidden = !hs;
     if (modesNav) modesNav.classList.toggle('off', hs);
     topicEls.forEach(function (el) { el.classList.toggle('off', grade || hs); });
     [].forEach.call(document.querySelectorAll('.level button'), function (b) { b.setAttribute('aria-pressed', (b.dataset.lv === 'hs') === hs ? 'true' : 'false'); });
