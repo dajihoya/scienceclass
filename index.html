@@ -444,6 +444,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
   var topicEls = [topicTabs].concat(topicPanes);
   function render() {
     var hs = store('sc-level') === 'hs';
+    var dict = document.querySelector('.helpers a[href^="helper/dictionary.html"]'); if(dict) dict.setAttribute('href','helper/dictionary.html'+(hs?'?lv=hs':''));
     var grade = !hs && location.hash === '#grade';
     box.hidden = !grade; hsBox.hidden = !hs;
     if (modesNav) modesNav.classList.toggle('off', hs);
