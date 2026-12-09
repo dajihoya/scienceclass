@@ -142,22 +142,26 @@ input[type=range]{flex:1;min-width:160px;accent-color:var(--warm);height:32px}
 <defs><clipPath id="belly"><rect x="193" y="155" width="134" height="175" rx="55"/></clipPath></defs>
 <rect x="65" y="350" width="390" height="58" rx="20" fill="#e1e9f6"/><rect id="bath" x="68" y="365" width="384" height="40" rx="15" fill="#b9def4"/>
 <path d="M65 346V390Q65 410 85 410H435Q455 410 455 390V346" fill="none" class="outline"/>
-<defs><radialGradient id="skin" cx="30%" cy="23%" r="85%"><stop stop-color="#fff1dc"/><stop offset=".6" stop-color="#f6c9a9"/><stop offset="1" stop-color="#d99b80"/></radialGradient><radialGradient id="shirt" cx="30%" cy="20%" r="85%"><stop stop-color="#e6f4ed"/><stop offset=".65" stop-color="#a9d6c5"/><stop offset="1" stop-color="#79b6a5"/></radialGradient><radialGradient id="hair" cx="30%" cy="20%" r="85%"><stop stop-color="#a27a62"/><stop offset="1" stop-color="#62483f"/></radialGradient></defs>
-<ellipse cx="260" cy="350" rx="92" ry="13" fill="#758da5" opacity=".18"/>
-<g stroke="#bd907f" stroke-width="2" stroke-linejoin="round">
-<path d="M220 287Q204 311 209 337Q209 350 228 350H257Q270 345 258 336L251 297Z" fill="url(#skin)"/>
-<path d="M270 290Q257 315 264 340Q267 351 283 351H315Q330 346 315 336L300 294Z" fill="url(#skin)"/>
-<path d="M235 143Q197 155 188 204Q178 260 196 300Q215 331 268 328Q313 327 333 297Q346 270 331 221Q319 166 284 145Z" fill="url(#shirt)" stroke="#79b6a5"/>
-<path d="M237 137L238 158Q256 172 278 155L277 134" fill="url(#skin)"/>
-<path d="M208 169Q190 179 191 208L201 249Q205 262 219 258Q230 255 225 241L219 209" fill="url(#skin)"/>
+<defs><radialGradient id="skin" cx="34%" cy="28%" r="80%"><stop stop-color="#fff5e6"/><stop offset=".7" stop-color="#f4c5a5"/><stop offset="1" stop-color="#dfa58b"/></radialGradient><linearGradient id="shirt" x2=".8" y2="1"><stop stop-color="#d7f0e5"/><stop offset="1" stop-color="#83b9aa"/></linearGradient><linearGradient id="hair" x2=".8" y2="1"><stop stop-color="#96705a"/><stop offset="1" stop-color="#624739"/></linearGradient></defs>
+<ellipse cx="260" cy="350" rx="96" ry="12" fill="#758da5" opacity=".16"/>
+<g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+<path d="M219 284Q207 304 214 333L209 342Q207 352 226 352H252Q262 350 259 342L247 332L250 291" fill="#a6b6cf" stroke="#788ca7"/>
+<path d="M267 284Q258 305 267 333L262 342Q260 352 279 352H307Q318 350 313 342L299 332L300 287" fill="#bac9df" stroke="#788ca7"/>
+<path d="M209 164Q231 147 257 148Q298 148 319 182Q341 219 332 281Q325 316 279 325Q228 330 201 306Q178 285 185 230Q188 185 209 164Z" fill="url(#shirt)" stroke="#78a99c"/>
+<path d="M236 142L237 155Q256 174 278 154L278 138" fill="url(#skin)" stroke="#d4a18a"/>
 <g id="cutaway"><rect x="193" y="155" width="134" height="175" rx="55" fill="#fff4dc"/><g clip-path="url(#belly)"><rect id="dw" x="193" y="260" width="134" height="100" class="water" stroke="none"/><g id="dp" stroke="none"></g></g><path d="M265 311V275Q265 265 277 265H344" fill="none" stroke="#789b99" stroke-width="12" stroke-linecap="round"/><path d="M265 311V275Q265 265 277 265H344" fill="none" stroke="#85c9ef" stroke-width="6" stroke-linecap="round"/></g>
 
-<path d="M214 72Q216 33 259 29Q306 25 326 65Q337 83 334 101Q349 110 338 118L330 120Q324 148 288 153Q245 155 222 128Q208 111 214 72Z" fill="url(#skin)"/>
-<path d="M214 104Q197 73 216 48Q238 18 273 27Q313 23 328 65Q307 51 294 59Q279 45 263 63Q249 52 239 77L234 103Z" fill="url(#hair)" stroke="#76594b"/>
-<ellipse cx="239" cy="105" rx="12" ry="15" fill="url(#skin)"/><path d="M237 101Q246 103 240 112" fill="none" stroke="#d19c87"/>
-<path d="M304 94Q311 89 318 94" fill="none" stroke="#62483f" stroke-width="3" stroke-linecap="round"/><ellipse cx="310" cy="101" rx="3.5" ry="5" fill="#62483f" stroke="none"/>
-<ellipse cx="307" cy="119" rx="10" ry="6" fill="#e99c99" opacity=".55" stroke="none"/><path d="M320 130Q325 133 329 129" fill="none" stroke="#a66f65" stroke-linecap="round"/>
-<path d="M329 259Q340 258 345 265Q340 272 330 270" fill="#a9d6c5" stroke="#79b6a5"/><circle cx="344" cy="265" r="3.5" fill="#648d8d" stroke="none"/>
+
+<path d="M205 172Q185 182 188 210Q191 232 208 248Q218 257 228 247Q234 240 224 230L213 211L218 190" fill="url(#shirt)" stroke="#78a99c"/>
+<path d="M208 238Q217 234 225 242Q232 251 225 258Q216 264 209 256L203 249Z" fill="url(#skin)" stroke="#d4a18a"/>
+<path d="M205 83Q203 41 241 25Q277 10 308 32Q333 49 336 78L337 94Q350 101 349 109Q348 116 337 117Q336 137 318 149Q293 165 257 154Q215 144 205 112Z" fill="url(#skin)" stroke="#d4a18a"/>
+<path d="M208 109Q190 86 201 58Q212 30 240 22Q252 11 271 19Q306 15 324 43Q333 55 334 75Q319 66 309 49Q299 69 277 64Q260 83 242 77L235 109Z" fill="url(#hair)" stroke="#745442"/>
+<path d="M213 57Q229 34 252 32" fill="none" stroke="#c59b7e" opacity=".65" stroke-width="5"/>
+<ellipse cx="236" cy="110" rx="13" ry="15" fill="url(#skin)" stroke="#d4a18a"/><path d="M233 105Q244 103 241 115" fill="none" stroke="#c88e78"/>
+<path d="M304 85Q312 81 319 86" fill="none" stroke="#795746" stroke-width="3"/>
+<ellipse cx="313" cy="97" rx="5" ry="7" fill="#493b37"/><circle cx="315" cy="94" r="1.7" fill="white"/>
+<ellipse cx="310" cy="117" rx="12" ry="7" fill="#efaaa4" opacity=".65"/><path d="M325 129Q330 133 335 128" fill="none" stroke="#aa7166" stroke-width="2"/>
+<rect x="331" y="259" width="13" height="12" rx="5" fill="#a0b8c3" stroke="#698a99"/><ellipse cx="344" cy="265" rx="3" ry="4" fill="#587b89"/>
 </g><path id="jet" d="M344 265 Q435 240 460 365" class="stream" opacity="0"/>
 <g id="dlab"><text x="12" y="183" font-size="17">공기 입자</text><path d="M88 179L193 205" stroke="#52658f" fill="none"/><text x="12" y="292" font-size="17">인형 속 물</text><path d="M91 288L193 298" stroke="#52658f" fill="none"/></g><text x="260" y="394" text-anchor="middle" font-size="18" id="bathlabel">찬물</text>
 </svg><div class="ctl"><span>실험 단계</span></div><div class="row"><button class="pill" id="fillD">찬물로 준비</button><button class="go" id="heatD">따뜻한 물 붓기</button><button class="pill" id="modelD">입자 모형 끄기</button><button class="pill" id="resetD">처음으로</button></div></div>
