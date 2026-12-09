@@ -53,7 +53,7 @@ a.note:focus-visible{outline:3px solid #FFE08A;outline-offset:3px}
 .pic{flex:none;width:40px;height:40px;border-radius:11px;background:var(--bsoft,#F3F4F6);display:grid;place-items:center}
 .pic svg{width:27px;height:27px}
 a.note b{font-family:var(--display);font-weight:400;font-size:18px;line-height:1.25;word-break:keep-all}
-a.note .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+a.note .tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:auto;padding-top:6px;order:10}
 a.note .tags i{font-style:normal;font-size:12.5px;line-height:1.5;padding:0 8px;border-radius:999px;border:1.5px solid var(--deep);color:var(--deep);white-space:nowrap}
 a.note[data-topic="earth-science"] .tags i{border-color:#26305E;color:#26305E}
 a.note .go{margin-top:auto;padding-top:4px;font-family:var(--display);font-size:15px;color:var(--deep)}
@@ -108,12 +108,25 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
 .view-toolbar .modes{flex:none;margin-left:auto;align-self:flex-end;margin-bottom:5px}
 .view-toolbar .mode{white-space:nowrap}
 @media(max-width:760px){
-  .view-toolbar{flex-wrap:wrap;gap:8px}
-  .view-toolbar .modes{order:-1;margin:0 0 0 auto;padding:3px;gap:2px}
-  .view-toolbar .mode{font-size:15px;padding:5px 12px}
-  .view-toolbar .tabs{flex:1 0 100%}
-  .view-toolbar .tabs .tab{flex:1;justify-content:center;white-space:nowrap}
+  .view-toolbar{gap:8px}
+  .view-toolbar .modes{padding:3px;gap:2px;margin-bottom:3px}
+  .view-toolbar .mode{font-size:15px;padding:5px 9px}
+  .view-toolbar .tabs{flex:0 1 auto;gap:3px}
+  .view-toolbar .tabs .tab{flex:0 1 auto;justify-content:center;white-space:nowrap;font-size:15px;padding:6px 6px 7px}
   .view-toolbar .tabs .tab .badge{display:none}
+}
+@media(max-width:430px){
+  .view-toolbar{gap:5px}
+  .view-toolbar .mode{font-size:12px;padding:4px 5px}
+  .view-toolbar .modes{padding:2px;gap:1px;border-width:1.5px}
+  .view-toolbar .tabs .tab{font-size:12px;padding:5px 3px 6px;border-top-width:6px}
+  .view-toolbar .tabs .tab[aria-selected="true"]{padding-top:8px}
+}
+@media(max-width:340px){
+  .view-toolbar{flex-wrap:wrap}
+  .view-toolbar .modes{order:-1;margin-left:auto}
+  .view-toolbar .tabs{flex:1 0 100%}
+  .view-toolbar .tabs .tab{flex:1}
 }
 #by-grade{display:flex;flex-direction:column;gap:30px}
 .row.g1{--c:#FF9DB5}.row.g2{--c:#FFE08A}.row.g3{--c:#9CC4FF}
@@ -131,7 +144,8 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
   .notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
   a.note{padding:17px 11px 12px}
   a.note b{font-size:16.5px}
-  a.note .tags i{font-size:12px;padding:0 7px}
+  a.note .tags{gap:3px}
+  a.note .tags i{font-size:11px;padding:0 4px}
   .pic{width:34px;height:34px}.pic svg{width:23px;height:23px}.hd{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){a.note{transition:none}}
