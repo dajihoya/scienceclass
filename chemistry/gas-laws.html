@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko" data-own-tabs>
+<head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap"><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기체의 압력·온도와 부피</title>
+<style>
+/* VOICE 실험실 학습지처럼 차분하고 귀엽게 / IDEA 주사기·실린더 속 기체 입자를 직접 눌러 보고 데워 보기
+   COLOUR 연한 하늘색 단색 바탕, 남색 주제색, 따뜻한 주황(온도), 금색 배지
+   TYPE 이서윤체 / LAYOUT 아이패드 기준 2단, 좁으면 1단 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{--bg:#EAF1F7;--card:#fff;--ink:#1E2A38;--sub:#5D6C7C;--line:#D3DFEA;--main:#2F5D8A;--soft:#F3F7FB;--gold:#C9A227;--warm:#D9774A;--gas:#5B9BD5;--ok:#2E8B57;--no:#C0504D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 0 rgba(40,40,70,.07)}
+.badge{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;min-height:42px;cursor:pointer;box-shadow:0 3px 0 rgba(40,40,70,.12);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.pill.on{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pill:active,.go:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(40,40,70,.12)}
+.go{background:var(--main);color:#fff;border:0;border-radius:999px;padding:8px 22px;min-height:44px;cursor:pointer;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.25);touch-action:manipulation}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.head h1{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:6px 0 4px;color:var(--main)}
+.head p{margin:0;color:var(--sub)}
+.tbx{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.tbx button{font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation;line-height:1.2}
+.tbx-l{display:inline-flex;flex-wrap:wrap;gap:3px;background:rgba(40,40,70,.07);border-radius:15px;padding:4px;box-shadow:inset 0 2px 0 rgba(40,40,70,.06)}
+.tbx-l button{border:0;background:transparent;color:#6F6A85;border-radius:12px;font-size:17px;padding:6px 13px;min-height:36px}
+.tbx-l button.on{background:#fff;color:#2E3445;box-shadow:0 2px 0 rgba(40,40,70,.14),0 0 0 1.5px rgba(40,40,70,.08)}
+.tbx-r{margin-left:auto;display:inline-flex;gap:4px;background:#fff;border:2px solid rgba(40,40,70,.1);border-radius:999px;padding:3px;box-shadow:0 3px 0 rgba(40,40,70,.08)}
+.tbx-r button{border:0;background:transparent;color:#6F6A85;border-radius:999px;font-size:17px;padding:6px 18px;min-height:36px}
+.tbx-r button.on{background:#2F5D8A;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tbx-l.off{visibility:hidden}
+@media(max-width:700px){.tbx-l button,.tbx-r button{font-size:15px;padding:6px 10px}.tbx-r{margin-left:0}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid h3{margin:0 0 8px;font-size:19px}.grid h3 small{color:var(--sub);font-size:14px;font-weight:400}
+.side{display:grid;gap:14px;align-content:start}
+.fig canvas{display:block;width:100%;height:auto;background:var(--soft);border-radius:16px}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ctl>span{color:var(--sub);font-size:16px}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--warm);height:32px}
+.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.meter div{background:var(--soft);border-radius:14px;padding:8px 10px;text-align:center}
+.meter small{display:block;color:var(--sub);font-size:14px}
+.meter b{font-size:24px;color:var(--main);font-weight:600}
+.res{margin-top:10px;background:var(--soft);border-radius:14px;padding:10px 14px;font-size:17px}
+.res b{color:var(--main)}
+.tb{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:4px;text-align:center}
+.tb thead th{background:var(--main);color:#fff;font-weight:600}
+.tb thead th:first-child{border-radius:10px 0 0 0}.tb thead th:last-child{border-radius:0 10px 0 0}
+.tb td.e{color:var(--sub);padding:10px}
+.gph{display:block;width:100%;height:auto;margin-top:10px}
+.mis{list-style:none;padding:0;margin:0}
+.mis li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:center}
+.mis li:last-child{border:0}
+.mis i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:14px;flex:none}
+.mis li.done i{background:var(--gold);border-color:var(--gold);color:#fff}
+.sum{margin-top:10px;padding:10px 14px;border-radius:14px;background:#FFF7E0;border:1.5px solid #EED892;display:none}
+.sum.show{display:block}
+
+.qs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px}
+.qs::-webkit-scrollbar{display:none}
+.qc{flex:0 0 100%;scroll-snap-align:center;padding:22px}
+.qc .n{color:var(--gold);font-size:17px}
+.qc h2{font-size:clamp(21px,2.6vw,26px);line-height:1.4;margin:6px 0 14px;font-weight:600}
+.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 14px;margin:8px 0;font-size:19px;cursor:pointer;min-height:48px;box-shadow:0 3px 0 rgba(40,40,70,.12)}
+.op.ok{background:#E3F4EA;border-color:var(--ok);color:#1d4a30}.op.bad{background:#F8E4E3;border-color:var(--no);color:#5a2321}
+.ex{display:none;margin-top:10px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:18px}
+.ex.show{display:block}.ex b{color:var(--main)}
+.qnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;font-size:18px}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--main)}.dots i.r{background:var(--ok)}.dots i.w{background:var(--no)}
+.dots i.on.r,.dots i.on.w{outline:2px solid var(--main);outline-offset:1px}
+
+
+:root{--bg:#EAF1F7;--main:#52658f;--line:#d6dff0;--soft:#f3f6fc;--gold:#c69a48}
+.head h1,.card h3{font-family:Jua,IsYun,sans-serif;font-weight:400}.card{border-radius:24px}.tbx-r button.on{background:var(--main)}.head h1:before{content:'🫧 ';font-size:.8em}.fig canvas{border:1px solid var(--line)}.wrap{padding-bottom:85px}.dollsvg{display:block;width:100%;height:auto;background:var(--soft);border-radius:18px}.dollsvg text{font-family:IsYun,sans-serif;fill:#405476}.dollsvg .outline{stroke:#52658f;stroke-width:3;stroke-linejoin:round}.dollsvg .water{fill:#85c9ef}.dollsvg .particle{fill:#e4a25d;stroke:#a76b39;stroke-width:1}.dollsvg .stream{fill:none;stroke:#65b9e8;stroke-width:6;stroke-linecap:round;stroke-dasharray:10 8}.ctl input{min-width:90px}#pbtns{display:flex;flex-wrap:wrap;gap:5px}.tbx-l.off{display:none}@media(max-width:600px){.card{padding:12px}.tbx-l{width:100%}.tbx-l button{flex:1;white-space:normal}.meter b{font-size:20px}.meter small{font-size:12px}.wrap{padding-top:14px}.tbx-r{margin-left:0}.tb{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <span class="badge">화학 · 기체의 성질</span>
+  <h1>기체의 압력·온도와 부피</h1>
+  <p>기체를 눌러 보고 데워 보면서 보일 법칙과 샤를 법칙을 입자 모형으로 확인해 보자.</p>
+</header>
+<div class="tbx">
+  <div class="tbx-l" id="ctabs"><button type="button" class="on" data-t="boyle">① 압력과 부피 (보일 법칙)</button><button type="button" data-t="charles">② 온도와 부피 (샤를 법칙)</button><button type="button" data-t="doll">③ 오줌싸개 인형</button></div>
+  <div class="tbx-r" id="mtabs"><button type="button" class="on" data-m="sim">① 모의실험</button><button type="button" data-m="quiz">② 확인 퀴즈</button></div>
+</div>
+
+<section id="v-boyle" class="grid">
+  <div class="card">
+    <h3>압력을 바꿔 보자 <small>온도는 일정하게 유지돼요</small></h3>
+    <div class="fig"><canvas id="cb" width="520" height="430" aria-label="실린더 속 기체 입자"></canvas></div>
+    <div class="ctl"><span>압력</span><span id="pbtns"></span></div>
+    <div class="row"><button class="go" id="recB">기록하기</button><button class="pill" id="mdB">입자 모형 끄기</button><button class="pill" id="rsB">처음으로</button></div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <div class="meter"><div><small>압력</small><b id="mPB">1</b> 기압</div><div><small>부피</small><b id="mVB">60</b> mL</div><div><small>벽에 부딪히는 횟수</small><b id="mHB">0</b> 회/초</div></div>
+      <div class="res" id="resB"></div>
+    </div>
+    <div class="card"><h3>기록표와 그래프</h3>
+      <table class="tb"><thead><tr><th>압력(기압)</th><th>부피(mL)</th><th>압력 × 부피</th></tr></thead><tbody id="tbB"></tbody></table>
+      <canvas class="gph" id="gB" width="420" height="250"></canvas>
+    </div>
+    <div class="card"><h3>탐구 미션</h3><ul class="mis" id="misB"></ul><div class="sum" id="sumB"><b>보일 법칙</b> · 온도가 일정할 때 기체의 압력이 커지면 부피는 작아진다. 압력과 부피는 <b>반비례</b>하고, 압력 × 부피는 일정하다.</div></div>
+  </div>
+</section>
+
+<section id="v-charles" class="grid" style="display:none">
+  <div class="card">
+    <h3>온도를 바꿔 보자 <small>압력은 일정하게 유지돼요</small></h3>
+    <div class="fig"><canvas id="cc" width="520" height="430" aria-label="물중탕 속 실린더의 기체 입자"></canvas></div>
+    <div class="ctl"><span>물의 온도</span><input type="range" id="tR" min="0" max="100" step="10" value="0"><b id="tL" style="width:70px;text-align:right">0 ℃</b></div>
+    <div class="row"><button class="go" id="recC">기록하기</button><button class="pill" id="mdC">입자 모형 끄기</button><button class="pill" id="rsC">처음으로</button></div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <div class="meter"><div><small>기체의 온도</small><b id="mTC">0</b> ℃</div><div><small>부피</small><b id="mVC">50.0</b> mL</div><div><small>입자 수</small><b id="mNC">20</b> 개</div></div>
+      <div class="res" id="resC"></div>
+    </div>
+    <div class="card"><h3>기록표와 그래프</h3>
+      <table class="tb"><thead><tr><th>온도(℃)</th><th>부피(mL)</th><th>0 ℃보다 늘어난 부피</th></tr></thead><tbody id="tbC"></tbody></table>
+      <canvas class="gph" id="gC" width="420" height="250"></canvas>
+    </div>
+    <div class="card"><h3>탐구 미션</h3><ul class="mis" id="misC"></ul><div class="sum" id="sumC"><b>샤를 법칙</b> · 압력이 일정할 때 기체의 온도가 높아지면 부피는 <b>일정한 비율로 증가</b>한다. 입자 운동이 빨라져 입자 사이 거리가 멀어지기 때문이다.</div></div>
+  </div>
+</section>
+
+<section id="v-doll" class="grid" style="display:none">
+<div class="card"><h3>오줌싸개 인형 실험 <small>온도와 기체의 팽창</small></h3>
+<svg class="dollsvg" viewBox="0 0 520 430" role="img" aria-label="속이 빈 인형과 아래쪽 물에 잠긴 분출관">
+<defs><clipPath id="belly"><rect x="193" y="155" width="134" height="175" rx="55"/></clipPath></defs>
+<rect x="65" y="350" width="390" height="58" rx="20" fill="#e1e9f6"/><rect id="bath" x="68" y="365" width="384" height="40" rx="15" fill="#b9def4"/>
+<path d="M65 346V390Q65 410 85 410H435Q455 410 455 390V346" fill="none" class="outline"/>
+<defs><radialGradient id="clay" cx="32%" cy="22%" r="80%"><stop stop-color="#e9bd91"/><stop offset=".55" stop-color="#b77d50"/><stop offset="1" stop-color="#805035"/></radialGradient><linearGradient id="clayEdge"><stop stop-color="#c99569"/><stop offset="1" stop-color="#865335"/></linearGradient></defs>
+<ellipse cx="260" cy="350" rx="100" ry="15" fill="#758da5" opacity=".22"/>
+<g stroke="#805035" stroke-width="2.5" stroke-linejoin="round">
+<path d="M213 277 Q180 286 181 324 L170 340 Q166 355 198 355 Q228 355 231 339 L241 302 M307 277 Q340 286 339 324 L350 340 Q354 355 322 355 Q292 355 289 339 L279 302" fill="url(#clay)"/>
+<path d="M202 155 Q174 159 165 196 L156 239 Q155 253 169 254 Q181 254 187 238 L207 204 M318 155 Q346 159 355 196 L364 239 Q365 253 351 254 Q339 254 333 238 L313 204" fill="url(#clay)"/>
+<path d="M215 143 Q185 160 185 216 Q180 278 199 310 Q220 335 260 335 Q300 335 321 310 Q340 278 335 216 Q335 160 305 143Z" fill="url(#clay)"/>
+<g id="cutaway"><rect x="193" y="155" width="134" height="175" rx="55" fill="#fff4dc"/><g clip-path="url(#belly)"><rect id="dw" x="193" y="260" width="134" height="100" class="water" stroke="none"/><g id="dp" stroke="none"></g></g><path d="M265 311V275Q265 265 277 265H344" fill="none" stroke="#805035" stroke-width="12" stroke-linecap="round"/><path d="M265 311V275Q265 265 277 265H344" fill="none" stroke="#85c9ef" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M204 76 Q199 35 260 31 Q321 35 316 76 L323 103 Q321 146 260 151 Q199 146 197 103Z" fill="url(#clay)"/>
+<ellipse cx="199" cy="100" rx="9" ry="14" fill="url(#clay)"/><ellipse cx="321" cy="100" rx="9" ry="14" fill="url(#clay)"/>
+<path d="M209 70 Q213 39 258 38 Q298 39 310 66 Q282 54 268 63 Q250 49 230 68Z" fill="#69432e" stroke="none"/>
+<path d="M224 98 Q234 91 244 98 M276 98 Q286 91 296 98" fill="none" stroke="#67432e" stroke-width="3" stroke-linecap="round"/><path d="M260 99 Q252 113 263 114 M248 125 Q260 134 272 125" fill="none" stroke="#805035" stroke-linecap="round"/>
+<ellipse cx="344" cy="265" rx="7" ry="6" fill="#805035"/>
+</g><path id="jet" d="M344 265 Q435 240 460 365" class="stream" opacity="0"/>
+<g id="dlab"><text x="12" y="183" font-size="17">공기 입자</text><path d="M88 179L193 205" stroke="#52658f" fill="none"/><text x="12" y="292" font-size="17">인형 속 물</text><path d="M91 288L193 298" stroke="#52658f" fill="none"/></g><text x="260" y="394" text-anchor="middle" font-size="18" id="bathlabel">찬물</text>
+</svg><div class="ctl"><span>실험 단계</span></div><div class="row"><button class="pill" id="fillD">찬물로 준비</button><button class="go" id="heatD">따뜻한 물 붓기</button><button class="pill" id="modelD">입자 모형 끄기</button><button class="pill" id="resetD">처음으로</button></div></div>
+<div class="side"><div class="card"><div class="meter"><div><small>공기 온도</small><b id="tempD">20</b> ℃</div><div><small>입자 운동</small><b id="speedD">보통</b></div><div><small>물 분출</small><b id="outD">없음</b></div></div><div class="res" id="resD">찬물로 준비한 인형에 따뜻한 물을 부어 보세요.</div></div><div class="card"><h3>탐구 미션</h3><ul class="mis" id="misD"></ul><div class="sum show"><b>실험 원리</b> · 인형 속 공기가 데워지면 입자 운동이 활발해지고 압력이 높아져 물을 밀어낸다. 물이 나가면서 공기가 차지하는 부피가 커진다. 실제 실험에서는 먼저 인형을 따뜻한 물에 담갔다가 찬물에 넣어 물을 빨아들이게 한다.</div></div><div class="card"><h3>생각해 보기</h3>물이 분출될 때 공기 입자의 크기와 수는 어떻게 될까요?<details><summary>정답 확인</summary>공기 입자의 크기와 수는 거의 일정하고, 운동이 활발해지며 공기가 차지하는 부피가 커져요.</details></div></div></section>
+<section id="v-quiz" class="quiz" style="display:none">
+  <div class="qs" id="qs"></div>
+  <div class="qnav"><button class="pill" id="qp">‹ 이전</button><span id="qi">1 / 10</span><button class="pill" id="qn">다음 ›</button></div>
+  <div class="dots" id="dots"></div>
+  <div class="row" style="justify-content:center"><span id="qscore"></span><button class="pill" id="qnew">새 문제 뽑기</button></div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let mode='sim',tab='boyle';
+function show(){for(const k of ['boyle','charles','doll'])$('#v-'+k).style.display=mode=='sim'&&tab==k?'grid':'none';$('#v-quiz').style.display=mode=='quiz'?'block':'none';$('#ctabs').classList.toggle('off',mode!='sim');
+document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==mode))}
+$('#ctabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;show()}};
+$('#mtabs').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}};
+
+/* 공통: 캔버스 선명하게 */
+function hd(c){const r=window.devicePixelRatio||1,w=c.__w||+c.getAttribute('width'),h=c.__h||+c.getAttribute('height');if(c.__r!==r){c.__w=w;c.__h=h;c.width=w*r;c.height=h*r;c.__r=r}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return x}
+function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
+const INK='#33475C',GAS='#5B9BD5',FONT="'IsYun','Apple SD Gothic Neo',sans-serif";
+function gas(n,x0,x1,y0,y1){return Array.from({length:n},()=>{const a=Math.random()*Math.PI*2;return{x:x0+12+Math.random()*(x1-x0-24),y:y0+12+Math.random()*(y1-y0-24),ux:Math.cos(a),uy:Math.sin(a)}})}
+function step(P,dt,sp,x0,x1,top,bot,R){let hit=0;for(const p of P){p.x+=p.ux*sp*dt;p.y+=p.uy*sp*dt;
+ if(p.x<x0+R){p.x=x0+R;p.ux=Math.abs(p.ux)}if(p.x>x1-R){p.x=x1-R;p.ux=-Math.abs(p.ux)}
+ if(p.y>bot-R){p.y=bot-R;p.uy=-Math.abs(p.uy)}if(p.y<top+R){p.y=top+R;if(p.uy<0)hit++;p.uy=Math.abs(p.uy)}}return hit}
+function dotsDraw(x,P,R,col){for(const p of P){x.beginPath();x.arc(p.x,p.y,R,0,7);x.fillStyle=col;x.fill();x.lineWidth=1.5;x.strokeStyle='#2E5E8C';x.stroke();x.beginPath();x.arc(p.x-R*.35,p.y-R*.35,R*.32,0,7);x.fillStyle='rgba(255,255,255,.75)';x.fill()}}
+function mission(el,items){el.innerHTML=items.map((t,i)=>`<li data-i="${i}"><i>${i+1}</i>${t}</li>`).join('')}
+function done(el,i){const li=el.children[i];if(li&&!li.classList.contains('done')){li.classList.add('done');li.querySelector('i').textContent='✓'}return [...el.children].every(l=>l.classList.contains('done'))}
+function graph(c,o){const x=hd(c),W=c.__w,H=c.__h,L=48,B=H-34,T=14,Rr=W-14;x.clearRect(0,0,W,H);x.font=`14px ${FONT}`;x.fillStyle='#5D6C7C';x.strokeStyle='#D3DFEA';x.lineWidth=1;
+ const X=v=>L+(v-o.x0)/(o.x1-o.x0)*(Rr-L),Y=v=>B-(v-o.y0)/(o.y1-o.y0)*(B-T);
+ x.textAlign='center';for(let v=o.x0;v<=o.x1;v+=o.xs){x.beginPath();x.moveTo(X(v),T);x.lineTo(X(v),B);x.stroke();x.fillText(v,X(v),B+18)}
+ x.textAlign='right';for(let v=o.y0;v<=o.y1;v+=o.ys){x.beginPath();x.moveTo(L,Y(v));x.lineTo(Rr,Y(v));x.stroke();x.fillText(v,L-6,Y(v)+5)}
+ x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(Rr,B);x.stroke();
+ x.textAlign='right';x.fillStyle=INK;x.fillText(o.xl,Rr,H-2);x.textAlign='left';x.fillText(o.yl,L+6,T+4);
+ const pts=[...o.pts].sort((a,b)=>a[0]-b[0]);
+ if(pts.length>1&&o.curve){x.strokeStyle=o.col;x.globalAlpha=.45;x.lineWidth=2.5;x.beginPath();o.curve(x,X,Y,pts);x.stroke();x.globalAlpha=1}
+ for(const [a,b] of pts){x.beginPath();x.arc(X(a),Y(b),6,0,7);x.fillStyle=o.col;x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke()}}
+
+/* ① 보일 법칙 */
+const B={P:1,V:60,model:true,rec:[],hits:[],maxP:1,cb:$('#cb')};
+const BX0=170,BX1=350,BBOT=405,BK=5,BR=7;
+B.parts=gas(20,BX0,BX1,BBOT-300,BBOT);
+$('#pbtns').innerHTML=[1,2,3,4].map(p=>`<button class="pill${p==1?' on':''}" data-p="${p}">${p} 기압</button>`).join(' ');
+mission($('#misB'),['압력을 2기압으로 높여 부피 비교하기','1·2·3·4기압의 부피를 모두 기록하기','기록표에서 압력 × 부피 값 비교하기','다시 1기압으로 돌아오면 부피는?']);
+$('#pbtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;B.P=+b.dataset.p;document.querySelectorAll('#pbtns button').forEach(x=>x.classList.toggle('on',x==b));
+ if(B.P>=2)doneB(0);if(B.P==1&&B.maxP>1)doneB(3);B.maxP=Math.max(B.maxP,B.P)};
+function doneB(i){if(done($('#misB'),i))$('#sumB').classList.add('show')}
+$('#recB').onclick=()=>{const v=60/B.P;B.rec=B.rec.filter(r=>r[0]!=B.P);B.rec.push([B.P,v]);B.rec.sort((a,b)=>a[0]-b[0]);drawB();
+ if(B.rec.length>=4)doneB(1);if(B.rec.length>=3)doneB(2)};
+$('#mdB').onclick=()=>{B.model=!B.model;$('#mdB').textContent=B.model?'입자 모형 끄기':'입자 모형 켜기'};
+$('#rsB').onclick=()=>{B.P=1;B.rec=[];B.maxP=1;document.querySelectorAll('#pbtns button').forEach(x=>x.classList.toggle('on',x.dataset.p=='1'));mission($('#misB'),[...$('#misB').children].map(l=>l.textContent.slice(1)));$('#sumB').classList.remove('show');drawB()};
+function drawB(){
+ $('#tbB').innerHTML=B.rec.length?B.rec.map(([p,v])=>`<tr><td>${p}</td><td>${v}</td><td><b>${p*v}</b></td></tr>`).join(''):'<tr><td class="e" colspan="3">압력을 정하고 [기록하기]를 눌러요</td></tr>';
+ graph($('#gB'),{x0:0,x1:5,xs:1,y0:0,y1:70,ys:10,xl:'압력(기압)',yl:'부피(mL)',col:GAS,pts:B.rec,curve:(x,X,Y)=>{for(let p=.9;p<=4.6;p+=.05){const v=60/p;p<.95?x.moveTo(X(p),Y(v)):x.lineTo(X(p),Y(v))}}})}
+function resB(){const r=60/B.P;let t;if(B.P==1)t='처음 상태예요. 압력 버튼을 눌러 기체를 눌러 보세요.';
+ else t=`압력이 처음의 <b>${B.P}배</b>가 되자 부피가 <b>1/${B.P}</b>로 줄었어요. 입자 수와 크기는 그대로지만, 입자 사이의 거리가 가까워져 벽에 더 자주 부딪혀요.`;$('#resB').innerHTML=t}
+let lastB=-1;
+function frameB(dt,now){const x=hd(B.cb),W=B.cb.__w,H=B.cb.__h;const Vt=60/B.P;B.V+=(Vt-B.V)*Math.min(1,dt*4);if(Math.abs(Vt-B.V)<.05)B.V=Vt;
+ const top=BBOT-B.V*BK;const h=step(B.parts,dt,170,BX0,BX1,top,BBOT,BR);for(let i=0;i<h;i++)B.hits.push(now);B.hits=B.hits.filter(t=>now-t<2000);
+ x.clearRect(0,0,W,H);
+ // 눈금
+ x.font=`15px ${FONT}`;x.textAlign='left';x.fillStyle='#5D6C7C';for(let v=0;v<=60;v+=10){const y=BBOT-v*BK;x.strokeStyle='#9FB3C6';x.lineWidth=1.5;x.beginPath();x.moveTo(BX1+8,y);x.lineTo(BX1+(v%20?16:22),y);x.stroke();x.fillText(v+' mL',BX1+28,y+5)}
+ // 기체
+ x.fillStyle='#E4EFF8';x.fillRect(BX0,top,BX1-BX0,BBOT-top);
+ if(B.model)dotsDraw(x,B.parts,BR,GAS);
+ // 실린더 벽
+ x.strokeStyle=INK;x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(BX0-3,BBOT-330);x.lineTo(BX0-3,BBOT+3);x.lineTo(BX1+3,BBOT+3);x.lineTo(BX1+3,BBOT-330);x.stroke();
+ // 피스톤과 추
+ rr(x,BX0+2,top-18,BX1-BX0-4,18,5);x.fillStyle='#9DB4C9';x.fill();x.lineWidth=2;x.strokeStyle=INK;x.stroke();
+ for(let i=0;i<B.P;i++){const y=top-18-(i+1)*25;rr(x,BX0+40,y,BX1-BX0-80,23,7);x.fillStyle=i%2?'#E8B95A':'#F0C977';x.fill();x.lineWidth=2;x.strokeStyle='#8A6A1F';x.stroke();x.fillStyle='#6B4F12';x.textAlign='center';x.font=`14px ${FONT}`;x.fillText('추',(BX0+BX1)/2,y+17)}
+ x.textAlign='left';x.fillStyle=INK;x.font=`17px ${FONT}`;x.fillText(`압력 ${B.P}기압`,16,30);x.fillText(`부피 ${(Math.round(B.V*10)/10)} mL`,16,54);x.fillStyle='#5D6C7C';x.font=`14px ${FONT}`;x.fillText('온도 일정 · 입자 수 20개',16,78);
+ $('#mPB').textContent=B.P;$('#mVB').textContent=Math.round(B.V*10)/10;$('#mHB').textContent=Math.round(B.hits.length/2);
+ if(lastB!==B.P){lastB=B.P;resB()}}
+
+/* ② 샤를 법칙 */
+const C={T:0,tg:0,model:true,rec:[],maxT:0,cc:$('#cc')};
+const CX0=200,CX1=320,CBOT=395,CK=4,CR=7;
+C.parts=gas(20,CX0,CX1,CBOT-200,CBOT);
+const vol=t=>50*(273+t)/273,r1=v=>Math.round(v*10)/10;
+mission($('#misC'),['물의 온도를 60 ℃ 이상으로 높여 보기','서로 다른 온도 4곳 이상에서 부피 기록하기','0 ℃와 100 ℃의 부피를 모두 기록하기','다시 0 ℃로 식히면 부피는?']);
+function doneC(i){if(done($('#misC'),i))$('#sumC').classList.add('show')}
+$('#tR').oninput=()=>{C.tg=+$('#tR').value;$('#tL').textContent=C.tg+' ℃'};
+$('#recC').onclick=()=>{const t=Math.round(C.T);C.rec=C.rec.filter(r=>r[0]!=t);C.rec.push([t,vol(t)]);C.rec.sort((a,b)=>a[0]-b[0]);drawC();
+ if(C.rec.length>=4)doneC(1);if(C.rec.some(r=>r[0]==0)&&C.rec.some(r=>r[0]==100))doneC(2)};
+$('#mdC').onclick=()=>{C.model=!C.model;$('#mdC').textContent=C.model?'입자 모형 끄기':'입자 모형 켜기'};
+$('#rsC').onclick=()=>{C.T=C.tg=0;C.maxT=0;$('#tR').value=0;$('#tL').textContent='0 ℃';C.rec=[];mission($('#misC'),[...$('#misC').children].map(l=>l.textContent.slice(1)));$('#sumC').classList.remove('show');drawC()};
+function drawC(){
+ $('#tbC').innerHTML=C.rec.length?C.rec.map(([t,v])=>`<tr><td>${t}</td><td>${r1(v)}</td><td><b>+${r1(v-50)}</b></td></tr>`).join(''):'<tr><td class="e" colspan="3">온도가 다 오르면 [기록하기]를 눌러요</td></tr>';
+ graph($('#gC'),{x0:0,x1:100,xs:20,y0:0,y1:80,ys:20,xl:'온도(℃)',yl:'부피(mL)',col:'#D9774A',pts:C.rec,curve:(x,X,Y)=>{x.moveTo(X(0),Y(vol(0)));x.lineTo(X(100),Y(vol(100)))}})}
+function mix(a,b,k){const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=p(a),Bc=p(b);return'rgb('+A.map((v,i)=>Math.round(v+(Bc[i]-v)*k)).join(',')+')'}
+let lastC='';
+function frameC(dt){const x=hd(C.cc),W=C.cc.__w,H=C.cc.__h;
+ const d=C.tg-C.T;C.T+=Math.sign(d)*Math.min(Math.abs(d),dt*18);
+ if(C.T>=60)doneC(0);C.maxT=Math.max(C.maxT,C.T);if(C.maxT>=60&&C.T<=0.5)doneC(3);
+ const V=vol(C.T),top=CBOT-V*CK,k=C.T/100;
+ step(C.parts,dt,70+C.T*1.6,CX0,CX1,top,CBOT,CR);
+ x.clearRect(0,0,W,H);
+ // 가열 장치
+ rr(x,110,404,300,20,8);x.fillStyle='#7C8A99';x.fill();rr(x,240,409,40,10,5);x.fillStyle=C.tg>0?'#E0623F':'#B9C3CD';x.fill();
+ // 물중탕 비커
+ x.fillStyle=mix('#CFE5F5','#F7CDB8',k);x.fillRect(120,250,280,150);
+ x.strokeStyle=INK;x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(118,180);x.lineTo(118,402);x.lineTo(402,402);x.lineTo(402,180);x.stroke();
+ x.strokeStyle='rgba(51,71,92,.35)';x.lineWidth=2;x.beginPath();x.moveTo(121,250);x.lineTo(399,250);x.stroke();
+ // 기체
+ x.fillStyle=mix('#E4EFF8','#FBE6DA',k);x.fillRect(CX0,top,CX1-CX0,CBOT-top);
+ if(C.model)dotsDraw(x,C.parts,CR,mix('#5B9BD5','#E58A5E',k));
+ // 실린더
+ x.strokeStyle=INK;x.lineWidth=5;x.beginPath();x.moveTo(CX0-3,CBOT-300);x.lineTo(CX0-3,CBOT+3);x.lineTo(CX1+3,CBOT+3);x.lineTo(CX1+3,CBOT-300);x.stroke();
+ rr(x,CX0+2,top-16,CX1-CX0-4,16,5);x.fillStyle='#9DB4C9';x.fill();x.lineWidth=2;x.strokeStyle=INK;x.stroke();
+ rr(x,CX0+28,top-38,CX1-CX0-56,22,7);x.fillStyle='#F0C977';x.fill();x.strokeStyle='#8A6A1F';x.stroke();x.fillStyle='#6B4F12';x.font=`14px ${FONT}`;x.textAlign='center';x.fillText('추',(CX0+CX1)/2,top-22);
+ // 눈금
+ x.textAlign='right';x.font=`14px ${FONT}`;for(let v=30;v<=70;v+=10){const y=CBOT-v*CK;x.strokeStyle='#7F95AA';x.lineWidth=1.5;x.beginPath();x.moveTo(CX0-8,y);x.lineTo(CX0-18,y);x.stroke();x.fillStyle=INK;x.fillText(v+' mL',CX0-22,y+5)}
+ // 온도계
+ const tx=372;rr(x,tx-7,190,14,190,7);x.fillStyle='#fff';x.fill();x.lineWidth=2;x.strokeStyle=INK;x.stroke();
+ const th=150*k+12;x.fillStyle='#E0623F';x.fillRect(tx-3,376-th,6,th);x.beginPath();x.arc(tx,382,11,0,7);x.fill();x.stroke();
+ x.textAlign='left';x.fillStyle=INK;x.font=`17px ${FONT}`;x.fillText(`온도 ${Math.round(C.T)} ℃`,16,30);x.fillText(`부피 ${r1(V)} mL`,16,54);x.fillStyle='#5D6C7C';x.font=`14px ${FONT}`;x.fillText('압력 일정 · 입자 수 20개',16,78);
+ $('#mTC').textContent=Math.round(C.T);$('#mVC').textContent=r1(V).toFixed(1);
+ const key=Math.round(C.T)+'/'+C.tg;if(key!==lastC){lastC=key;const t=Math.round(C.T);
+  $('#resC').innerHTML=Math.abs(C.tg-C.T)>.5?(C.tg>C.T?'물이 데워지는 중… 입자 운동이 점점 <b>빨라지고</b> 피스톤이 올라가요.':'물이 식는 중… 입자 운동이 점점 <b>느려지고</b> 피스톤이 내려가요.'):
+  t==0?'0 ℃ 상태예요. 슬라이더로 물의 온도를 높여 보세요.':`${t} ℃에서 부피는 <b>${r1(vol(t))} mL</b>로 0 ℃보다 ${r1(vol(t)-50)} mL 늘었어요. 입자의 수와 크기는 그대로예요.`}}
+
+
+const D={t:20,target:20,water:260,model:true,heated:false};
+const dparts=gas(16,220,300,180,250);const ns='http://www.w3.org/2000/svg';
+for(const p of dparts){p.el=document.createElementNS(ns,'circle');p.el.setAttribute('r',4);p.el.setAttribute('class','particle');$('#dp').append(p.el)}
+function resetD(){D.t=D.target=20;D.water=260;D.heated=false;mission($('#misD'),['찬물로 인형 준비하기','따뜻한 물을 부어 물 분출 관찰하기','공기 입자 운동과 물의 이동 비교하기']);$('#resD').textContent='찬물로 준비한 인형에 따뜻한 물을 부어 보세요.'}
+$('#fillD').onclick=()=>{resetD();done($('#misD'),0);$('#resD').textContent='냉각하여 물을 빨아들인 상태로 준비했어요.'};$('#heatD').onclick=()=>{D.target=70;D.heated=true;done($('#misD'),0);$('#resD').textContent='공기가 데워지면서 물을 밀어내요!'};$('#resetD').onclick=resetD;$('#modelD').onclick=()=>{D.model=!D.model;$('#cutaway').style.display=D.model?'':'none';$('#dlab').style.display=D.model?'':'none';$('#modelD').textContent=D.model?'입자 모형 끄기':'입자 모형 켜기';if(D.heated)done($('#misD'),2)};
+function frameD(dt){D.t+=Math.sign(D.target-D.t)*Math.min(Math.abs(D.target-D.t),dt*8);const flowing=D.heated&&D.t>25&&D.water<299;if(flowing){D.water=Math.min(299,D.water+dt*8);done($('#misD'),1)}$('#dw').setAttribute('y',D.water);$('#jet').setAttribute('opacity',flowing?1:0);$('#jet').setAttribute('stroke-dashoffset',-performance.now()/35);$('#bath').setAttribute('fill',D.heated?'#f3c4a8':'#b9def4');$('#bathlabel').textContent=D.heated?'따뜻한 물':'찬물';step(dparts,dt,45+D.t*1.4,218,302,175,D.water,5);for(const p of dparts){p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y)}$('#tempD').textContent=Math.round(D.t);$('#speedD').textContent=D.t>35?'빠름':'보통';$('#outD').textContent=flowing?'분출 중':'없음';if(D.heated&&D.water>=299){done($('#misD'),2);$('#resD').textContent='물이 일부 빠져나가 공기가 차지하는 부피가 커졌어요. 분출량과 온도는 관찰용 모형 값이에요.'}}
+resetD();
+
+let prev=performance.now();
+function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;if(mode=='sim'){if(tab=='boyle')frameB(dt,now);else if(tab=='charles')frameC(dt);else frameD(dt)}requestAnimationFrame(loop)}
+
+/* 확인 퀴즈 (문제은행) */
+const BANK=[
+['온도가 일정할 때 기체에 가하는 압력을 높이면 기체의 부피는 어떻게 될까?',['감소한다','증가한다','변하지 않는다','처음엔 증가하다가 감소한다'],0,'온도가 일정할 때 압력이 커지면 부피는 <b>작아져요</b>. 이것이 보일 법칙이에요.'],
+['온도가 일정할 때 1기압에서 부피가 60 mL인 기체에 2기압의 압력을 가하면 부피는?',['30 mL','120 mL','60 mL','15 mL'],0,'압력이 2배가 되면 부피는 1/2이 돼요. 60 mL × 1/2 = <b>30 mL</b>.'],
+['온도가 일정할 때 1기압에서 부피가 60 mL인 기체의 압력을 3기압으로 높이면 부피는?',['20 mL','30 mL','180 mL','40 mL'],0,'압력 × 부피는 일정해요. 1 × 60 = 3 × V 이므로 V = <b>20 mL</b>.'],
+['보일 법칙에서 기체의 압력과 부피의 관계는?',['반비례','비례','관계없음','처음엔 비례, 나중엔 반비례'],0,'압력이 2배, 3배가 되면 부피는 1/2, 1/3이 되므로 <b>반비례</b> 관계예요.'],
+['피스톤을 눌러 기체의 부피가 줄어들 때 변하지 않는 것은?',['입자의 수','입자 사이의 거리','입자가 벽에 부딪히는 횟수','기체의 압력'],0,'피스톤을 눌러도 입자가 새로 생기거나 사라지지 않아요. <b>입자 수</b>와 입자 크기는 그대로예요.'],
+['온도가 일정할 때 기체의 부피가 줄어들면 압력이 커지는 까닭은?',['입자가 벽에 부딪히는 횟수가 많아지기 때문','입자의 크기가 커지기 때문','입자의 수가 많아지기 때문','입자의 운동 속도가 빨라지기 때문'],0,'같은 수의 입자가 좁은 공간에 있어서 <b>벽에 더 자주 부딪혀</b> 압력이 커져요.'],
+['기체의 압력에 대한 설명으로 옳은 것은?',['기체 입자가 운동하면서 벽에 충돌하여 생긴다','기체 입자가 서로 끌어당겨서 생긴다','기체 입자의 크기가 커져서 생긴다','기체가 정지해 있어야 생긴다'],0,'기체 압력은 끊임없이 움직이는 입자가 <b>용기 벽에 충돌</b>해서 생겨요.'],
+['높은 산에 올라가면 과자 봉지가 부풀어 오르는 까닭은?',['바깥 압력이 낮아져 봉지 속 기체의 부피가 커지기 때문','산 위의 온도가 높기 때문','봉지 속 입자 수가 늘어나기 때문','봉지 속 입자의 크기가 커지기 때문'],0,'높은 곳일수록 <b>대기압이 낮아서</b> 봉지 속 기체의 부피가 커져요. (보일 법칙)'],
+['잠수부가 내뿜은 공기 방울이 물 위로 올라갈수록 커지는 까닭은?',['물의 압력이 점점 작아지기 때문','물의 온도가 낮아지기 때문','공기 방울 속 입자가 늘어나기 때문','공기 방울이 물을 흡수하기 때문'],0,'수면에 가까울수록 <b>물의 압력이 작아져</b> 공기 방울의 부피가 커져요.'],
+['다음 중 보일 법칙과 관련된 현상은?',['비행기 안에서 과자 봉지가 부푼다','찌그러진 탁구공을 뜨거운 물에 넣으면 펴진다','여름철 자동차 타이어가 팽팽해진다','열기구가 하늘로 떠오른다'],0,'<b>압력 변화</b>에 따른 부피 변화가 보일 법칙이에요. 나머지는 온도 변화(샤를 법칙)와 관련돼요.'],
+['압력이 일정할 때 기체의 온도를 높이면 부피는 어떻게 될까?',['증가한다','감소한다','변하지 않는다','0이 된다'],0,'압력이 일정할 때 온도가 높아지면 부피가 <b>증가</b>해요. 이것이 샤를 법칙이에요.'],
+['압력이 일정할 때 기체의 온도가 높아지면 일어나는 변화로 옳은 것은?',['입자의 운동이 빨라진다','입자의 수가 늘어난다','입자의 크기가 커진다','입자의 질량이 커진다'],0,'온도가 높아지면 <b>입자 운동이 빨라져</b> 입자 사이 거리가 멀어지고 부피가 커져요.'],
+['압력이 일정할 때 기체를 가열해도 변하지 않는 것은?',['입자의 크기','기체의 부피','입자의 운동 속도','입자 사이의 거리'],0,'온도가 높아져도 <b>입자 자체의 크기와 수</b>는 변하지 않아요. 입자 사이 거리가 멀어질 뿐이에요.'],
+['압력이 일정할 때 온도에 따른 기체의 부피 변화를 나타낸 그래프의 모양은?',['온도가 높아질수록 부피가 일정하게 증가하는 직선','온도가 높아질수록 부피가 감소하는 직선','온도와 관계없이 부피가 일정한 수평선','온도가 높아질수록 부피가 줄어드는 곡선'],0,'온도가 일정하게 높아지면 부피도 <b>일정한 비율로 증가</b>해서 오른쪽 위로 올라가는 직선이 돼요.'],
+['찌그러진 탁구공을 뜨거운 물에 넣으면 펴지는 까닭은?',['탁구공 속 기체의 온도가 높아져 부피가 커지기 때문','탁구공 속 기체 입자 수가 늘어나기 때문','뜨거운 물이 탁구공 안으로 들어가기 때문','탁구공 속 기체의 압력이 낮아지기 때문'],0,'공 속 기체가 데워져 입자 운동이 활발해지고 <b>부피가 커져서</b> 펴져요. (샤를 법칙)'],
+['다음 중 샤를 법칙과 관련된 현상은?',['열기구 속 공기를 가열하면 풍선이 부풀어 오른다','주사기 입구를 막고 피스톤을 누르면 부피가 줄어든다','높은 산에서 과자 봉지가 부푼다','물속 공기 방울이 올라갈수록 커진다'],0,'열기구는 공기를 <b>가열</b>해 부피를 크게 하는 원리예요. 나머지는 압력 변화(보일 법칙)와 관련돼요.'],
+['겨울철에 바깥에 둔 풍선이 쭈그러드는 까닭은?',['온도가 낮아져 풍선 속 기체의 부피가 줄었기 때문','풍선 속 입자의 크기가 작아졌기 때문','풍선 속 입자가 모두 빠져나갔기 때문','바깥 압력이 낮아졌기 때문'],0,'온도가 낮아지면 입자 운동이 느려져 <b>부피가 줄어요</b>. 입자 크기는 변하지 않아요.'],
+['압력이 일정할 때 0 ℃에서 50 mL인 기체를 가열했다. 온도에 따른 부피 변화로 옳은 것은?',['온도가 높아질수록 부피가 일정하게 커진다','온도가 높아질수록 부피가 작아진다','100 ℃가 되면 부피가 2배가 된다','온도가 변해도 부피는 50 mL이다'],0,'온도가 높아지면 부피가 <b>일정한 비율로</b> 커져요. 0 ℃→100 ℃에서 부피가 2배가 되지는 않아요.'],
+['삼각 플라스크 입구에 고무풍선을 씌우고 뜨거운 물에 넣었을 때의 결과는?',['풍선이 부풀어 오른다','풍선이 플라스크 안으로 빨려 들어간다','아무 변화가 없다','풍선이 터진다'],0,'플라스크 속 공기가 데워져 <b>부피가 커지므로</b> 풍선이 부풀어요.'],
+['여름철 자동차 타이어의 공기를 조금 적게 넣는 까닭은?',['온도가 높아지면 타이어 속 기체의 부피가 커지기 때문','여름에는 공기 입자 수가 줄어들기 때문','여름에는 대기압이 높아지기 때문','타이어 고무가 줄어들기 때문'],0,'더운 날 타이어 속 공기의 온도가 높아지면 <b>부피(팽창하려는 정도)가 커져</b> 타이어가 터질 수 있어요.'],
+['기체를 압축할 수 있는 까닭으로 옳은 것은?',['기체 입자 사이에 빈 공간이 많기 때문','기체 입자의 크기가 줄어들기 때문','기체 입자가 사라지기 때문','기체 입자가 서로 붙기 때문'],0,'기체는 <b>입자 사이 거리가 멀어</b> 누르면 입자 사이 거리가 가까워지면서 부피가 줄어요.'],
+['주사기 입구를 막고 피스톤을 세게 누를수록 손에 느껴지는 힘이 커지는 까닭은?',['주사기 속 기체의 압력이 커지기 때문','주사기 속 입자 수가 늘어나기 때문','주사기 속 온도가 크게 낮아지기 때문','주사기 속 입자가 작아지기 때문'],0,'부피가 줄면 입자가 벽에 더 자주 부딪혀 <b>압력이 커지고</b>, 그만큼 밀어내는 힘이 커져요.'],
+['온도가 일정할 때 기체의 압력과 부피를 곱한 값에 대한 설명으로 옳은 것은?',['압력이 변해도 일정하다','압력이 커질수록 커진다','압력이 커질수록 작아진다','부피가 커질수록 커진다'],0,'보일 법칙에서 <b>압력 × 부피는 항상 일정</b>해요. 예) 1기압 × 60 mL = 2기압 × 30 mL'],
+['압력이 일정할 때 기체의 온도를 낮추면 일어나는 변화는?',['입자의 운동이 느려지고 부피가 줄어든다','입자의 운동이 빨라지고 부피가 커진다','입자의 크기가 작아지고 부피가 줄어든다','입자의 수가 줄어들고 부피가 줄어든다'],0,'온도가 낮아지면 <b>입자 운동이 느려져</b> 입자 사이 거리가 가까워지고 부피가 줄어요.']];
+BANK.push(['오줌싸개 인형에 따뜻한 물을 부으면 물이 나오는 까닭은?',['인형 속 공기가 데워져 물을 밀어내기 때문','공기 입자가 커지기 때문','물이 새로 생기기 때문','공기 입자가 사라지기 때문'],0,'공기가 데워지면 압력이 높아져 물을 밀어내고 공기가 차지하는 부피가 커져요.']);const QN=10;let Q=[],qi=0;
+function newQuiz(){Q=[...BANK].sort(()=>Math.random()-.5).slice(0,QN).map(([q,o,a,e])=>{const idx=o.map((_,i)=>i).sort(()=>Math.random()-.5);return{q,o:idx.map(i=>o[i]),a:idx.indexOf(a),e,pick:null}});
+ $('#qs').innerHTML=Q.map((x,i)=>`<div class="card qc"><div class="n">문제 ${i+1}</div><h2>${x.q}</h2>${x.o.map((t,j)=>`<button class="op" data-q="${i}" data-j="${j}">${'①②③④'[j]} ${t}</button>`).join('')}<div class="ex" id="ex${i}"></div></div>`).join('');
+ $('#qs').scrollLeft=0;qi=0;$('#qscore').textContent='';updQ()}
+function updQ(){$('#qi').textContent=`${qi+1} / ${QN}`;$('#dots').innerHTML=Q.map((x,i)=>`<i class="${i==qi?'on':''} ${x.pick==null?'':x.pick==x.a?'r':'w'}"></i>`).join('')}
+$('#qs').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j,x=Q[i];if(x.pick!=null)return;x.pick=j;
+ document.querySelectorAll(`.op[data-q="${i}"]`).forEach(o=>{const k=+o.dataset.j;if(k==x.a)o.classList.add('ok');else if(k==j)o.classList.add('bad')});
+ const ex=$('#ex'+i);ex.innerHTML=(j==x.a?'⭕ 정답이에요! ':'❌ 아쉬워요. ')+x.e;ex.classList.add('show');updQ();
+ const dn=Q.filter(q=>q.pick!=null);if(dn.length==QN)$('#qscore').textContent=`${QN}문제 중 ${dn.filter(q=>q.pick==q.a).length}문제 맞힘 · `};
+const go=i=>{qi=Math.max(0,Math.min(QN-1,i));const c=$('#qs').children[qi];$('#qs').scrollTo({left:c.offsetLeft-$('#qs').offsetLeft,behavior:'smooth'});updQ()};
+$('#qp').onclick=()=>go(qi-1);$('#qn').onclick=()=>go(qi+1);$('#qnew').onclick=newQuiz;
+$('#qs').addEventListener('scroll',()=>{const w=$('#qs').clientWidth+14,i=Math.round($('#qs').scrollLeft/w);if(i!=qi){qi=i;updQ()}},{passive:true});
+document.addEventListener('keydown',e=>{if(mode!='quiz')return;if(e.key=='ArrowLeft')go(qi-1);if(e.key=='ArrowRight')go(qi+1)});
+
+drawB();drawC();newQuiz();show();requestAnimationFrame(loop);
+</script>
+<a href="../#chemistry" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>
