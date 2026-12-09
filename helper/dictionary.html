@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important} .pills{flex-wrap:wrap;border-radius:16px;max-width:100%}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>과학 용어 &amp; 단위 사전</title>
@@ -368,6 +369,9 @@ const RAW=`0|세포|생물체를 구성하는 기본 단위. 생명 활동이 �
 17|우주 팽창|은하들이 서로 멀어지면서 우주가 점점 커지는 것. 멀리 있는 은하일수록 빨리 멀어진다.
 17|대폭발 우주론|약 138억 년 전 매우 작은 한 점에서 대폭발(빅뱅)이 일어나 우주가 계속 팽창하고 있다는 이론.`;
 const DATA=RAW.split('\n').map(l=>{const [u,t,d]=l.split('|');const U=UNITS[+u];return{u:+u,g:U[0],unit:U[1],area:U[2],t,d}}).sort((a,b)=>a.t.localeCompare(b.t,'ko'));
+
+const HS=[["통합과학","물리","기본량과 유도량|기본량은 독립적으로 정한 물리량이며 유도량은 기본량의 조합으로 표현한다. 예: 속도 m/s.|측정 불확도|측정값에 수반되는 합리적인 값의 분산 정도. 반복 측정과 기기 분해능 등을 고려한다.|운동량|질량과 속도의 곱인 벡터량. p=mv.|충격량|힘의 시간 적분으로 운동량 변화와 같다. 일정한 힘에서는 I=FΔt."],["물리학","물리","변위|처음 위치에서 나중 위치로 향하는 벡터량.|가속도|속도의 시간 변화율. a=Δv/Δt는 평균 가속도이다.|뉴턴 운동 법칙|관성, 알짜힘과 가속도의 관계 ΣF=ma, 작용 반작용의 세 법칙.|운동량 보존|계에 작용하는 외부 충격량이 0이면 총운동량이 일정하다.|일|힘과 변위의 내적. 일정한 힘에서 W=Fs cosθ.|역학적 에너지|운동 에너지와 퍼텐셜 에너지의 합. 보존력만 일을 하면 일정하다.|열역학 제1법칙|계가 받은 열 Q와 계가 한 일 W에 대해 ΔU=Q−W.|파동의 간섭|파동이 중첩되어 합성 변위가 커지거나 작아지는 현상.|굴절률|진공에서의 빛의 속력 c를 매질 속 속력 v로 나눈 값 n=c/v."],["전자기와 양자","물리","전기장|단위 양전하에 작용하는 전기력. E=F/q.|전위|단위 전하당 전기적 퍼텐셜 에너지.|자기 선속|면을 통과하는 자기장의 면적분. 균일한 장에서 Φ=BA cosθ.|패러데이 법칙|유도 기전력은 자기 선속의 시간 변화율에 비례하며 변화에 저항하는 방향이다.|광전 효과|빛을 흡수한 물질에서 전자가 방출되는 현상. 최대 운동 에너지 K=hf−일함수.|물질파|입자의 파동적 성질. 드브로이 파장 λ=h/p.|광자|전자기 복사의 에너지 양자. E=hf."],["화학","화학","몰|정확히 6.02214076×10²³개의 지정된 구성 입자를 포함하는 물질량.|몰 질량|물질 1 mol의 질량. 일반적으로 g/mol로 표시한다.|몰 농도|용액 부피 1 L당 용질의 물질량. c=n/V.|오비탈|전자 상태를 나타내는 파동 함수로, 확률 밀도를 통해 전자의 공간 분포를 설명한다.|전자 배치|원자나 이온의 전자가 오비탈에 분포하는 방식.|전기 음성도|공유 결합에서 원자가 결합 전자를 끌어당기는 상대적 정도.|산화수|결합 전자를 전기 음성도가 큰 원자에 배정한다고 가정한 형식적 전하.|화학 평형|정반응과 역반응 속도가 같아 거시적 조성이 일정한 동적 상태.|평형 상수|평형에서 생성물과 반응물의 활동도 비를 화학량론 계수에 따라 거듭제곱한 값.|pH|수소 이온 활동도의 상용로그에 음의 부호를 붙인 값. 묽은 용액에서 −log[H⁺]로 근사한다.|엔탈피|H=U+pV로 정의되는 상태 함수. 일정 압력에서 압력·부피 일만 있으면 ΔH=Qp.|활성화 에너지|반응이 진행되기 위해 넘어야 하는 에너지 장벽과 관련된 양.|촉매|다른 반응 경로를 제공해 반응 속도를 변화시키며 평형 상수는 바꾸지 않는 물질."],["생명과학","생명","ATP|가수분해와 다른 반응의 결합을 통해 세포의 에너지 전달에 관여하는 뉴클레오타이드.|효소|생체 촉매로 활성화 에너지를 낮춰 반응 속도를 높인다.|세포 호흡|유기물의 화학 에너지를 ATP 합성 등에 이용하는 대사 과정.|해당 과정|세포질에서 포도당을 피루브산으로 분해하며 ATP와 NADH를 생성하는 과정.|산화적 인산화|전자 전달계가 만든 양성자 농도 기울기를 이용해 ATP를 합성하는 과정.|활동 전위|막전위가 역치에 도달할 때 이온 통로의 작용으로 나타나는 급격한 전위 변화.|시냅스|뉴런과 다른 세포 사이에서 신호가 전달되는 접합 부위.|음성 피드백|변화의 결과가 처음 변화를 줄이는 방향으로 작용하는 조절 방식.|항원|면역계가 특이적으로 인식하는 분자 또는 분자 구조.|항체|B세포에서 유래한 형질세포가 분비하며 특정 항원에 결합하는 단백질."],["생물의 유전","생명","DNA 복제|기존 DNA 두 가닥을 각각 주형으로 사용해 새 가닥을 합성하는 반보존적 과정.|전사|DNA의 염기 서열 정보를 RNA로 옮기는 과정.|번역|리보솜에서 mRNA 코돈에 따라 아미노산을 연결하는 과정.|코돈|mRNA에서 아미노산 또는 번역 종결을 지정하는 세 염기의 조합.|교차|감수 분열 전기 I에 상동 염색체의 비자매 염색 분체 사이에서 유전 물질이 교환되는 현상.|연관|같은 염색체에 있는 유전자들이 함께 유전되는 경향.|유전자 발현|유전 정보가 기능성 RNA 또는 단백질로 구현되는 과정."],["지구과학","지구","판 구조론|암석권이 여러 판으로 나뉘어 이동하며 경계에서 지질 활동이 일어난다는 이론.|고지자기|암석에 기록된 과거 지구 자기장의 방향과 세기 정보.|지질 시대|지구의 역사를 지질 및 생물학적 사건에 따라 구분한 시간 단위.|방사성 동위 원소|불안정한 원자핵이 자발적으로 붕괴하는 동위 원소.|반감기|방사성 핵종의 수가 처음의 절반이 되는 데 걸리는 시간.|지균풍|기압 경도력과 전향력이 균형을 이룰 때 등압선에 평행하게 부는 바람.|엘니뇨|적도 중·동태평양 해수면 온도가 평년보다 높아지는 해양·대기 결합 현상."],["행성우주과학","지구","H-R도|별의 광도 또는 절대 등급과 표면 온도 또는 분광형의 관계를 나타낸 도표.|주계열성|중심부에서 수소 핵융합을 통해 에너지를 생성하는 별.|흑체 복사|이상적인 흑체가 온도에 따라 방출하는 전자기 복사.|빈 변위 법칙|흑체 복사의 최대 파장과 절대 온도의 곱이 일정하다는 법칙. λmaxT≈2.898×10⁻³ m·K.|허블 법칙|가까운 우주 규모에서 은하의 후퇴 속도가 거리에 비례한다는 관계 v=H₀d.|적색 편이|관측 파장이 기준 파장보다 길어지는 현상. z=(λobs−λrest)/λrest.|우주 배경 복사|초기 우주에서 물질과 복사가 분리된 시기의 흔적으로 관측되는 약 2.7 K의 복사."]];const HIGH=new URLSearchParams(location.search).get('lv')==='hs';
+if(HIGH){document.querySelector('.tag').textContent='고등학교 과학';document.querySelector('.subt').textContent='통합과학 · 선택 과목 핵심 개념';UNITS.length=0;DATA.length=0;HS.forEach(([name,area,raw],i)=>{UNITS.push([i+1,name,area]);const p=raw.split('|');for(let j=0;j<p.length;j+=2)DATA.push({u:i,g:i+1,unit:name,area,t:p[j],d:p[j+1]});});}
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
 const isCho=s=>/^[ㄱ-ㅎ\s]+$/.test(s);
@@ -377,11 +381,11 @@ const DBL={'ㄲ':'ㄱ','ㄸ':'ㄷ','ㅃ':'ㅂ','ㅆ':'ㅅ','ㅉ':'ㅈ'};
 const ini=t=>{const c=t[0];if(/[a-z]/i.test(c))return c.toUpperCase();const h=cho(c);return DBL[h]||h};
 DATA.sort((a,b)=>{const ea=/[a-z]/i.test(a.t[0]),eb=/[a-z]/i.test(b.t[0]);return ea!=eb?(ea?1:-1):a.t.localeCompare(b.t,'ko')});
 const $=id=>document.getElementById(id);
-function pills(){$('grades').innerHTML=['전체','중1','중2','중3'].map((n,i)=>`<button class="pill ${G==i?'on':''}" data-g="${i}">${n}</button>`).join('');}
+function pills(){$('grades').innerHTML=(HIGH?['전체',...HS.map(x=>x[0])]:['전체','중1','중2','중3']).map((n,i)=>`<button class="pill ${G==i?'on':''}" data-g="${i}">${n}</button>`).join('');}
 function areas(){$('areas').innerHTML=['','물리','화학','생명','지구'].map(a=>`<button class="chip ${A==a?'on':''}" data-a="${a}" style="${A==a?'background:'+(a?AREA[a]:'var(--main)'):''}">${a||'모든 영역'}</button>`).join('');}
 function units(){const list=UNITS.map((x,i)=>({x,i})).filter(o=>(!G||o.x[0]==G)&&(!A||o.x[2]==A));
  if(U>=0&&!list.some(o=>o.i==U))U=-1;
- $('units').innerHTML=`<option value="-1">전체 단원</option>`+[1,2,3].filter(g=>!G||g==G).map(g=>{const l=list.filter(o=>o.x[0]==g);return l.length?`<optgroup label="중${g}">`+l.map(o=>`<option value="${o.i}" ${U==o.i?'selected':''}>중${g} · ${o.x[1]}</option>`).join('')+'</optgroup>':''}).join('');}
+ $('units').innerHTML=`<option value="-1">전체 단원</option>`+(HIGH?HS.map((_,i)=>i+1):[1,2,3]).filter(g=>!G||g==G).map(g=>{const l=list.filter(o=>o.x[0]==g);return l.length?`<optgroup label="${HIGH?HS[g-1][0]:'중'+g}">`+l.map(o=>`<option value="${o.i}" ${U==o.i?'selected':''}>${HIGH?HS[g-1][0]:'중'+g} · ${o.x[1]}</option>`).join('')+'</optgroup>':''}).join('');}
 function base(){const q=Q.trim();const qs=q.replace(/\s/g,'');return DATA.filter(o=>(!G||o.g==G)&&(!A||o.area==A)&&(U<0||o.u==U)&&(!q||(isCho(q)?cho(o.t.replace(/\s/g,'')).includes(qs):(o.t.includes(q)||o.d.includes(q)||o.t.replace(/\s/g,'').includes(qs)))));}
 function idx(){const has=new Set(base().map(o=>ini(o.t)));if(I&&!has.has(I))I='';
  const b=(s,all)=>[...s].map(c=>`<button class="ix ${I==c?'on':''}" data-x="${c}" ${has.has(c)?'':'disabled'}>${c}</button>`).join('');
@@ -393,7 +397,7 @@ function render(){idx();const q=Q.trim();
  const r=base().filter(o=>!I||ini(o.t)==I);
  $('count').textContent=`용어 ${r.length}개`;
  let last='';
- $('grid').innerHTML=r.length?r.map(o=>{const h=ini(o.t);const head=h!=last?`<div class="gh">${h}</div>`:'';last=h;return head+`<div class="card" data-i="${DATA.indexOf(o)}"><div class="top"><span class="term">${hl(o.t,q)}</span><span class="ab" style="background:${AREA[o.area]}">${o.area}</span><span class="ub">중${o.g} · ${o.unit}</span></div><div class="def">${hl(o.d,q)}</div></div>`}).join(''):'<div class="empty"><svg viewBox="0 0 120 130" width="80" height="86"><use href="#flask"/></svg><br>앗, 찾는 용어가 없어요!<br>다른 낱말로 검색해 볼까요?</div>';
+ $('grid').innerHTML=r.length?r.map(o=>{const h=ini(o.t);const head=h!=last?`<div class="gh">${h}</div>`:'';last=h;return head+`<div class="card" data-i="${DATA.indexOf(o)}"><div class="top"><span class="term">${hl(o.t,q)}</span><span class="ab" style="background:${AREA[o.area]}">${o.area}</span><span class="ub">${HIGH?o.unit:'중'+o.g+' · '+o.unit}</span></div><div class="def">${hl(o.d,q)}</div></div>`}).join(''):'<div class="empty"><svg viewBox="0 0 120 130" width="80" height="86"><use href="#flask"/></svg><br>앗, 찾는 용어가 없어요!<br>다른 낱말로 검색해 볼까요?</div>';
  $('clr').style.display=Q?'block':'none';}
 function all(){pills();areas();units();render();}
 $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;G=+b.dataset.g;all();};
@@ -404,7 +408,7 @@ $('idxK').onclick=ixc;$('idxE').onclick=ixc;
 $('q').oninput=e=>{Q=e.target.value;render();};
 $('clr').onclick=()=>{Q='';$('q').value='';render();$('q').focus();};
 $('grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const o=DATA[+c.dataset.i];
- $('big').innerHTML=`<div class="top" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="term">${o.t}</span><span class="ab" style="background:${AREA[o.area]}">${o.area}</span><span class="ub">중${o.g} · ${o.unit}</span></div><div class="def">${o.d}</div><button class="close">닫기</button>`;$('ov').classList.add('show');};
+ $('big').innerHTML=`<div class="top" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="term">${o.t}</span><span class="ab" style="background:${AREA[o.area]}">${o.area}</span><span class="ub">${HIGH?o.unit:'중'+o.g+' · '+o.unit}</span></div><div class="def">${o.d}</div><button class="close">닫기</button>`;$('ov').classList.add('show');};
 $('ov').onclick=e=>{if(e.target.id=='ov'||e.target.classList.contains('close'))$('ov').classList.remove('show');};
 all();
 const UD=`mm|밀리미터|길이|1 m의 1000분의 1. 1 cm = 10 mm|중1
@@ -445,6 +449,7 @@ pc|파섹|거리|연주 시차가 1″인 별까지의 거리. 1 pc = 약 3.26�
 광년|광년|거리|빛이 1년 동안 이동하는 거리. 약 9.5조 km|중3
 ″|초(각도)|각도|1° = 60′(분) = 3600″(초). 연주 시차를 나타낼 때 쓴다.|중3
 등급|등급|별의 밝기|별의 밝기를 나타내는 단위. 1등급 차이는 약 2.5배, 5등급 차이는 100배 밝기 차이이다.|중3`.split('\n').map(l=>{const [s,n,k,d,g]=l.split('|');return{s,n,k,d,g}});
+if(HIGH){UD.splice(0,UD.length,..."m|미터|길이|SI 기본 단위. 진공에서 빛이 1/299792458초 동안 이동하는 거리.|고등\nkg|킬로그램|질량|SI 기본 단위. 플랑크 상수의 고정값으로 정의된다.|고등\ns|초|시간|SI 기본 단위. 세슘-133 원자의 특정 전이 진동수로 정의된다.|고등\nA|암페어|전류|SI 기본 단위. 기본 전하 e의 고정값으로 정의된다.|고등\nK|켈빈|열역학적 온도|SI 기본 단위. T(K)=t(°C)+273.15.|고등\nmol|몰|물질량|SI 기본 단위. 1 mol은 정확히 6.02214076×10²³개의 지정 입자이다.|고등\ncd|칸델라|광도|SI 기본 단위.|고등\nN|뉴턴|힘|1 N=1 kg·m/s².|고등\nJ|줄|에너지·일|1 J=1 N·m=1 kg·m²/s².|고등\nW|와트|일률|1 W=1 J/s.|고등\nPa|파스칼|압력|1 Pa=1 N/m².|고등\nC|쿨롬|전하량|1 C=1 A·s.|고등\nV|볼트|전위차|1 V=1 J/C.|고등\nΩ|옴|저항|1 Ω=1 V/A.|고등\nF|패럿|전기 용량|1 F=1 C/V.|고등\nT|테슬라|자기장|1 T=1 Wb/m².|고등\nWb|웨버|자기 선속|1 Wb=1 V·s.|고등\nHz|헤르츠|진동수|1 Hz=1 s⁻¹.|고등\nrad|라디안|각도|호의 길이를 반지름으로 나눈 값. 2π rad=360°.|고등\nrad/s|라디안 매 초|각속도|단위 시간당 회전각 변화.|고등\nm/s|미터 매 초|속도|변위의 시간 변화율 단위.|고등\nm/s²|미터 매 초 제곱|가속도|속도의 시간 변화율 단위.|고등\nkg·m/s|킬로그램 미터 매 초|운동량|충격량 단위 N·s와 동등하다.|고등\nJ/(kg·K)|줄 매 킬로그램 켈빈|비열|단위 질량의 온도를 1 K 높이는 데 필요한 열량.|고등\nJ/mol|줄 매 몰|몰 에너지|물질량 1 mol당 에너지.|고등\ng/mol|그램 매 몰|몰 질량|물질량 1 mol당 질량.|고등\nmol/L|몰 매 리터|몰 농도|1 mol/L=1000 mol/m³.|고등\natm|표준 기압|압력|1 atm=101325 Pa.|고등\neV|전자볼트|에너지|1 eV=1.602176634×10⁻¹⁹ J.|고등\nnm|나노미터|길이|1 nm=10⁻⁹ m. 빛의 파장 등에 사용한다.|고등\nμm|마이크로미터|길이|1 μm=10⁻⁶ m. 세포 크기 등에 사용한다.|고등\nAU|천문단위|거리|1 AU=149597870700 m.|고등\npc|파섹|거리|1 pc≈3.086×10¹⁶ m. 거리 d(pc)=1/p(각초).|고등\nly|광년|거리|빛이 진공에서 1 율리우스년 동안 이동하는 거리. 약 9.461×10¹⁵ m.|고등\nBq|베크렐|방사능|1 Bq=1 s⁻¹, 초당 붕괴 횟수.|고등\nGy|그레이|흡수선량|1 Gy=1 J/kg.|고등\nkm/s/Mpc|킬로미터 매 초 매 메가파섹|허블 상수|거리 1 Mpc당 은하 후퇴 속도의 증가량.|고등".split('\n').map(l=>{const [s,n,k,d,g]=l.split('|');return{s,n,k,d,g}}));}
 function urender(){const q=$('uq').value.trim().toLowerCase();
  const r=UD.filter(o=>!q||(o.s+o.n+o.k+o.d).toLowerCase().includes(q)||cho(o.n).includes(q));
  $('ucount').textContent=`단위 ${r.length}개`;
