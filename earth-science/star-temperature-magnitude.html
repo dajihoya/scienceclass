@@ -869,6 +869,58 @@ if(TABS){
 })();
 </script>
 <!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--hsx--><script>
+/* 고등학교 탭 내용 (../hs.js가 lv=hs일 때만 보여 줌) */
+window.HSX={sub:'지구과학 · 별의 물리량과 H-R도',n:6,
+intro:'고등학교에서는 별빛을 분석해 <b>표면 온도</b>, <b>광도</b>, <b>반지름</b>을 구해요. 표면 온도가 높을수록 가장 강하게 내는 빛의 파장(<b>λ<sub>max</sub></b>)이 짧아지고(빈 변위 법칙), 광도는 반지름의 제곱과 표면 온도의 네제곱에 비례해요(L = 4πR²σT⁴). 별들을 표면 온도와 광도로 나타낸 그림이 <b>H-R도</b>예요.',
+tools:[
+{h:'별의 물리량 계산기와 H-R도',
+ html:'<div class="hsx-row"><button type="button" class="hsx-pill" data-s="5800,1">태양</button><button type="button" class="hsx-pill" data-s="9900,1.7">시리우스 A</button><button type="button" class="hsx-pill" data-s="25000,0.008">시리우스 B</button><button type="button" class="hsx-pill" data-s="12000,79">리겔</button><button type="button" class="hsx-pill" data-s="3500,760">베텔게우스</button></div>'+
+ '<div class="hsx-row"><b style="min-width:96px">표면 온도</b><input type="range" class="st" min="3000" max="30000" step="100" value="5800" style="flex:1;min-width:150px"><b class="sv" style="min-width:86px"></b></div>'+
+ '<div class="hsx-row"><b style="min-width:96px">반지름</b><input type="range" class="sr" min="-2.5" max="3" step="0.01" value="0" style="flex:1;min-width:150px"><b class="rv" style="min-width:86px"></b></div>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:8px">'+
+ '<div style="flex:1 1 260px;font-size:17px;line-height:1.9"><div style="display:flex;align-items:center;gap:10px"><span class="dot" style="width:46px;height:46px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px rgba(40,40,70,.15)"></span><b class="ty" style="font-size:19px"></b></div><div class="out"></div></div>'+
+ '<canvas class="hr" width="420" height="336" style="flex:1 1 300px;max-width:100%;border:2px solid rgba(40,40,70,.1);border-radius:14px;background:#1E2333"></canvas></div>',
+ init:function(el){var t=el.querySelector('.st'),r=el.querySelector('.sr'),cv=el.querySelector('.hr'),g=cv.getContext('2d');
+  function type(T){return T>=30000?'O':T>=10000?'B':T>=7500?'A':T>=6000?'F':T>=5200?'G':T>=3700?'K':'M';}
+  function col(T){var s=[[3000,[255,150,90]],[4500,[255,200,140]],[5800,[255,240,215]],[7500,[245,245,255]],[10000,[205,220,255]],[30000,[160,185,255]]];
+   for(var i=1;i<s.length;i++)if(T<=s[i][0]){var a=s[i-1],b=s[i],k=(T-a[0])/(b[0]-a[0]);return 'rgb('+a[1].map(function(v,j){return Math.round(v+(b[1][j]-v)*k);}).join(',')+')';}return 'rgb(160,185,255)';}
+  function fmt(x){return x>=100?Math.round(x).toLocaleString():x>=1?x.toFixed(1):x>=0.01?x.toFixed(3):x.toExponential(1);}
+  function X(T){return 30+(Math.log10(40000)-Math.log10(T))/(Math.log10(40000)-Math.log10(2500))*370;}
+  function Y(L){return 290-(Math.log10(L)+5)/11*270;}
+  function draw(){var T=+t.value,R=Math.pow(10,+r.value),L=R*R*Math.pow(T/5800,4),M=4.8-2.5*Math.log10(L),lam=2.9e6/T;
+   var kind=R<0.05?'백색 왜성':R>=100?'초거성':R>=8?'거성':'주계열성';
+   el.querySelector('.sv').textContent=T.toLocaleString()+' K';el.querySelector('.rv').textContent=fmt(R)+' R☉';
+   el.querySelector('.dot').style.background=col(T);el.querySelector('.ty').textContent=type(T)+'형 별 · 대략 '+kind;
+   el.querySelector('.out').innerHTML='최대 에너지 파장 λ<sub>max</sub> ≈ <b>'+Math.round(lam)+' nm</b>'+(lam<400?' (자외선 쪽)':lam>700?' (적외선 쪽)':' (가시광선)')+'<br>광도 L ≈ <b>'+fmt(L)+' L☉</b> <small>(태양의 '+fmt(L)+'배)</small><br>절대 등급 M ≈ <b>'+M.toFixed(1)+'등급</b>';
+   g.clearRect(0,0,420,336);g.font='13px sans-serif';g.fillStyle='rgba(255,255,255,.75)';
+   g.strokeStyle='rgba(255,255,255,.25)';g.beginPath();g.moveTo(30,20);g.lineTo(30,290);g.lineTo(400,290);g.stroke();
+   [30000,10000,6000,3000].forEach(function(v){g.fillText(v.toLocaleString(),X(v)-18,306);});
+   [[1e-4,'10⁻⁴'],[1e-2,'10⁻²'],[1,'1'],[1e2,'10²'],[1e4,'10⁴'],[1e6,'10⁶']].forEach(function(v){g.fillText(v[1],2,Y(v[0])+4);});g.fillText('광도(L☉)',36,14);
+   g.fillText('← 고온   표면 온도(K)   저온 →',120,328);
+   g.fillStyle='rgba(201,162,74,.28)';g.beginPath();for(var Ti=32000;Ti>=2800;Ti/=1.05){var Lm=Math.pow(Ti/5800,6.2);g.lineTo(X(Ti),Y(Lm*2.2));}for(Ti=2800;Ti<=32000;Ti*=1.05){Lm=Math.pow(Ti/5800,6.2);g.lineTo(X(Ti),Y(Lm/2.2));}g.fill();
+   g.fillStyle='rgba(255,255,255,.6)';g.fillText('주계열',X(9000),Y(30)-6);g.fillText('거성',X(4300),Y(200));g.fillText('초거성',X(6000),Y(2e5));g.fillText('백색 왜성',X(15000)-10,Y(3e-3)+16);
+   var px=Math.max(32,Math.min(398,X(T))),py=Math.max(22,Math.min(288,Y(L)));
+   g.fillStyle=col(T);g.beginPath();g.arc(px,py,7,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();g.lineWidth=1;}
+  t.oninput=draw;r.oninput=draw;
+  el.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var v=b.dataset.s.split(',');t.value=v[0];r.value=Math.log10(+v[1]);
+   el.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('on',x==b);});draw();});
+  draw();}}
+],
+bank:[
+{q:'별의 표면 온도가 높을수록 최대 에너지를 방출하는 파장(λ<sub>max</sub>)은 어떻게 되는가?',o:['길어진다','짧아진다','변하지 않는다','반지름에 따라 달라진다'],a:1,e:'빈 변위 법칙에 따라 λ<sub>max</sub>는 표면 온도에 반비례해요. 온도가 높을수록 짧은 파장(파란빛 쪽)의 빛을 가장 강하게 내요.'},
+{q:'표면 온도가 약 5800 K인 태양의 λ<sub>max</sub>는 약 500 nm이다. 표면 온도가 약 11600 K인 별의 λ<sub>max</sub>는?',o:['약 1000 nm','약 500 nm','약 250 nm','약 125 nm'],a:2,e:'λ<sub>max</sub> × T = 일정하므로 온도가 2배이면 λ<sub>max</sub>는 1/2인 약 250 nm예요.'},
+{q:'반지름이 같고 표면 온도가 2배인 별의 광도는 몇 배인가?',o:['2배','4배','8배','16배'],a:3,e:'L = 4πR²σT⁴이므로 온도가 2배이면 광도는 2⁴ = 16배예요.'},
+{q:'표면 온도가 같고 반지름이 10배인 별의 광도는 몇 배인가?',o:['10배','100배','1000배','10000배'],a:1,e:'광도는 반지름의 제곱에 비례하므로 10² = 100배예요.'},
+{q:'분광형을 표면 온도가 높은 것부터 순서대로 나열한 것은?',o:['M K G F A B O','O B A F G K M','A B F G K M O','G K M O B A F'],a:1,e:'분광형은 표면 온도가 높은 것부터 O, B, A, F, G, K, M 순이에요. 태양은 G형이에요.'},
+{q:'H-R도에 대한 설명으로 옳은 것은?',o:['가로축은 별까지의 거리이다','가로축의 오른쪽으로 갈수록 표면 온도가 높다','세로축의 위로 갈수록 광도가 크다(절대 등급이 작다)','세로축은 별의 질량이다'],a:2,e:'H-R도의 가로축은 표면 온도(분광형)로 왼쪽이 고온이고, 세로축은 광도(절대 등급)로 위쪽이 밝아요.'},
+{q:'H-R도의 왼쪽 아래에 있는 백색 왜성의 특징으로 옳은 것은?',o:['표면 온도가 낮고 반지름이 크다','표면 온도가 높지만 반지름이 매우 작아 광도가 작다','표면 온도와 광도가 모두 크다','주계열성보다 반지름이 크다'],a:1,e:'백색 왜성은 표면 온도가 높지만 반지름이 지구 정도로 매우 작아서 광도가 작아요.'},
+{q:'적색 거성이 표면 온도가 낮은데도 광도가 큰 까닭은?',o:['반지름이 매우 크기 때문','질량이 매우 작기 때문','지구에서 가깝기 때문','파란빛을 많이 내기 때문'],a:0,e:'광도는 반지름의 제곱에 비례하므로, 표면 온도가 낮아도 반지름이 매우 크면 광도가 커요.'},
+{q:'절대 등급이 5등급 차이 나는 두 별의 광도 차이는?',o:['5배','약 2.5배','10배','100배'],a:3,e:'1등급 차이는 약 2.5배, 5등급 차이는 100배의 밝기(광도) 차이예요. 등급이 작을수록 밝아요.'},
+{q:'청백색으로 보이는 별에 대한 설명으로 옳은 것은?',o:['표면 온도가 낮은 M형 별이다','표면 온도가 높은 O형이나 B형 별이다','반드시 거리가 가까운 별이다','반드시 광도가 작은 별이다'],a:1,e:'별의 색은 표면 온도에 따라 달라져요. 청백색 별은 표면 온도가 높은 O·B형 별이에요.'},
+{q:'주계열성에 대한 설명으로 옳은 것은?',o:['중심부에서 수소 핵융합 반응이 일어나는 별이다','별이 일생의 마지막에 머무는 단계이다','모두 표면 온도가 같다','H-R도의 오른쪽 위에 모여 있다'],a:0,e:'주계열성은 중심부에서 수소 핵융합 반응으로 에너지를 내며, 별은 일생의 대부분을 주계열 단계에서 보내요.'}
+]};
+</script><script src="../hs.js"></script><!--/hsx-->
 <!--qslide--><script src="../qslide.js"></script><!--/qslide-->
 <!--wm-->
 <!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->

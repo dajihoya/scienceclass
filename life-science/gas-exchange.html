@@ -1272,7 +1272,7 @@ function renderQuiz(){
 renderQuiz();onLv.push(renderQuiz);
 
 /* ---------- 시작 ---------- */
-const sv=store.get('gx-lv');setLv(sv==='h'?'h':'m');
+/* 고등 내용은 첫 화면 '고등학교'에서 열었을 때만 */setLv(/[?&]lv=hs/.test(location.search)?'h':'m');$$('.lv').forEach(e=>e.style.display='none');
 onTab.push(function(id){if(id==='p3')lab.size();});
 let last=performance.now();
 function loop(now){

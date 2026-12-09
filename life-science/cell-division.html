@@ -386,6 +386,9 @@ document.querySelector('.lv').addEventListener('click',e=>{const b=e.target.clos
   document.querySelectorAll('.tab').forEach(t=>t.hidden=t.dataset.l!=l);
   $i('lvtag').textContent=l=='m'?'중3 과학 · 생식과 유전':'고등 생명과학 · 세포 분열과 유전';
   document.querySelector(`.tab[data-l="${l}"]`).click()});
+/* 고등 내용은 첫 화면 '고등학교'에서 열었을 때만 */
+document.querySelector('.lv').style.display='none';
+if(/[?&]lv=hs/.test(location.search))document.querySelector('.lvb[data-l="h"]').click();
 }
 </script>
 <!--mfix--><style>@media(max-width:700px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}#tabs button{white-space:nowrap;font-size:14.5px;padding:8px 6px}.tools{left:10px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:13px;padding:5px 8px;white-space:nowrap}}</style><!--/mfix-->
