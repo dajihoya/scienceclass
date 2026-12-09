@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자유 낙하 운동</title>
+<style>
+/* VOICE: 귀엽지만 세련된 수업용 실험실 / IDEA: 하늘에서 떨어지는 공 관찰소 / PICTURE: 다중 섬광 사진·진공관 캔버스
+   COLOUR: 민트 단색 바탕(일과 에너지와 통일), 딥 틸 주제색, 속력 코랄·금색 배지 / TYPE: 이서윤체 / LAYOUT: 왼쪽 위 제목, 오른쪽 위 알약 탭 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{color-scheme:light;--bg:#E8F1EE;--ink:#2B3B3A;--sub:#5E706D;--theme:#2F6F68;--soft:#D7E8E3;--line:#CFDDD9;--gold:#C9A24B;--sp:#E27D60;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun',system-ui,sans-serif;overflow-x:clip}
+button,input{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.tag{display:inline-block;background:var(--theme);color:#fff;border-radius:999px;padding:3px 14px;font-size:14px}
+h1{margin:8px 0 2px;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--theme)}
+.sub{margin:0;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:9px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.tab.on{background:var(--theme);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.grid2{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:19px}
+.badge{background:var(--gold);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#F5F9F7}
+.ctl{margin-bottom:12px}.ctl label{display:flex;justify-content:space-between}.ctl b{color:var(--theme)}
+input[type=range]{width:100%;accent-color:var(--theme);height:30px}
+.fm{background:var(--soft);border-radius:14px;padding:10px 12px;margin:6px 0 12px}
+.fm .calc{font-size:20px;color:var(--theme);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:8px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.pill.main{background:var(--theme);color:#fff}
+.pill.sel{background:var(--soft)}
+.pill:disabled{opacity:.45}
+.ro{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--sub);font-size:15px;margin-bottom:6px}.ro b{color:var(--ink)}
+.msg{font-size:15px;color:var(--theme);min-height:1.5em}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--sub);font-weight:normal}
+.scroll{overflow-x:auto;max-height:340px;overflow-y:auto}
+.mi{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.mi summary{cursor:pointer;list-style:none}.mi summary::-webkit-details-marker{display:none}
+.mi summary span{color:var(--gold)}.mi p{margin:8px 0 0;color:var(--theme)}
+.q{margin-bottom:14px}.qh{display:flex;gap:8px;align-items:flex-start;font-size:18px;margin-bottom:10px}
+.opts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16px;cursor:pointer;min-height:44px;color:var(--ink)}
+.opt.right{border-color:#5BA57A;background:#EAF6EE}.opt.wrong{border-color:var(--sp);background:#FCEDE8}
+.exp{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--theme)}
+.score{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.res div{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:15px}.res b{display:block;font-size:18px;color:var(--theme)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <span class="tag">중3 과학 · 운동과 에너지</span>
+    <h1>자유 낙하 운동</h1>
+    <p class="sub">중력만 받아 떨어지는 물체의 속력 변화를 다중 섬광 사진으로 관찰해 봐요</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-t="0">① 다중 섬광 사진</button>
+    <button class="tab" data-t="1">② 진공 속 낙하</button>
+    <button class="tab" data-t="2">③ 확인 퀴즈</button>
+  </nav>
+</header>
+
+<!-- ① 다중 섬광 사진 -->
+<section class="panel on" id="p0">
+ <div class="grid">
+  <div class="card"><div class="ch"><span class="badge">실험 ①</span>공을 떨어뜨리며 0.1초마다 사진 찍기</div><canvas id="c0"></canvas>
+   <div class="btns" style="margin:12px 0 0;justify-content:center"><button class="pill main" id="go">▶ 떨어뜨리기</button><button class="pill" id="rs">↺ 처음으로</button><button class="pill" id="slow">🐢 천천히</button></div></div>
+  <div class="card">
+   <div class="ctl"><label>공의 질량 <span><b id="mv">1</b> kg</span></label><input type="range" id="m" min="1" max="5" step="1" value="1"></div>
+   <div class="ctl"><label>떨어지는 높이 <span><b id="hv">5</b> m</span></label><input type="range" id="h" min="2" max="5" step="1" value="5"></div>
+   <div class="fm">중력의 크기(N) = 9.8 × 질량(kg)<div class="calc" id="calc"></div></div>
+   <div class="ro"><span>시간 <b id="rt">0.00 s</b></span><span>떨어진 거리 <b id="rd">0.00 m</b></span><span>속력 <b id="rv">0.0 m/s</b></span></div>
+   <canvas id="g0"></canvas>
+   <div class="msg" id="msg"></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">기록</span>0.1초마다 측정한 값</div>
+   <div class="scroll"><table><thead><tr><th>시간</th><th>속력</th><th>속력 변화</th><th>0.1초 동안 이동 거리</th></tr></thead><tbody id="t0"></tbody></table></div>
+   <p class="sub" style="font-size:14px;margin:8px 0 0">공기 저항은 무시해요.</p></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 사진 속 공 사이의 간격은 어떻게 변할까요?</summary><p>점점 넓어져요. 같은 시간 동안 이동한 거리가 늘어나므로 속력이 점점 빨라지는 운동이에요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 기록표에서 0.1초마다 속력은 얼마씩 변할까요?</summary><p>0.1초마다 0.98 m/s씩 일정하게 빨라져요. 1초로 따지면 9.8 m/s씩 증가해요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 질량을 1 kg → 5 kg으로 바꾸면 속력 변화는 달라질까요?</summary><p>중력의 크기는 5배가 되지만 속력 변화는 똑같이 1초에 9.8 m/s예요. 자유 낙하 운동은 질량과 관계없어요.</p></details>
+   <details class="mi"><summary><span>미션 4</span> 속력-시간 그래프는 어떤 모양일까요?</summary><p>원점을 지나는 기울어진 직선이에요. 속력이 시간에 비례해서 일정하게 증가한다는 뜻이에요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ② 진공 속 낙하 -->
+<section class="panel" id="p1">
+ <div class="grid">
+  <div class="card"><div class="ch"><span class="badge">실험 ②</span>지구와 우주에서 깃털과 쇠구슬을 떨어뜨리기</div><canvas id="c1"></canvas></div>
+  <div class="card">
+   <div class="btns"><button class="pill main" id="go1">▶ 동시에 떨어뜨리기</button><button class="pill" id="rs1">↺ 처음으로</button></div>
+   <div class="ch" style="font-size:17px;margin-bottom:6px">공기가 있는 관</div>
+   <div class="res"><div>깃털<b id="a0">-</b></div><div>쇠구슬<b id="a1">-</b></div></div>
+   <div class="ch" style="font-size:17px;margin-bottom:6px">공기를 뺀 관 (진공)</div>
+   <div class="res"><div>깃털<b id="a2">-</b></div><div>쇠구슬<b id="a3">-</b></div></div>
+   <div class="ch" style="font-size:17px;margin-bottom:6px">우주 (달 표면)</div>
+   <div class="res"><div>깃털<b id="a4">-</b></div><div>쇠구슬<b id="a5">-</b></div></div>
+   <div class="fm">공기 저항이 없으면 모든 물체는 질량과 관계없이 1초마다 속력이 9.8 m/s씩 증가해요.</div>
+   <div class="msg" id="msg1">화면은 실제보다 느리게 보여 줘요.</div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 공기가 있는 관에서 먼저 바닥에 닿는 것은?</summary><p>쇠구슬이에요. 깃털은 공기 저항을 크게 받아 천천히 떨어져요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 진공관에서는 어떻게 될까요?</summary><p>깃털과 쇠구슬이 나란히 떨어져 동시에 바닥에 닿아요. 공기 저항이 없으면 질량과 관계없이 같은 운동을 해요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 우주(달 표면)에서는 어떻게 떨어질까요?</summary><p>달에는 공기가 없어 깃털과 쇠구슬이 동시에 떨어져요. 다만 달의 중력은 지구의 약 ⅙이라 지구의 진공관보다 천천히 떨어져요. 실제로 아폴로 15호 우주 비행사가 달에서 망치와 깃털을 떨어뜨려 확인했어요.</p></details>
+  </div>
+  <div class="card"><div class="ch"><span class="badge">정리</span>자유 낙하 운동</div>
+   <p style="margin:0 0 6px">● 정지해 있던 물체가 <b style="color:var(--theme)">중력만 받아</b> 떨어지는 운동</p>
+   <p style="margin:0 0 6px">● 운동 방향과 같은 방향(연직 아래)으로 중력이 계속 작용해 속력이 일정하게 증가</p>
+   <p style="margin:0">● 1초마다 속력이 <b style="color:var(--theme)">9.8 m/s</b>씩 증가 (질량과 관계없음)</p>
+  </div>
+ </div>
+</section>
+
+<!-- ③ 확인 퀴즈 -->
+<section class="panel" id="p2">
+ <div class="card score"><div class="ch" style="margin:0"><span class="badge">확인 퀴즈</span>맞힌 문제 <b id="sc" style="color:var(--theme)">0</b> / <span id="sn"></span></div><button class="pill" id="qr">↺ 새 문제 풀기</button></div>
+ <div id="quiz"></div>
+</section>
+</div>
+
+<script>
+{
+const g=9.8,W=720;
+const $=id=>document.getElementById(id);
+const f1=n=>(Math.round(n*10)/10).toFixed(1),f2=n=>n.toFixed(2);
+function cv(id,w,h){const c=$(id),d=Math.min(window.devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+function face(x,cx,cy,s){x.fillStyle='#33403f';[-1,1].forEach(k=>{x.beginPath();x.arc(cx+k*s*.35,cy,s*.09,0,7);x.fill()});
+ x.strokeStyle='#33403f';x.lineWidth=Math.max(1.5,s*.07);x.beginPath();x.arc(cx,cy+s*.08,s*.2,.2*Math.PI,.8*Math.PI);x.stroke();
+ x.fillStyle='rgba(240,130,130,.45)';[-1,1].forEach(k=>{x.beginPath();x.arc(cx+k*s*.62,cy+s*.2,s*.13,0,7);x.fill()})}
+
+/* ---------- ① 다중 섬광 사진 ---------- */
+const H0=560,x0=cv('c0',W,H0),TOP=40,PX=96,BX=400,DT=0.1;
+const GW=360,GH=230,xg=cv('g0',GW,GH);
+const s={m:1,h:5,t:0,run:false,done:false,slow:false,shots:[]};
+const rad=()=>12+s.m*3;
+function reset(){s.m=+$('m').value;s.h=+$('h').value;$('mv').textContent=s.m;$('hv').textContent=s.h;
+ Object.assign(s,{t:0,run:false,done:false,shots:[]});$('t0').innerHTML='';$('msg').textContent='';$('go').disabled=false;
+ $('calc').textContent=`9.8 × ${s.m} = ${f1(g*s.m)} N`}
+function shot(k){const t=k*DT,v=g*t,d=.5*g*t*t,pd=k?.5*g*(t-DT)*(t-DT):0;s.shots.push([t,d,v]);
+ $('t0').insertAdjacentHTML('beforeend',`<tr><td>${f1(t)} s</td><td>${f2(v)} m/s</td><td>${k?'+'+f2(g*DT)+' m/s':'-'}</td><td>${k?f1((d-pd)*100)+' cm':'-'}</td></tr>`)}
+function ball(x,cx,cy,r,a){x.globalAlpha=a;x.fillStyle='#E9C46A';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+ x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(cx-r*.35,cy-r*.4,r*.25,0,7);x.fill();if(a>.9)face(x,cx,cy,r*.8);x.globalAlpha=1}
+function draw0(){const x=x0,G=TOP+s.h*PX+rad();x.clearRect(0,0,W,H0);
+ // 어두운 배경(섬광 사진 느낌)
+ x.fillStyle='#F5F9F7';x.fillRect(0,0,W,H0);
+ [[90,120,1],[620,210,.8],[110,330,.7],[640,420,.9]].forEach(([cx,cy,k])=>{x.fillStyle='rgba(255,255,255,.95)';[[0,0,22],[22,-8,26],[46,0,20]].forEach(([dx,dy,r])=>{x.beginPath();x.arc(cx+dx*k,cy+dy*k,r*k,0,7);x.fill()});x.strokeStyle='#DCE8E4';x.lineWidth=1.5;x.beginPath();x.moveTo(cx-20*k,cy+20*k);x.lineTo(cx+66*k,cy+20*k);x.stroke()});
+ x.fillStyle='#EADFC8';x.fillRect(0,G,W,H0-G);x.fillStyle='#9CC5A1';x.fillRect(0,G-4,W,8);
+ // 자
+ x.fillStyle='#F4EAD3';x.fillRect(220,TOP-14,46,s.h*PX+14);
+ x.strokeStyle='#7A6A4A';x.lineWidth=1.5;x.fillStyle='#5B4E36';x.font='13px IsYun, sans-serif';x.textAlign='left';x.textBaseline='middle';
+ for(let i=0;i<=s.h*10;i++){const y=TOP+i*PX/10;x.beginPath();x.moveTo(266,y);x.lineTo(266-(i%10?8:16),y);x.stroke();if(i%10===0)x.fillText(i/10+'m',224,y)}
+ // 글자
+ x.fillStyle='#5E706D';x.font='15px IsYun, sans-serif';x.textAlign='left';x.fillText('공이 떨어진 거리',30,TOP-14);
+ x.fillText('섬광 간격 0.1 s',540,TOP-14);
+ // 섬광 사진
+ const r=rad();
+ s.shots.forEach(([t,d],i)=>{const y=TOP+d*PX;ball(x,BX,y,r,.45);
+  x.strokeStyle='rgba(201,162,75,.5)';x.setLineDash([3,4]);x.beginPath();x.moveTo(BX+r+4,y);x.lineTo(520,y);x.stroke();x.setLineDash([]);
+  x.fillStyle='#A98530';x.font='13px IsYun, sans-serif';x.fillText(f1(t)+' s',528,y)});
+ // 현재 공
+ const d=Math.min(s.h,.5*g*s.t*s.t);ball(x,BX,TOP+d*PX,r,1);
+ const v=s.done?Math.sqrt(2*g*s.h):g*s.t;
+ $('rt').textContent=f2(s.done?Math.sqrt(2*s.h/g):s.t)+' s';$('rd').textContent=f2(d)+' m';$('rv').textContent=f1(v)+' m/s';
+ drawG()}
+function drawG(){const x=xg,L=46,B=GH-34,R=GW-14,T=14,tm=1.1,vm=11;x.clearRect(0,0,GW,GH);
+ x.strokeStyle='#E3ECE9';x.lineWidth=1;x.fillStyle='#5E706D';x.font='12px IsYun, sans-serif';
+ for(let v=0;v<=10;v+=2){const y=B-(B-T)*v/vm;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.textAlign='right';x.textBaseline='middle';x.fillText(v,L-6,y)}
+ for(let t=0;t<=1;t+=.2){const xx=L+(R-L)*t/tm;x.textAlign='center';x.textBaseline='top';x.fillText(f1(t),xx,B+5)}
+ x.strokeStyle='#5E706D';x.lineWidth=2;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+ x.textAlign='left';x.textBaseline='top';x.fillText('속력(m/s)',L+4,T-2);x.textAlign='right';x.textBaseline='bottom';x.fillText('시간(s)',R,B-4);
+ const P=(t,v)=>[L+(R-L)*t/tm,B-(B-T)*v/vm];
+ if(s.shots.length>1){const a=P(0,0),b=P(s.shots[s.shots.length-1][0],s.shots[s.shots.length-1][2]);x.strokeStyle='rgba(226,125,96,.5)';x.setLineDash([5,4]);x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();x.setLineDash([])}
+ x.fillStyle='#E27D60';s.shots.forEach(([t,,v])=>{const [px,py]=P(t,v);x.beginPath();x.arc(px,py,4.5,0,7);x.fill()})}
+function up0(dt){if(!s.run)return;s.t+=dt*(s.slow?.25:.5);
+ while(s.shots.length*DT<=s.t&&.5*g*(s.shots.length*DT)**2<=s.h)shot(s.shots.length);
+ if(.5*g*s.t*s.t>=s.h){s.run=false;s.done=true;const T=Math.sqrt(2*s.h/g);
+  $('msg').textContent=`${f2(T)}초 만에 바닥에 닿았어요! 이때 속력은 약 ${f1(g*T)} m/s예요.`}}
+$('go').onclick=()=>{if(s.done||s.t>0)reset();s.run=true;shot(0);$('go').disabled=true};
+$('rs').onclick=reset;$('slow').onclick=()=>{s.slow=!s.slow;$('slow').classList.toggle('sel',s.slow)};
+['m','h'].forEach(i=>$(i).oninput=reset);
+
+/* ---------- ② 진공 속 낙하 ---------- */
+const H1=480,x1=cv('c1',W,H1),TT=70,TB=430,L1=1.2,PP=(TB-TT-40)/L1;
+const tubes=[{cx:125,air:true,g:9.8},{cx:360,air:false,g:9.8},{cx:595,air:false,moon:true,g:1.6}];
+const o1={run:false,t:0,obj:[]};
+function reset1(){o1.run=false;o1.t=0;o1.obj=[];tubes.forEach((tb,i)=>{o1.obj.push({ti:i,k:'f',d:0,v:0,end:null},{ti:i,k:'b',d:0,v:0,end:null})});
+ ['a0','a1','a2','a3','a4','a5'].forEach(i=>$(i).textContent='-');$('go1').disabled=false;$('msg1').textContent='화면은 실제보다 느리게 보여 줘요.'}
+function feather(x,cx,cy,sw){x.save();x.translate(cx,cy);x.rotate(sw);x.fillStyle='#FFFFFF';x.strokeStyle='#C9B98F';x.lineWidth=1.5;
+ x.beginPath();x.ellipse(0,0,10,24,0,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(0,-24);x.lineTo(0,30);x.stroke();
+ for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(0,i*6);x.lineTo(-8,i*6-5);x.moveTo(0,i*6);x.lineTo(8,i*6-5);x.stroke()}x.fillStyle='#fff';x.beginPath();x.ellipse(0,-6,8,9,0,0,7);x.fill();face(x,0,-7,10);x.restore()}
+function draw1(){const x=x1;x.clearRect(0,0,W,H1);
+ x.fillStyle='#EADFC8';x.fillRect(0,TB+12,W,H1);
+ tubes.forEach((tb,i)=>{const l=tb.cx-72;
+  if(tb.moon){x.fillStyle='#2E3B52';x.beginPath();x.roundRect(l,TT-20,144,TB-TT+32,22);x.fill();
+   x.fillStyle='#fff';for(let j=0;j<26;j++){x.globalAlpha=.4+(j%3)*.2;x.beginPath();x.arc(l+10+(j*47)%124,TT-10+(j*71)%(TB-TT-30),1.6,0,7);x.fill()}x.globalAlpha=1;
+   x.fillStyle='#C9CCD3';x.beginPath();x.roundRect(l,TB-6,144,18,[0,0,22,22]);x.fill();x.fillStyle='#AEB3BC';[[30,TB+2,8],[90,TB+4,6],[118,TB,4]].forEach(([dx,y,r])=>{x.beginPath();x.ellipse(l+dx,y,r,r*.4,0,0,7);x.fill()});
+   x.fillStyle='#F2E6B8';x.beginPath();x.arc(l+118,TT+8,10,0,7);x.fill();
+   x.fillStyle='#A98530';x.font='18px IsYun, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('우주 (달 표면)',tb.cx,TT-50);
+   x.fillStyle='#5E706D';x.font='13px IsYun, sans-serif';x.fillText('공기 없음 · 중력은 지구의 약 ⅙',tb.cx,TB+36);return}
+  // 관
+  x.fillStyle=tb.air?'#E3EFEB':'#FFFFFF';x.strokeStyle='#8FA7A2';x.lineWidth=3;
+  x.beginPath();x.roundRect(l,TT-20,144,TB-TT+32,22);x.fill();x.stroke();
+  if(tb.air){x.fillStyle='rgba(47,111,104,.25)';for(let j=0;j<40;j++){x.beginPath();x.arc(l+12+(j*53)%120,TT+(j*89)%(TB-TT),2.2,0,7);x.fill()}}
+  x.fillStyle='#8FA7A2';x.fillRect(l+42,TT-34,60,14);
+  x.fillStyle=tb.air?'#2F6F68':'#A98530';x.font='18px IsYun, sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillText(tb.air?'공기 있음':'진공관',tb.cx,TT-50);
+  if(!tb.air){x.fillStyle='#5E706D';x.font='13px IsYun, sans-serif';x.fillText('공기를 뺐어요',tb.cx,TB+36)}
+  else{x.fillStyle='#5E706D';x.font='13px IsYun, sans-serif';x.fillText('공기 알갱이가 가득해요',tb.cx,TB+36)}
+ });
+ o1.obj.forEach(o=>{const tb=tubes[o.ti],y=TT+20+o.d*PP;
+  if(o.k==='f'){const sw=tb.air&&o.d>0?Math.sin(o1.t*6+o.ti)*.5:0;feather(x,tb.cx-32+(tb.air?Math.sin(o1.t*4)*14*Math.min(1,o.d*4):0),y,sw)}
+  else{x.fillStyle='#8FA3B3';x.beginPath();x.arc(tb.cx+32,y,15,0,7);x.fill();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.arc(tb.cx+27,y-5,4,0,7);x.fill();face(x,tb.cx+32,y+1,12)}
+ })}
+function up1(dt){if(!o1.run)return;const st=dt*.3;o1.t+=st;let all=true;
+ o1.obj.forEach((o,i)=>{if(o.end!==null)return;all=false;const air=tubes[o.ti].air,G=tubes[o.ti].g,vt=o.k==='f'?.7:60;
+  const a=air?G*(1-(o.v/vt)**2):G;o.v+=a*st;o.d+=o.v*st;
+  if(o.d>=L1){o.d=L1;o.end=o1.t;$('a'+(o.ti*2+(o.k==='b'?1:0))).textContent=f2(o1.t)+' s'}});
+ if(all){o1.run=false;$('msg1').textContent='진공관과 달 표면에서는 깃털과 쇠구슬이 동시에 바닥에 닿았어요! 달에서는 중력이 약해 더 천천히 떨어져요.'}}
+$('go1').onclick=()=>{reset1();o1.run=true;$('go1').disabled=true};$('rs1').onclick=reset1;
+
+/* ---------- ③ 확인 퀴즈 ---------- */
+const Q=[
+ ['자유 낙하 운동에 대한 설명으로 옳은 것은?',['속력이 일정한 운동이다','중력만 받아 떨어지는 운동이다','질량이 클수록 빨리 떨어진다','운동 방향과 반대로 힘이 작용한다'],1,'자유 낙하 운동은 정지해 있던 물체가 공기 저항 없이 중력만 받아 떨어지는 운동이에요.'],
+ ['자유 낙하 하는 물체의 속력은 1초마다 얼마씩 증가할까요?',['0.98 m/s','4.9 m/s','9.8 m/s','19.6 m/s'],2,'자유 낙하 하는 물체는 1초마다 속력이 9.8 m/s씩 증가해요.'],
+ ['정지해 있던 공이 자유 낙하 할 때, 2초 후의 속력은?',['4.9 m/s','9.8 m/s','19.6 m/s','39.2 m/s'],2,'1초마다 9.8 m/s씩 증가하므로 9.8 × 2 = 19.6 m/s예요.'],
+ ['정지해 있던 물체가 자유 낙하 할 때, 3초 후의 속력은?',['9.8 m/s','19.6 m/s','29.4 m/s','39.2 m/s'],2,'9.8 × 3 = 29.4 m/s예요.'],
+ ['자유 낙하 하는 공을 일정한 시간 간격으로 찍은 다중 섬광 사진에서 공 사이의 간격은?',['점점 좁아진다','일정하다','점점 넓어진다','넓어졌다 좁아진다'],2,'속력이 점점 빨라져 같은 시간 동안 이동한 거리가 늘어나므로 간격이 점점 넓어져요.'],
+ ['공기 저항이 없을 때 1 kg 공과 5 kg 공을 같은 높이에서 동시에 떨어뜨리면?',['1 kg 공이 먼저 닿는다','5 kg 공이 먼저 닿는다','동시에 닿는다','5 kg 공이 5배 빨리 닿는다'],2,'공기 저항이 없으면 질량과 관계없이 속력 변화가 같아서 동시에 바닥에 닿아요.'],
+ ['진공관 속에서 깃털과 쇠구슬을 동시에 떨어뜨렸을 때 결과는?',['쇠구슬이 먼저 닿는다','깃털이 먼저 닿는다','동시에 닿는다','깃털은 떠 있다'],2,'진공에서는 공기 저항이 없어서 깃털과 쇠구슬이 동시에 떨어져요.'],
+ ['공기 중에서 깃털이 쇠구슬보다 천천히 떨어지는 까닭은?',['깃털에는 중력이 작용하지 않아서','깃털이 받는 공기 저항이 커서','깃털의 질량이 커서','쇠구슬이 자석이라서'],1,'깃털은 무게에 비해 공기 저항을 크게 받아 천천히 떨어져요.'],
+ ['자유 낙하 하는 물체의 속력-시간 그래프 모양은?',['시간축과 나란한 직선','원점을 지나는 기울어진 직선','점점 내려가는 직선','곡선으로 줄어드는 모양'],1,'속력이 시간에 비례해 일정하게 증가하므로 원점을 지나는 기울어진 직선이에요.'],
+ ['질량 2 kg인 물체에 작용하는 중력의 크기는?',['2 N','9.8 N','19.6 N','39.2 N'],2,'중력의 크기 = 9.8 × 질량 = 9.8 × 2 = 19.6 N이에요.'],
+ ['자유 낙하 하는 물체에 작용하는 중력의 방향은?',['연직 위 방향','연직 아래 방향','수평 방향','방향이 계속 바뀐다'],1,'중력은 지구 중심 방향, 즉 연직 아래 방향으로 작용해 운동 방향과 같아요.'],
+ ['물체의 질량이 2배가 될 때 자유 낙하 운동에 대한 설명으로 옳은 것은?',['중력도 속력 변화도 2배','중력은 2배, 속력 변화는 같다','중력은 같고 속력 변화는 2배','둘 다 변하지 않는다'],1,'중력의 크기는 질량에 비례해 2배가 되지만, 1초마다 9.8 m/s씩 빨라지는 것은 같아요.'],
+ ['자유 낙하 하는 물체를 0.1초 간격으로 관찰할 때, 0.1초마다 속력은 얼마씩 증가할까요?',['0.098 m/s','0.98 m/s','9.8 m/s','98 m/s'],1,'1초에 9.8 m/s씩 증가하므로 0.1초에는 0.98 m/s씩 증가해요.'],
+ ['정지해 있던 물체가 자유 낙하 할 때, 1.5초 후의 속력은?',['9.8 m/s','14.7 m/s','19.6 m/s','4.9 m/s'],1,'9.8 × 1.5 = 14.7 m/s예요.'],
+ ['자유 낙하 하는 물체의 속력이 29.4 m/s가 되는 것은 떨어지기 시작한 지 몇 초 후일까요?',['1초','2초','3초','4초'],2,'29.4 ÷ 9.8 = 3초예요.'],
+ ['공기가 없는 달 표면에서 망치와 깃털을 같은 높이에서 동시에 떨어뜨리면?',['망치가 먼저 닿는다','깃털이 먼저 닿는다','동시에 닿는다','둘 다 떠 있다'],2,'달에는 공기가 없어서 공기 저항이 없으므로 망치와 깃털이 동시에 바닥에 닿아요.'],
+ ['자유 낙하 하는 물체의 속력이 점점 빨라지는 까닭은?',['공기 저항이 커져서','운동 방향으로 중력이 계속 작용해서','물체의 질량이 커져서','관성이 없어져서'],1,'운동 방향과 같은 방향으로 중력이 계속 작용하기 때문에 속력이 일정하게 증가해요.']
+];
+const QN=8;let sc=0;$('sn').textContent=QN;
+function renderQ(){sc=0;$('sc').textContent=0;const pick=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,QN);$('quiz').innerHTML=pick.map((i,n)=>[Q[i],i,n]).map(([q,i,n])=>`<div class="card q" data-i="${i}"><div class="qh"><span class="badge">Q${n+1}</span><span>${q[0]}</span></div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div><div class="exp" hidden></div></div>`).join('')}
+$('quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;c.dataset.done=1;
+ const q=Q[+c.dataset.i],j=+b.dataset.j,ok=j===q[2];c.querySelectorAll('.opt').forEach((o,k)=>{if(k===q[2])o.classList.add('right')});if(!ok)b.classList.add('wrong');
+ const ex=c.querySelector('.exp');ex.hidden=false;ex.textContent=(ok?'정답이에요! ':'아쉬워요. ')+q[3];if(ok)$('sc').textContent=++sc};
+$('qr').onclick=renderQ;
+
+/* ---------- 탭 & 루프 ---------- */
+let cur=0;document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{cur=+t.dataset.t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i===cur))});
+reset();reset1();renderQ();
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(cur===0){up0(dt);draw0()}else if(cur===1){up1(dt);draw1()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+<a href="../#physics" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--qslide--><script src="../qslide.js"></script><!--/qslide-->
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>
