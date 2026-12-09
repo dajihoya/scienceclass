@@ -691,6 +691,24 @@ requestAnimationFrame(loop);
 </script>
 <a href="../#earth-science" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'NanumSquareRound',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
 <!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--hsx--><script>
+/* 고등학교 탭 내용 (../hs.js가 lv=hs일 때만 보여 줌) */
+(function(){var KD=['ㄱ','ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'];
+window.HSX={sub:'행성우주과학 · 태양과 별의 관측',n:5,
+intro:'고등학교에서는 <b>연주 시차</b>로 가까운 별의 거리를 구하고(거리(pc) = 1 ÷ 연주 시차(″)), 겉보기 등급과 절대 등급의 차이인 <b>거리 지수(m − M = 5 log d − 5)</b>로 먼 별의 거리를 비교해요. 별의 시차와 밝기를 이용한 여러 거리 측정 방법을 비교·평가해요.',
+tools:[{h:'연주 시차와 등급으로 거리 구하기',
+calc:[{k:'p',l:'연주 시차',min:1,max:100,v:10,f:function(x){return (x/100).toFixed(2)+'″';}},{k:'m',l:'겉보기 등급',min:-2,max:15,step:0.5,v:2,f:function(x){return x+'등급';}}],
+out:function(v){var p=v.p/100,d=1/p,M=v.m+5-5*Math.log10(d);
+return '거리 = 1 ÷ '+p.toFixed(2)+'″ = <b>'+d.toFixed(1)+' pc</b> (약 '+(d*3.26).toFixed(1)+' 광년)<br>절대 등급 M = m + 5 − 5 log d = <b>'+M.toFixed(1)+'등급</b><br>거리 지수 m − M = <b>'+(v.m-M).toFixed(1)+'</b> '+(d>10.05?'(10 pc보다 멀어서 양수)':d<9.95?'(10 pc보다 가까워서 음수)':'(10 pc라서 0)');}}],
+bank:[
+{q:'연주 시차가 0.1″인 별에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['별까지의 거리는 10 pc이다.','절대 등급과 겉보기 등급이 같다.','연주 시차가 0.2″인 별보다 가까이 있다.'],a:2,e:'1 ÷ 0.1 = 10 pc이므로 m = M이에요. 연주 시차가 클수록 가까우므로 0.2″인 별이 더 가까워요.'},
+{q:'연주 시차가 0.05″인 별까지의 거리는?',o:['5 pc','10 pc','20 pc','50 pc','200 pc'],fix:1,a:2,e:'1 ÷ 0.05 = 20 pc예요.'},
+{q:'표는 별 A~C의 겉보기 등급과 절대 등급이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',f:'<table><tr><th>별</th><th>겉보기 등급</th><th>절대 등급</th></tr><tr><td>A</td><td>2</td><td>2</td></tr><tr><td>B</td><td>5</td><td>0</td></tr><tr><td>C</td><td>−1</td><td>4</td></tr></table>',b:['맨눈으로 볼 때 가장 밝게 보이는 별은 C이다.','실제로 가장 밝은 별은 B이다.','가장 멀리 있는 별은 B이다.'],a:4,e:'겉보기 등급이 가장 작은 C가 가장 밝게 보이고, 절대 등급이 가장 작은 B가 실제로 가장 밝아요. m − M이 A 0(10 pc), B 5(100 pc), C −5(1 pc)이므로 B가 가장 멀어요.'},
+{q:'겉보기 등급이 3등급이고 절대 등급이 −2등급인 별까지의 거리는?',o:['10 pc','50 pc','100 pc','1000 pc'],fix:1,a:2,e:'m − M = 5이면 5 log d − 5 = 5에서 d = 100 pc예요.'},
+{q:'연주 시차에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['지구가 태양 둘레를 공전하기 때문에 나타난다.','가까운 별일수록 연주 시차가 크다.','연주 시차로 모든 별의 거리를 정확하게 측정할 수 있다.'],a:2,e:'너무 먼 별은 연주 시차가 매우 작아 측정하기 어려워요. 그래서 먼 별은 밝기 등 다른 방법을 써요.'},
+{q:'1등급인 별은 6등급인 별보다 약 몇 배 밝은가?',o:['2.5배','5배','6배','100배'],fix:1,a:3,e:'5등급 차이는 약 100배의 밝기 차이예요.'}]};
+})();
+</script><script src="../hs.js"></script><!--/hsx-->
 <!--qslide--><script src="../qslide.js"></script><!--/qslide-->
 <!--wm-->
 <!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->

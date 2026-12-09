@@ -18,13 +18,22 @@ var css='.hsx{font-family:inherit;display:flex;flex-direction:column;gap:16px;ma
 '.hsx-q .op.ok{border-color:#2E9E6A;background:#E7F6EE}.hsx-q .op.no{border-color:#D9534F;background:#FBEAEA}'+
 '.hsx-q .ex{display:none;margin-top:8px;font-size:16px;line-height:1.6;background:#F7F4EA;border-radius:12px;padding:10px 12px;word-break:keep-all}'+
 '.hsx-q.done .ex{display:block}'+
+'.hsx-q .bx{border:1.5px solid rgba(40,40,70,.35);padding:10px 14px 8px;margin:4px 0 10px;font-size:17px;line-height:1.75;position:relative;word-break:keep-all}.hsx-q .bxt{text-align:center;font-size:15px;margin-bottom:2px}'+
+'.hsx-q table{border-collapse:collapse;margin:4px 0 10px;font-size:16px}.hsx-q td,.hsx-q th{border:1.5px solid rgba(40,40,70,.25);padding:6px 12px;text-align:center}.hsx-q th{background:#F7F4EA}'+
+'.hsx-calc .ro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.hsx-calc .ro b.l{min-width:110px}.hsx-calc input[type=range]{flex:1;min-width:150px}.hsx-calc .v{min-width:90px;font-weight:700}.hsx-calc .out{margin-top:10px;font-size:17px;line-height:1.85;background:#F7F4EA;border-radius:14px;padding:12px 14px;word-break:keep-all}'+
 '.hsx-hide{display:none!important}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function build(acc){
   var sec=document.createElement('section');sec.className='hsx hsx-hide';sec.style.setProperty('--hsx-c',acc);
   var h='<div class="hsx-card"><h3><span class="hsx-b">고등학교</span>'+D.sub+'</h3><div class="hsx-intro">'+(D.intro||'')+'</div></div>';
-  (D.tools||[]).forEach(function(t,i){h+='<div class="hsx-card" data-t="'+i+'"><h3>'+t.h+'</h3>'+t.html+'</div>';});
+  (D.tools||[]).forEach(function(t,i){if(t.calc&&!t.html){t.html=(t.note?'<div style="font-size:16px;line-height:1.6">'+t.note+'</div>':'')+'<div class="hsx-calc">'+t.calc.map(function(c){
+      if(c.opts)return '<div class="ro"><b class="l">'+c.l+'</b>'+c.opts.map(function(o,j){return '<button type="button" class="hsx-pill'+(j==(c.v||0)?' on':'')+'" data-k="'+c.k+'" data-v="'+j+'">'+o+'</button>';}).join('')+'</div>';
+      return '<div class="ro"><b class="l">'+c.l+'</b><input type="range" data-k="'+c.k+'" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.v+'"><span class="v" data-v="'+c.k+'"></span></div>';}).join('')+'<div class="out"></div></div>';
+     var f=t.out;t.init=function(el){function val(){var o={};t.calc.forEach(function(c){if(c.opts){var b=el.querySelector('.hsx-pill.on[data-k="'+c.k+'"]');o[c.k]=b?+b.dataset.v:0;}else{o[c.k]=+el.querySelector('input[data-k="'+c.k+'"]').value;var s=el.querySelector('[data-v="'+c.k+'"]');if(s)s.textContent=(c.f?c.f(o[c.k]):o[c.k])+(c.u?' '+c.u:'');}});return o;}
+      function draw(){el.querySelector('.out').innerHTML=f(val());}
+      el.addEventListener('input',draw);el.addEventListener('click',function(e){var b=e.target.closest('.hsx-pill[data-k]');if(!b)return;el.querySelectorAll('.hsx-pill[data-k="'+b.dataset.k+'"]').forEach(function(x){x.classList.toggle('on',x==b);});draw();});draw();};}
+    h+='<div class="hsx-card" data-t="'+i+'"><h3>'+t.h+'</h3>'+t.html+'</div>';});
   h+='<div class="hsx-card"><div class="hsx-qh"><h3 style="margin:0">고등 확인 퀴즈 <span class="hsx-sc" style="font-size:17px;font-weight:400"></span></h3><button type="button" class="hsx-pill hsx-new">↺ 새 문제 뽑기</button></div><div class="hsx-quiz" id="hsx-quiz"></div></div>';
   sec.innerHTML=h;
   (D.tools||[]).forEach(function(t,i){if(t.init)t.init(sec.querySelector('[data-t="'+i+'"]'));});
@@ -34,8 +43,10 @@ function build(acc){
     box.innerHTML='';
     list.forEach(function(q,k){
       var c=document.createElement('div');c.className='hsx-q';
-      var ord=shuffle(q.o.map(function(x,i){return i;}));
-      c.innerHTML='<div class="qt"><b>'+(k+1)+'.</b> '+q.q+'</div>'+ord.map(function(i){return '<button type="button" class="op" data-i="'+i+'">'+q.o[i]+'</button>';}).join('')+'<div class="ex">'+q.e+'</div>';
+      if(q.b&&!q.o)q.o=['ㄱ','ㄷ','ㄱ, ㄴ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'];
+      var ord=q.b||q.fix?q.o.map(function(x,i){return i;}):shuffle(q.o.map(function(x,i){return i;}));
+      var bx=q.b?'<div class="bx"><div class="bxt">&lt;보 기&gt;</div>'+q.b.map(function(t,i){return '<div>'+'ㄱㄴㄷㄹ'[i]+'. '+t+'</div>';}).join('')+'</div>':'';
+      c.innerHTML='<div class="qt"><b>'+(k+1)+'.</b> '+q.q+'</div>'+(q.f||'')+bx+ord.map(function(i,j){return '<button type="button" class="op" data-i="'+i+'">'+'①②③④⑤⑥'[j]+' '+q.o[i]+'</button>';}).join('')+'<div class="ex">'+q.e+'</div>';
       c.addEventListener('click',function(ev){var b=ev.target.closest('.op');if(!b||c.classList.contains('done'))return;
         var ok=+b.dataset.i===q.a;b.classList.add(ok?'ok':'no');
         if(!ok)c.querySelector('.op[data-i="'+q.a+'"]').classList.add('ok');
@@ -48,11 +59,12 @@ function build(acc){
   return sec;
 }
 function init(){
-  var bar=document.querySelector('.tbx'),R=bar&&bar.querySelector('.tbx-r');if(!R)return false;
-  var acc=getComputedStyle(bar).getPropertyValue('--tbx-c')||'#2E3445';
-  var sec=build(acc.trim()),L=bar.querySelector('.tbx-l'),hid=[],on=false;
+  var bar=document.querySelector('.tbx'),R=bar&&bar.querySelector('.tbx-r');
+  var L0=null;if(!R){R=document.querySelector('.qb-tabs,.maintabs');if(!R)return false;bar=R.closest('.toprow')||R;if(bar!==R)L0=bar.querySelector('.tabs');}
+  var acc=(getComputedStyle(bar).getPropertyValue('--tbx-c')||'').trim()||(function(){var h=document.querySelector('h1'),c=h&&getComputedStyle(h).color,m=c&&c.match(/\d+/g);return m&&Math.max(+m[0],+m[1],+m[2])<170?c:'#2E3445';})();
+  var sec=build(acc),L=bar.querySelector('.tbx-l')||L0,hid=[],on=false;
   bar.parentNode.insertBefore(sec,bar.nextSibling);
-  var hb=document.createElement('button');hb.type='button';hb.textContent='③ 고등학교';R.appendChild(hb);
+  var hb=document.createElement('button');hb.type='button';hb.className=(R.querySelector('button')||{}).className||'';hb.classList.remove('on');hb.textContent='③ 고등학교';R.appendChild(hb);
   var others=[].slice.call(R.querySelectorAll('button')).filter(function(b){return b!==hb;});
   function set(v){
     if(v===on)return;on=v;

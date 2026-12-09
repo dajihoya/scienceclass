@@ -301,6 +301,26 @@ requestAnimationFrame(loop);
 </script>
 <a href="../#physics" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
 <!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--hsx--><script>
+/* 고등학교 탭 내용 (../hs.js가 lv=hs일 때만 보여 줌) */
+(function(){var KD=['ㄱ','ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'];
+window.HSX={sub:'물리학 · 힘과 에너지',n:5,
+intro:'고등학교 물리학에서는 <b>일과 운동 에너지</b>의 관계(일·운동 에너지 정리)를 배우고, 마찰이나 공기 저항이 없으면 <b>역학적 에너지(운동 에너지 + 위치 에너지)가 보존</b>된다는 것을 이용해 속력과 높이를 구해요. 마찰이 있으면 줄어든 역학적 에너지만큼 열에너지가 생겨요.',
+tools:[{h:'자유 낙하하는 물체의 에너지',note:'공기 저항은 무시하고 중력 가속도는 10 m/s²로 해요. 물체를 처음 높이에서 가만히 놓았어요.',
+calc:[{k:'m',l:'질량',min:1,max:5,v:2,u:'kg'},{k:'h',l:'처음 높이',min:1,max:20,v:20,u:'m'},{k:'y',l:'지금 높이',min:0,max:20,v:10,u:'m'}],
+out:function(v){var y=Math.min(v.y,v.h),Ep=v.m*10*y,Ek=v.m*10*(v.h-y),sp=Math.sqrt(20*(v.h-y));var w=Ep+Ek||1;
+return (v.y>v.h?'<small>지금 높이는 처음 높이보다 높을 수 없어서 '+v.h+' m로 계산했어요.</small><br>':'')+'위치 에너지 E<sub>p</sub> = mgh = <b>'+Ep+' J</b><br>운동 에너지 E<sub>k</sub> = <b>'+Ek+' J</b> · 속력 v = <b>'+sp.toFixed(1)+' m/s</b><br>역학적 에너지 = <b>'+(Ep+Ek)+' J</b> (항상 일정)'+
+'<div style="display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:6px"><div style="width:'+(Ep/w*100)+'%;background:#C9A24A"></div><div style="width:'+(Ek/w*100)+'%;background:var(--hsx-c)"></div></div><small>금색: 위치 에너지 · 진한 색: 운동 에너지</small>';}}],
+bank:[
+{q:'높이 20 m에서 질량 2 kg인 물체를 가만히 놓았다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (공기 저항은 무시하고, 중력 가속도는 10 m/s²이다.)',b:['높이 10 m인 지점에서 운동 에너지는 200 J이다.','지면에 도달하는 순간의 속력은 20 m/s이다.','떨어지는 동안 역학적 에너지는 감소한다.'],a:2,e:'10 m 내려오면 감소한 위치 에너지 2×10×10 = 200 J이 운동 에너지가 돼요. ½·2·v² = 400 J에서 v = 20 m/s이고, 역학적 에너지는 보존돼요.'},
+{q:'마찰이 없는 곡면의 높이 5 m인 지점에서 물체를 가만히 놓았다. 물체가 높이 1.8 m인 지점을 지날 때의 속력은? (중력 가속도는 10 m/s²이다.)',o:['4 m/s','6 m/s','8 m/s','10 m/s','12 m/s'],fix:1,a:2,e:'½v² = g × (5 − 1.8) = 32에서 v = 8 m/s예요.'},
+{q:'연직 위로 던져 올린 공이 최고점에 있는 순간에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (공기 저항은 무시한다.)',b:['공의 속력은 0이다.','공의 가속도는 0이다.','공의 중력 퍼텐셜 에너지는 최대이다.'],o:KD,a:2,e:'최고점에서도 중력이 작용하므로 가속도는 g(아래 방향)예요.'},
+{q:'마찰이 없는 수평면에 정지해 있던 질량 2 kg인 물체에 수평 방향으로 9 N의 힘을 작용하여 4 m 이동시켰다. 이때 물체의 속력은?',o:['3 m/s','4 m/s','6 m/s','8 m/s','9 m/s'],fix:1,a:2,e:'힘이 한 일 9 × 4 = 36 J = ½ × 2 × v²에서 v = 6 m/s예요(일·운동 에너지 정리).'},
+{q:'물체가 마찰이 있는 빗면을 미끄러져 내려온다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['물체의 역학적 에너지는 보존된다.','감소한 역학적 에너지는 열에너지로 전환된다.','역학적 에너지와 열에너지의 합은 보존된다.'],a:3,e:'마찰이 있으면 역학적 에너지는 줄어들지만, 전체 에너지는 보존돼요.'},
+{q:'같은 높이에서 질량 1 kg인 A와 2 kg인 B를 동시에 가만히 놓았다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (공기 저항은 무시한다.)',b:['A와 B는 동시에 지면에 도달한다.','지면에 도달하는 순간 A와 B의 속력은 같다.','지면에 도달하는 순간 A와 B의 운동 에너지는 같다.'],a:2,e:'가속도가 g로 같아 시간과 속력은 같지만, 운동 에너지는 질량에 비례해서 B가 A의 2배예요.'},
+{q:'높이 h에서 가만히 놓은 물체의 운동 에너지와 중력 퍼텐셜 에너지가 같아지는 높이는? (지면을 기준으로 하고, 공기 저항은 무시한다.)',o:['h/4','h/3','h/2','2h/3','3h/4'],fix:1,a:2,e:'역학적 에너지 mgh가 둘로 똑같이 나뉘는 곳이므로 높이 h/2예요.'}]};
+})();
+</script><script src="../hs.js"></script><!--/hsx-->
 <!--qslide--><script src="../qslide.js"></script><!--/qslide-->
 <!--wm-->
 <!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->

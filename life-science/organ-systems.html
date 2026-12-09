@@ -1037,6 +1037,26 @@ loadAnatomy().then(()=>setTab('learn')).catch(e=>{panel.innerHTML='<p>3D 모형�
 <!--mfix--><style>@media(max-width:700px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}#tabs button{white-space:nowrap;font-size:14.5px;padding:8px 6px}.tools{left:10px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:13px;padding:5px 8px;white-space:nowrap}}</style><!--/mfix-->
 <a href="../#life-science" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'NanumSquareRound',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
 <!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--hsx--><script>
+/* 고등학교 탭 내용 (../hs.js가 lv=hs일 때만 보여 줌) */
+(function(){var KD=['ㄱ','ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'];
+window.HSX={sub:'생명과학 · 생명 시스템의 구성',n:5,
+intro:'고등학교 생명과학에서는 세포에서 일어나는 <b>세포 호흡</b>으로 영양소가 분해되어 <b>ATP</b>가 생성되고, 이 과정에 필요한 물질과 생긴 노폐물이 <b>소화계·순환계·호흡계·배설계</b>의 통합적 작용으로 공급되고 배출되는 과정을 다뤄요.',
+tools:[{h:'영양소가 분해될 때 생기는 노폐물',
+calc:[{k:'n',l:'분해되는 영양소',opts:['탄수화물','지방','단백질']}],
+out:function(v){var s='세포 호흡 결과 생기는 노폐물: <b>이산화 탄소(CO₂), 물(H₂O)'+(v.n==2?', 암모니아(NH₃)':'')+'</b><br>· CO₂ → 순환계로 운반 → <b>호흡계(폐)</b>에서 날숨으로 배출<br>· H₂O → <b>호흡계(날숨)</b>, <b>배설계(오줌)</b>로 배출';
+if(v.n==2)s+='<br>· NH₃ → <b>간</b>에서 독성이 약한 <b>요소</b>로 전환 → 순환계로 운반 → <b>배설계(콩팥)</b>에서 오줌으로 배출';
+return s+'<br><small>단백질은 구성 원소에 질소(N)가 있어서 질소 노폐물이 생겨요.</small>';}}],
+bank:[
+{q:'사람의 물질대사와 노폐물 배출에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['소화계에서 흡수되지 않은 음식물 찌꺼기를 몸 밖으로 내보내는 것은 배설에 해당한다.','단백질이 분해될 때 생긴 암모니아는 간에서 요소로 전환된다.','세포 호흡 결과 생긴 이산화 탄소는 호흡계를 통해 몸 밖으로 배출된다.'],a:3,e:'대변으로 찌꺼기를 내보내는 것은 배설이 아니라 배출이에요.'},
+{q:'사람의 기관계 A~C에 대한 자료이다. A는 영양소를 흡수하고, B는 물질을 온몸으로 운반하며, C는 혈액 속 요소를 걸러 낸다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['A에는 소장이 속한다.','간에서 생성된 요소는 B를 통해 C로 운반된다.','C를 구성하는 세포에서는 세포 호흡이 일어나지 않는다.'],a:2,e:'A는 소화계, B는 순환계, C는 배설계예요. 모든 살아 있는 세포에서 세포 호흡이 일어나요.'},
+{q:'지방이 세포 호흡으로 분해될 때 생기는 노폐물로 옳은 것은?',o:['이산화 탄소와 물','이산화 탄소, 물, 암모니아','암모니아만','요소만'],a:0,e:'지방과 탄수화물은 C, H, O로 이루어져 이산화 탄소와 물이 생겨요.'},
+{q:'세포 호흡에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['주로 미토콘드리아에서 일어난다.','포도당이 분해되어 방출된 에너지의 일부는 ATP에 저장된다.','산소가 필요하지 않다.'],a:2,e:'세포 호흡에는 산소가 필요하고, 에너지의 일부는 ATP에, 나머지는 열로 방출돼요.'},
+{q:'격렬한 운동을 할 때 사람의 몸에서 나타나는 변화로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['호흡 속도가 빨라진다.','심장 박동이 빨라진다.','근육 세포에서 세포 호흡으로 생성되는 이산화 탄소의 양이 감소한다.'],a:2,e:'운동하면 세포 호흡이 활발해져 이산화 탄소가 더 많이 생기고, 이를 내보내기 위해 호흡과 심장 박동이 빨라져요.'},
+{q:'물질대사 노폐물의 배출 경로에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['요소는 콩팥에서 걸러져 오줌으로 배출된다.','물은 호흡계와 배설계를 통해 배출된다.','이산화 탄소는 주로 배설계를 통해 배출된다.'],a:2,e:'이산화 탄소는 주로 호흡계(폐)로 배출돼요.'},
+{q:'ATP에 저장된 에너지가 사용되는 예로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?',b:['근육 수축','물질 합성','신경 세포의 흥분 전도'],a:4,e:'ATP의 에너지는 근육 운동, 물질 합성, 흥분 전도 등 여러 생명 활동에 쓰여요.'}]};
+})();
+</script><script src="../hs.js"></script><!--/hsx-->
 <!--qslide--><script src="../qslide.js"></script><!--/qslide-->
 <!--wm-->
 <!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
