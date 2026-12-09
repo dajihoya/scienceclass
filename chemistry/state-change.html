@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko" data-own-tabs>
+<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물질의 상태 변화</title>
+<meta name="claude:search" content="중학교 1학년 과학 수업용 물질의 상태 변화 모의실험입니다. 입자 상자에서 융해·응고·기화·액화·승화를 일으켜 보고, 얼음을 가열하거나 수증기를 냉각하는 온도 그래프를 그려 봅니다. 생활 속 예를 상태 변화와 짝짓고 문제은행식 확인 퀴즈를 풉니다. 연한 하늘색 바탕의 깔끔한 학습지 모양입니다.">
+<style>
+/* VOICE 차분하고 귀여운 실험 학습지 / IDEA 입자 상자에서 상태 변화를 직접 일으켜 보기
+   COLOUR 연한 하늘색 단색 바탕, 남색 주제색, 흡수=주황빨강, 방출=파랑, 금색 배지 / TYPE 이서윤체 / LAYOUT 아이패드 2단 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{--bg:#EAF1F7;--card:#fff;--ink:#1F2B3A;--sub:#5D6B7C;--line:#D3DFEA;--main:#2F6690;--soft:#F4F8FB;--gold:#C9A227;--ok:#2E8B57;--no:#C0504D;--hot:#D9603F;--cold:#3D86C6;--pt:#6FA8DC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 0 rgba(40,40,70,.07)}
+.badge{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;box-shadow:0 3px 0 rgba(40,40,70,.12);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.pill.on{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pill:active,.op:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(40,40,70,.12)}
+.pill:disabled{opacity:.4;cursor:default}
+.head h1{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:6px 0 4px;color:var(--main)}
+.head p{margin:0;color:var(--sub)}
+.tbx{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.tbx button{font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation;line-height:1.2}
+.tbx-l{display:inline-flex;flex-wrap:wrap;gap:3px;background:rgba(40,40,70,.07);border-radius:15px;padding:4px;box-shadow:inset 0 2px 0 rgba(40,40,70,.06)}
+.tbx-l button{border:0;background:transparent;color:#6F6A85;border-radius:12px;font-size:17px;padding:6px 13px;min-height:36px}
+.tbx-l button.on{background:#fff;color:#2E3445;box-shadow:0 2px 0 rgba(40,40,70,.14),0 0 0 1.5px rgba(40,40,70,.08)}
+.tbx-r{margin-left:auto;display:inline-flex;gap:4px;background:#fff;border:2px solid rgba(40,40,70,.1);border-radius:999px;padding:3px;box-shadow:0 3px 0 rgba(40,40,70,.08)}
+.tbx-r button{border:0;background:transparent;color:#6F6A85;border-radius:999px;font-size:17px;padding:6px 18px;min-height:36px}
+.tbx-r button.on{background:#2F6690;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tbx-l.off{visibility:hidden}
+@media(max-width:700px){.tbx-l button,.tbx-r button{font-size:15px;padding:6px 10px}.tbx-r{margin-left:0}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.g2b{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+@media(max-width:860px){.g2,.g2b{grid-template-columns:1fr}}
+h3{margin:0 0 8px;font-size:21px;color:var(--main)}
+.sub{color:var(--sub);font-size:15px}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.msg{margin-top:10px;background:var(--soft);border-radius:14px;padding:10px 14px;min-height:48px}
+.heat{display:inline-block;border-radius:999px;padding:2px 10px;color:#fff;font-size:15px}
+.heat.in{background:var(--hot)}.heat.out{background:var(--cold)}
+/* 상태 변화 도식 */
+#dia{width:100%;height:auto;display:block}
+#dia .arr{cursor:pointer}
+#dia .arr text{font-family:'IsYun',sans-serif;font-size:19px;font-weight:700}
+#dia .arr .hit{fill:transparent;stroke:transparent;stroke-width:34}
+#dia .arr.dim{opacity:.35}
+#dia .arr.cur path.l{stroke-width:7}
+#dia .node circle{fill:#fff;stroke:var(--line);stroke-width:2.5}
+#dia .node.on circle{stroke:var(--main);stroke-width:4;fill:#EEF4FA}
+#dia .node text{font-family:'IsYun',sans-serif;font-size:22px;text-anchor:middle;fill:var(--ink)}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:16px}
+.info b{color:var(--sub);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{border:1.5px dashed var(--line);border-radius:999px;padding:3px 11px;font-size:15px;color:var(--sub)}
+.chips span.done{border:1.5px solid var(--gold);background:#FBF5E2;color:#7A5F10}
+/* 가열 곡선 */
+.thermo{display:flex;align-items:center;gap:10px;font-size:20px}
+.thermo .t{font-size:30px;color:var(--main);min-width:110px}
+.qq{margin-top:10px}
+.qq p{margin:8px 0 4px}
+.qq .pill{font-size:16px;min-height:38px;padding:5px 14px}
+.qq .pill.ok{background:#E3F4EA;border-color:var(--ok);color:#1d4a30}
+.qq .pill.bad{background:#F8E4E3;border-color:var(--no);color:#5a2321}
+/* 생활 속 */
+.ex-card{text-align:center;padding:24px 18px}
+.ex-card .emo{font-size:64px;line-height:1}
+.ex-card h2{font-size:clamp(22px,3vw,28px);margin:10px 0 4px}
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+@media(max-width:560px){.chs{grid-template-columns:repeat(2,1fr)}}
+.chs .pill{min-height:52px;font-size:18px;border-radius:16px}
+.chs .pill.ok{background:#E3F4EA;border-color:var(--ok);color:#1d4a30}
+.chs .pill.bad{background:#F8E4E3;border-color:var(--no);color:#5a2321}
+.score{font-size:18px;color:var(--main)}
+/* 퀴즈 */
+.quiz{display:none}
+.qs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px}
+.qs::-webkit-scrollbar{display:none}
+.qc{flex:0 0 100%;scroll-snap-align:center;padding:22px}
+.qc .n{color:var(--gold);font-size:17px}
+.qc h2{font-size:clamp(21px,2.6vw,26px);line-height:1.4;margin:6px 0 14px}
+.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 14px;margin:8px 0;font-size:19px;cursor:pointer;min-height:48px;box-shadow:0 3px 0 rgba(40,40,70,.12)}
+.op.ok{background:#E3F4EA;border-color:var(--ok);color:#1d4a30}.op.bad{background:#F8E4E3;border-color:var(--no);color:#5a2321}
+.ex{display:none;margin-top:10px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:18px}
+.ex.show{display:block}.ex b{color:var(--main)}
+.qnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;font-size:18px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--main)}.dots i.r{background:var(--ok)}.dots i.w{background:var(--no)}
+.dots i.on.r,.dots i.on.w{outline:2px solid var(--main);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <span class="badge">화학 · 물질의 상태 변화</span>
+  <h1>물질의 상태 변화</h1>
+  <p>스스로 움직이는 입자를 관찰하고, 열에너지가 들어가고 나올 때 입자의 배열과 운동이 어떻게 달라지는지 알아보자.</p>
+</header>
+<div class="tbx">
+  <div class="tbx-l" id="ctabs"><button type="button" class="on" data-t="m">① 입자의 운동</button><button type="button" data-t="p">② 상태 변화와 입자</button><button type="button" data-t="c">③ 가열 곡선</button><button type="button" data-t="e">④ 생활 속 상태 변화</button></div>
+  <div class="tbx-r" id="mtabs"><button type="button" class="on" data-m="sim">① 모의실험</button><button type="button" data-m="quiz">② 확인 퀴즈</button></div>
+</div>
+
+<!-- 입자의 운동 -->
+<section id="v-m" class="g2">
+  <div class="card">
+    <h3>확산 — 향기가 퍼져요</h3>
+    <canvas id="cv4" width="480" height="320"></canvas>
+    <div class="row"><span class="sub">온도</span><button class="pill tp on" data-v="0">🧊 낮게</button><button class="pill tp" data-v="1">☀️ 높게</button><button class="pill" id="dGo">🧴 뚜껑 열기</button></div>
+    <div class="msg" id="m4">뚜껑을 열고, 오른쪽 친구가 향기를 맡을 때까지 걸리는 시간을 재 보세요.</div>
+    <div class="chips" id="drec"></div>
+  </div>
+  <div class="card">
+    <h3>증발 — 물이 조금씩 날아가요</h3>
+    <canvas id="cv5" width="480" height="320"></canvas>
+    <div class="row"><span class="sub">온도</span><button class="pill ev on" data-k="t" data-v="0">🧊 낮게</button><button class="pill ev" data-k="t" data-v="1">☀️ 높게</button>
+    <span class="sub">바람</span><button class="pill ev on" data-k="w" data-v="0">없음</button><button class="pill ev" data-k="w" data-v="1">🍃 있음</button><button class="pill" id="eRe">↺</button></div>
+    <div class="msg" id="m5">물 표면의 입자가 스스로 움직이다가 공기 중으로 튀어 나가요.</div>
+  </div>
+  <div class="card" style="grid-column:1/-1"><span class="badge">탐구 미션</span> ① 온도가 높을 때와 낮을 때 향기가 퍼지는 시간을 비교해 보자. ② 증발이 가장 빨리 일어나는 조건을 찾아보자.
+    <div class="msg">입자는 <b>스스로 끊임없이 모든 방향으로 움직여요.</b> 확산과 증발은 입자가 움직인다는 증거예요. 온도가 높을수록 입자 운동이 활발해져 확산과 증발이 빨리 일어나요.</div></div>
+</section>
+
+<!-- 상태 변화와 입자 -->
+<section id="v-p" class="g2" style="display:none">
+  <div class="card">
+    <h3>입자 상자</h3>
+    <canvas id="cv1" width="480" height="360"></canvas>
+    <div class="row">
+      <span class="sub">처음 상태</span>
+      <button class="pill st" data-s="S">고체</button><button class="pill st" data-s="L">액체</button><button class="pill st" data-s="G">기체</button>
+    </div>
+    <div class="msg" id="m1">오른쪽 그림의 화살표를 눌러 상태 변화를 일으켜 보세요. 입자의 <b>색과 수는 그대로</b>인지도 살펴보세요.</div>
+  </div>
+  <div class="card">
+    <h3>상태 변화 화살표</h3>
+    <svg id="dia" viewBox="0 0 420 330"></svg>
+    <div class="info" id="info"></div>
+    <div style="margin-top:12px"><span class="badge">탐구 미션</span> 여섯 가지 상태 변화를 모두 일으켜 보자.</div>
+    <div class="chips" id="chips"></div>
+    <div class="msg" id="mis" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ② 가열 곡선 -->
+<section id="v-c" class="g2b" style="display:none">
+  <div class="card">
+    <h3 id="ctitle">얼음을 가열할 때의 온도 변화</h3>
+    <canvas id="cv2" width="560" height="380"></canvas>
+    <div class="row">
+      <button class="pill on" id="bHeat">🔥 가열하기</button>
+      <button class="pill" id="bCool">❄️ 냉각하기</button>
+      <button class="pill" id="bRun">▶ 시작</button>
+      <button class="pill" id="bReset">↺ 처음부터</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="thermo">🌡️ <span class="t" id="tval">−20 °C</span><span id="tstate" class="sub"></span></div>
+    <canvas id="cv3" width="480" height="300" style="margin-top:8px"></canvas>
+    <div class="msg" id="m2">시작을 눌러 −20 °C 얼음을 가열해 보세요.</div>
+    <div class="qq" id="qq"><span class="badge">탐구 미션</span></div>
+  </div>
+</section>
+
+<!-- ③ 생활 속 상태 변화 -->
+<section id="v-e" style="display:none">
+  <div class="card ex-card" style="max-width:820px;margin:0 auto">
+    <div class="row" style="justify-content:space-between;margin:0"><span class="sub" id="eno"></span><span class="score" id="esc"></span></div>
+    <div class="emo" id="eemo"></div>
+    <h2 id="etxt"></h2>
+    <div class="sub">어떤 상태 변화일까요?</div>
+    <div class="chs" id="echs"></div>
+    <div class="msg" id="m3" style="text-align:left;display:none"></div>
+    <div class="row" style="justify-content:center"><button class="pill" id="enext" style="display:none">다음 ›</button></div>
+  </div>
+</section>
+
+<!-- 확인 퀴즈 -->
+<section id="v-quiz" class="quiz">
+  <div class="qs" id="qs"></div>
+  <div class="qnav"><button class="pill" id="qp">‹ 이전</button><span id="qi">1 / 10</span><button class="pill" id="qn">다음 ›</button></div>
+  <div class="dots" id="dots"></div>
+  <div class="row" style="justify-content:center"><span id="qscore"></span><button class="pill" id="qnew">새 문제 뽑기</button></div>
+</section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SN={S:'고체',L:'액체',G:'기체'};
+/* 상태 변화 정보 */
+const CH={
+ SL:{n:'융해',f:'S',t:'L',h:1,mv:'활발해져요',ds:'조금 멀어져요',ar:'규칙적 → 불규칙적',ex:'얼음이 녹는다, 아이스크림이 녹는다'},
+ LS:{n:'응고',f:'L',t:'S',h:0,mv:'둔해져요',ds:'조금 가까워져요',ar:'불규칙적 → 규칙적',ex:'물이 언다, 촛농이 굳는다'},
+ LG:{n:'기화',f:'L',t:'G',h:1,mv:'매우 활발해져요',ds:'매우 멀어져요',ar:'불규칙적 → 매우 불규칙적',ex:'빨래가 마른다, 물이 끓는다'},
+ GL:{n:'액화',f:'G',t:'L',h:0,mv:'둔해져요',ds:'가까워져요',ar:'매우 불규칙적 → 불규칙적',ex:'이슬이 맺힌다, 차가운 컵 표면의 물방울'},
+ SG:{n:'승화',d:'(고체→기체)',f:'S',t:'G',h:1,mv:'매우 활발해져요',ds:'매우 멀어져요',ar:'규칙적 → 매우 불규칙적',ex:'드라이아이스·나프탈렌이 작아진다'},
+ GS:{n:'승화',d:'(기체→고체)',f:'G',t:'S',h:0,mv:'매우 둔해져요',ds:'매우 가까워져요',ar:'매우 불규칙적 → 규칙적',ex:'서리가 생긴다, 냉동실에 성에가 낀다'}};
+const cname=k=>CH[k].n+(CH[k].d||'');
+
+/* 귀여운 입자 얼굴 */
+function face(c,x,y,R,fill,line,md){c.fillStyle=fill;c.beginPath();c.arc(x,y,R,0,6.29);c.fill();c.strokeStyle=line;c.lineWidth=1.4;c.stroke();
+ c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(x-R*.38,y-R*.45,R*.22,R*.13,-.5,0,6.29);c.fill();
+ c.fillStyle='rgba(255,140,160,.45)';c.beginPath();c.ellipse(x-R*.55,y+R*.22,R*.18,R*.11,0,0,6.29);c.ellipse(x+R*.55,y+R*.22,R*.18,R*.11,0,0,6.29);c.fill();
+ c.strokeStyle=c.fillStyle='#2F3A4A';c.lineWidth=Math.max(1.2,R*.12);c.lineCap='round';const ex=R*.32,ey=y-R*.05;
+ if(md=='sleep'){c.beginPath();c.arc(x-ex,ey-R*.05,R*.13,.2,2.94);c.stroke();c.beginPath();c.arc(x+ex,ey-R*.05,R*.13,.2,2.94);c.stroke()}
+ else if(md=='wow'){c.beginPath();c.moveTo(x-ex-R*.12,ey-R*.12);c.lineTo(x-ex+R*.08,ey);c.lineTo(x-ex-R*.12,ey+R*.12);c.moveTo(x+ex+R*.12,ey-R*.12);c.lineTo(x+ex-R*.08,ey);c.lineTo(x+ex+R*.12,ey+R*.12);c.stroke()}
+ else{c.beginPath();c.arc(x-ex,ey,R*.11,0,6.29);c.arc(x+ex,ey,R*.11,0,6.29);c.fill()}
+ c.beginPath();if(md=='wow'){c.ellipse(x,y+R*.32,R*.12,R*.15,0,0,6.29);c.fill()}else{c.arc(x,y+R*.18,R*.16,.3,2.84);c.stroke()}}
+const MD={S:'sleep',L:'smile',G:'wow'};
+/* 입자 상자 엔진 */
+function Box(cv){
+ const W=cv.width,H=cv.height,ctx=cv.getContext('2d'),N=36,R=Math.min(W,H)*0.033,SP=R*2.5;
+ const L=W*.12,Rr=W*.88,T=H*.08,B=H*.9,cx=(L+Rr)/2;
+ const P=[];
+ for(let i=0;i<N;i++){const c=i%6,r=Math.floor(i/6);P.push({x:cx,y:B-R,vx:0,vy:0,s:'S',sx:cx+(c-2.5)*SP,sy:B-R-2-r*SP,ph:Math.random()*6.28});}
+ const o={P,temp:0.5,heat:0,W,H,L,Rr,T,B,R};
+ o.set=s=>{P.forEach(p=>{p.s=s;place(p)});};
+ function place(p){if(p.s=='S'){p.x=p.sx;p.y=p.sy}else if(p.s=='L'){p.x=L+R+Math.random()*(Rr-L-2*R);p.y=B-R-Math.random()*SP*3;rv(p,60)}else{p.x=L+R+Math.random()*(Rr-L-2*R);p.y=T+R+Math.random()*(B-T-2*R);rv(p,220)}}
+ function rv(p,v){const a=Math.random()*6.28;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v}
+ o.conv=(p,s)=>{p.s=s;if(s=='L')rv(p,70);if(s=='G')rv(p,240);};
+ /* 바꿀 순서: 고체는 바깥(위)부터, 액체는 위쪽부터, 기체는 아래쪽부터 */
+ o.pick=(from,to)=>{const c=P.filter(p=>p.s==from);if(!c.length)return null;
+  if(from=='S')c.sort((a,b)=>(a.sy-b.sy)-(Math.abs(b.sx-cx)-Math.abs(a.sx-cx))*.3);
+  else if(from=='L')c.sort((a,b)=>a.y-b.y);
+  else if(to=='S'){const fs=P.filter(p=>p.s=='S');c.sort((a,b)=>b.sy-a.sy+Math.abs(a.sx-cx)*.2-Math.abs(b.sx-cx)*.2)}
+  else c.sort((a,b)=>b.y-a.y);
+  return c[0]};
+ o.step=dt=>{const k=o.temp;const nL=P.filter(p=>p.s=='L').length;const lh=Math.max(1,Math.ceil(nL/14))*SP*0.95;
+  for(const p of P){
+   if(p.s=='S'){p.ph+=dt*(10+k*8);const a=0.8+k*2.6;const tx=p.sx+Math.sin(p.ph)*a,ty=p.sy+Math.cos(p.ph*1.3)*a;p.x+=(tx-p.x)*Math.min(1,dt*8);p.y+=(ty-p.y)*Math.min(1,dt*8);continue}
+   if(p.s=='L'){const v=45+k*55;p.vx+=(Math.random()-.5)*v*dt*14;p.vy+=(Math.random()-.5)*v*dt*14+260*dt;if(p.y<B-lh)p.vy+=500*dt;const sp=Math.hypot(p.vx,p.vy);if(sp>v){p.vx*=v/sp;p.vy*=v/sp}}
+   else{const v=170+k*120,sp=Math.hypot(p.vx,p.vy)||1;p.vx*=1+(v/sp-1)*Math.min(1,dt*2);p.vy*=1+(v/sp-1)*Math.min(1,dt*2)}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;
+   if(p.x<L+R){p.x=L+R;p.vx=Math.abs(p.vx)}if(p.x>Rr-R){p.x=Rr-R;p.vx=-Math.abs(p.vx)}
+   if(p.y<T+R){p.y=T+R;p.vy=Math.abs(p.vy)}if(p.y>B-R){p.y=B-R;p.vy=-Math.abs(p.vy)*(p.s=='L'?.3:1)}}
+  /* 고체·액체 입자끼리 겹치지 않게 */
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j];if(a.s=='G'||b.s=='G')continue;if(a.s=='S'&&b.s=='S')continue;
+   let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,m=R*2.1;if(d<m){const f=(m-d)/d;dx*=f;dy*=f;
+    if(a.s=='S'){b.x+=dx;b.y+=dy}else if(b.s=='S'){a.x-=dx;a.y-=dy}else{a.x-=dx/2;a.y-=dy/2;b.x+=dx/2;b.y+=dy/2}}}};
+ let tt=0;
+ o.draw=dt=>{tt+=dt;ctx.clearRect(0,0,W,H);
+  /* 용기 */
+  ctx.fillStyle='#FBFDFF';ctx.strokeStyle='#B9D3EA';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(L-6,T-6,Rr-L+12,B-T+12,14);ctx.fill();ctx.stroke();
+  /* 열에너지 화살표 */
+  if(o.heat){const inn=o.heat>0;ctx.font='22px sans-serif';ctx.textAlign='center';
+   for(let i=0;i<3;i++){const x=cx+(i-1)*W*.22,ph=(tt*.9+i*.33)%1;ctx.globalAlpha=inn?1-ph:ph<.15?ph/.15:1-ph;
+    ctx.fillText(inn?'🔥':'❄️',x,inn?H-2-ph*10:B+28-ph*0+ph*0);if(!inn){ctx.fillText('❄️',x+W*.11,T+18+ph*10)}}
+   ctx.globalAlpha=1}
+  for(const p of P)face(ctx,p.x,p.y,R,'#A8D4F5','#6BA6D6',MD[p.s])};
+ o.count=s=>P.filter(p=>p.s==s).length;
+ return o}
+
+/* 캔버스 선명하게 */
+function hd(cv){const w=cv.width,h=cv.height,r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');const o=c.scale.bind(c);o(r,r);return{w,h,ctx:c}}
+const c1=$('#cv1'),c3=$('#cv3');
+function mkBox(cv){const w=cv.width,h=cv.height,r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const ctx=cv.getContext('2d');
+ const fake={width:w,height:h,getContext:()=>ctx};ctx.setTransform(r,0,0,r,0,0);return Box(fake)}
+const b1=mkBox(c1),b3=mkBox(c3);
+
+/* ① 입자로 보기 */
+let cur='S',run=null;const done=new Set();
+b1.set('S');
+function drawDia(){
+ const N={G:[210,58],S:[72,262],L:[348,262]},svg=$('#dia');const FM={S:'‿ ‿',L:'• ᴗ •',G:'> o <'};
+ let h='<defs><marker id="mh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#D9603F"/></marker><marker id="mc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3D86C6"/></marker></defs>';
+ const pair=(a,b,k1,k2,side)=>{const [x1,y1]=N[a],[x2,y2]=N[b];const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy*side,ny=ux*side;
+  [[k1,1],[k2,-1]].forEach(([k,s])=>{const c=CH[k],o=13*s,sx=x1+ux*54+nx*o,sy=y1+uy*54+ny*o,ex=x2-ux*54+nx*o,ey=y2-uy*54+ny*o;
+   const p=s>0?`M${sx},${sy}L${ex},${ey}`:`M${ex},${ey}L${sx},${sy}`;const col=c.h?'#D9603F':'#3D86C6';
+   const mx=(x1+x2)/2+nx*(s>0?44:-34),my=(y1+y2)/2+ny*(s>0?44:-34);
+   h+=`<g class="arr" data-k="${k}"><path class="hit" d="${p}"/><path class="l" d="${p}" stroke="${col}" stroke-width="5" stroke-linecap="round" marker-end="url(#${c.h?'mh':'mc'})"/><text x="${mx}" y="${my+6}" text-anchor="middle" fill="${col}">${c.n}</text></g>`})};
+ pair('S','L','SL','LS',1);pair('L','G','LG','GL',1);pair('G','S','GS','SG',1);
+ for(const s in N)h+=`<g class="node" data-s="${s}"><circle cx="${N[s][0]}" cy="${N[s][1]}" r="44"/><text x="${N[s][0]}" y="${N[s][1]-6}" style="font-size:15px;fill:#6BA6D6">${FM[s]}</text><text x="${N[s][0]}" y="${N[s][1]+20}">${SN[s]}</text></g>`;
+ svg.innerHTML=h;upDia()}
+function upDia(k){document.querySelectorAll('#dia .node').forEach(n=>n.classList.toggle('on',n.dataset.s==cur&&!run));
+ document.querySelectorAll('#dia .arr').forEach(a=>{a.classList.toggle('dim',!run&&CH[a.dataset.k].f!=cur);a.classList.toggle('cur',a.dataset.k==k)});
+ document.querySelectorAll('.st').forEach(b=>b.classList.toggle('on',b.dataset.s==cur&&!run))}
+function showInfo(k){const c=CH[k];$('#info').innerHTML=`<b>상태 변화</b><span><span style="font-size:20px;color:${c.h?'var(--hot)':'var(--cold)'}">${cname(k)}</span> · ${SN[c.f]} → ${SN[c.t]}</span>
+<b>열에너지</b><span><span class="heat ${c.h?'in':'out'}">${c.h?'흡수':'방출'}</span></span><b>입자 운동</b><span>${c.mv}</span><b>입자 사이 거리</b><span>${c.ds}</span><b>입자 배열</b><span>${c.ar}</span><b>예</b><span>${c.ex}</span>${k=='GS'?'<b></b><span class="sub">기체가 고체로 되는 승화는 ‘증착’이라고도 해요.</span>':''}`}
+function doCh(k){if(run)return;const c=CH[k];if(cur!=c.f){cur=c.f;b1.set(cur)}run={k,t:0,n:0};b1.heat=c.h?1:-1;showInfo(k);upDia(k);
+ $('#m1').innerHTML=`<b>${cname(k)}</b> 진행 중… 열에너지를 ${c.h?'<b style="color:var(--hot)">흡수</b>하면 입자 운동이 활발해지고':'<b style="color:var(--cold)">방출</b>하면 입자 운동이 둔해지고'}, 입자 배열이 바뀌어요.`}
+function endCh(){const k=run.k,c=CH[k];cur=c.t;run=null;b1.heat=0;done.add(k);upDia();drawChips();
+ $('#m1').innerHTML=`${SN[c.f]}가 ${SN[c.t]}${c.t=='S'?'가':c.t=='L'?'가':'가'} 되었어요. 입자의 <b>종류와 수는 그대로</b>이므로 질량은 변하지 않아요. 입자의 <b>배열과 운동</b>만 달라졌어요.`}
+function drawChips(){$('#chips').innerHTML=Object.keys(CH).map(k=>`<span class="${done.has(k)?'done':''}">${done.has(k)?'✔ ':''}${cname(k)}</span>`).join('');
+ if(done.size==6){$('#mis').style.display='block';$('#mis').innerHTML='🎉 모두 성공! <span class="heat in">흡수</span> 융해 · 기화 · 승화(고체→기체) — 입자 운동이 활발해져요.<br><span class="heat out">방출</span> 응고 · 액화 · 승화(기체→고체) — 입자 운동이 둔해져요.'}}
+$('#dia').addEventListener('click',e=>{const a=e.target.closest('.arr');if(a)doCh(a.dataset.k)});
+document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{if(run)return;cur=b.dataset.s;b1.set(cur);upDia();$('#m1').innerHTML=`${SN[cur]} 상태에서 시작해요. 진한 화살표 중 하나를 눌러 보세요.`});
+drawDia();drawChips();showInfo('SL');upDia();
+
+/* ② 가열 곡선 */
+const SEG=[10,24,42,56,8],QT=SEG.reduce((a,b)=>a+b);
+function stOf(Q){let q=Q;
+ if(q<=10)return{T:-20+q*2,f:[1,0,0],ph:0};q-=10;
+ if(q<=24)return{T:0,f:[1-q/24,q/24,0],ph:1};q-=24;
+ if(q<=42)return{T:q/42*100,f:[0,1,0],ph:2};q-=42;
+ if(q<=56)return{T:100,f:[0,1-q/56,q/56],ph:3};q-=56;
+ return{T:100+q/8*20,f:[0,0,1],ph:4}}
+let mode2='heat',Q=0,el=0,playing=false,pts=[];
+const g2=(()=>{const cv=$('#cv2'),w=cv.width,h=cv.height,r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const ctx=cv.getContext('2d');ctx.setTransform(r,0,0,r,0,0);return{w,h,ctx}})();
+const GX0=62,GX1=g2.w-18,GY0=g2.h-46,GY1=18,X=t=>GX0+t/QT*(GX1-GX0),Y=T=>GY0-(T+30)/160*(GY0-GY1);
+function drawG(){const c=g2.ctx;c.clearRect(0,0,g2.w,g2.h);c.font="15px IsYun,sans-serif";
+ c.strokeStyle='#E3EBF2';c.lineWidth=1;c.fillStyle='#5D6B7C';c.textAlign='right';
+ for(let T=-20;T<=120;T+=20){c.beginPath();c.moveTo(GX0,Y(T));c.lineTo(GX1,Y(T));c.stroke();c.fillText(T,GX0-8,Y(T)+5)}
+ c.strokeStyle='#7E8EA0';c.lineWidth=2;c.beginPath();c.moveTo(GX0,GY1);c.lineTo(GX0,GY0);c.lineTo(GX1,GY0);c.stroke();
+ c.textAlign='center';c.fillText('시간 →',(GX0+GX1)/2,g2.h-14);c.save();c.translate(16,(GY0+GY1)/2);c.rotate(-Math.PI/2);c.fillText('온도(°C)',0,0);c.restore();
+ [0,100].forEach(T=>{c.setLineDash([6,5]);c.strokeStyle='#C9A227';c.beginPath();c.moveTo(GX0,Y(T));c.lineTo(GX1,Y(T));c.stroke();c.setLineDash([])});
+ /* 지나간 구간 이름 */
+ const H=mode2=='heat',names=H?['고체','고체+액체','액체','액체+기체','기체']:['기체','기체+액체','액체','액체+고체','고체'],seg=H?SEG:[...SEG].reverse();
+ let acc=0;seg.forEach((d,i)=>{if(el>acc+1){const ts=Math.min(el,acc+d),m=(acc+ts)/2,T=H?stOf(m).T:stOf(QT-m).T;c.fillStyle=i%2?'#B08A16':'#5D6B7C';c.textAlign='center';
+   c.fillText(names[i],X(m)+(i%2?0:(H?26:-26)),Y(T)+(i%2?-12:(H?14:14)))}acc+=d});
+ c.fillStyle='#B08A16';c.textAlign='right';c.fillText(H?'끓는점 100 °C':'100 °C',GX1-4,Y(100)-7);c.fillText(H?'녹는점 0 °C':'어는점 0 °C',GX1-4,Y(0)-7);
+ if(pts.length>1){c.strokeStyle=H?'#D9603F':'#3D86C6';c.lineWidth=4;c.lineJoin='round';c.beginPath();pts.forEach(([t,T],i)=>i?c.lineTo(X(t),Y(T)):c.moveTo(X(t),Y(T)));c.stroke();
+  const [t,T]=pts[pts.length-1];c.fillStyle=c.strokeStyle;c.beginPath();c.arc(X(t),Y(T),6,0,6.29);c.fill()}}
+const M2H=['얼음(고체)의 온도가 올라가요. 입자 운동이 점점 활발해져요.','<b>융해</b> 중: 고체와 액체가 함께 있어요. 가해 준 열에너지가 <b>상태 변화에 쓰여</b> 온도가 일정해요 (녹는점).','물(액체)의 온도가 올라가요. 입자 운동이 더 활발해져요.','<b>기화(끓음)</b> 중: 액체와 기체가 함께 있어요. 열에너지가 상태 변화에 쓰여 온도가 일정해요 (끓는점).','수증기(기체)의 온도가 올라가요.'];
+const M2C=['수증기(기체)의 온도가 내려가요. 입자 운동이 둔해져요.','<b>액화</b> 중: 기체가 액체로 변하면서 <b>열에너지를 방출</b>하므로 온도가 일정해요.','물(액체)의 온도가 내려가요.','<b>응고</b> 중: 액체가 고체로 변하면서 열에너지를 방출해 온도가 일정해요 (어는점 = 녹는점).','얼음(고체)의 온도가 내려가요.'];
+function apply(){const s=stOf(Q);$('#tval').textContent=(s.T<0?'−':'')+Math.abs(Math.round(s.T))+' °C';
+ const want=[Math.round(s.f[0]*36),0,Math.round(s.f[2]*36)];want[1]=36-want[0]-want[2];
+ $('#tstate').textContent=[want[0]&&'고체',want[1]&&'액체',want[2]&&'기체'].filter(Boolean).join(' + ');
+ const order=mode2=='heat'?[['S','L'],['L','G'],['S','G']]:[['G','L'],['L','S'],['G','S']];
+ for(let guard=0;guard<80;guard++){const n={S:b3.count('S'),L:b3.count('L'),G:b3.count('G')},w={S:want[0],L:want[1],G:want[2]};let moved=false;
+  for(const [a,b] of [...order,...order.map(([a,b])=>[b,a])]){if(n[a]>w[a]&&n[b]<w[b]){const p=b3.pick(a,b);if(p){b3.conv(p,b);moved=true;break}}}if(!moved)break}
+ b3.temp=Math.max(0,Math.min(1,(s.T+20)/140));
+ const ph=mode2=='heat'?s.ph:4-s.ph;b3.heat=playing?(mode2=='heat'?1:-1):0;
+ if(el>0)$('#m2').innerHTML=(mode2=='heat'?M2H:M2C)[ph]+(el>=QT?' <b>끝!</b> 그래프에서 온도가 일정한 구간을 찾아보세요.':'')}
+function reset2(){playing=false;el=0;Q=mode2=='heat'?0:QT;pts=[[0,stOf(Q).T]];const s=stOf(Q);b3.set(mode2=='heat'?'S':'G');b3.heat=0;
+ $('#bRun').textContent='▶ 시작';$('#ctitle').textContent=mode2=='heat'?'얼음을 가열할 때의 온도 변화':'수증기를 냉각할 때의 온도 변화';
+ $('#m2').innerHTML=mode2=='heat'?'시작을 눌러 −20 °C 얼음을 가열해 보세요.':'시작을 눌러 120 °C 수증기를 냉각해 보세요.';apply();drawG()}
+$('#bHeat').onclick=()=>{mode2='heat';$('#bHeat').classList.add('on');$('#bCool').classList.remove('on');reset2()};
+$('#bCool').onclick=()=>{mode2='cool';$('#bCool').classList.add('on');$('#bHeat').classList.remove('on');reset2()};
+$('#bRun').onclick=()=>{if(el>=QT)reset2();playing=!playing;$('#bRun').textContent=playing?'⏸ 멈춤':'▶ 계속';apply()};
+$('#bReset').onclick=reset2;
+function tick2(dt){if(!playing)return;el=Math.min(QT,el+dt*7);Q=mode2=='heat'?el:QT-el;pts.push([el,stOf(Q).T]);if(el>=QT){playing=false;$('#bRun').textContent='↺ 다시';}apply();drawG()}
+const QQ=[['물의 녹는점은?',['−20 °C','0 °C','100 °C'],1,'얼음이 녹는 동안 온도는 <b>0 °C</b>로 일정해요.'],
+ ['물이 끓는 동안 온도는?',['계속 올라간다','일정하다','내려간다'],1,'가해 준 열에너지가 상태 변화(기화)에 쓰여 온도가 <b>일정</b>해요.'],
+ ['물의 어는점과 녹는점은? (냉각도 해 보세요)',['같다','어는점이 더 높다','녹는점이 더 높다'],0,'같은 물질의 어는점과 녹는점은 <b>같아요</b> (물: 0 °C).']];
+$('#qq').innerHTML+=QQ.map((q,i)=>`<p>${i+1}. ${q[0]}</p><div class="row" style="margin:0">${q[1].map((o,j)=>`<button class="pill" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="sub" id="qqx${i}"></div>`).join('');
+$('#qq').onclick=e=>{const b=e.target.closest('.pill');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j,q=QQ[i];
+ document.querySelectorAll(`#qq .pill[data-i="${i}"]`).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(j==q[2]?'ok':'bad');$('#qqx'+i).innerHTML=(j==q[2]?'⭕ ':'❌ 다시 생각해 보세요. ')+(j==q[2]?q[3]:'')};
+reset2();
+
+/* ③ 생활 속 상태 변화 */
+const EX=[['🧊','얼음이 녹아 물이 된다','SL'],['🏠','겨울철 처마 끝에 고드름이 생긴다','LS'],['👕','젖은 빨래가 마른다','LG'],['🥤','차가운 컵 표면에 물방울이 맺힌다','GL'],['💨','드라이아이스의 크기가 점점 작아진다','SG'],['🌿','추운 겨울 아침 풀잎에 서리가 생긴다','GS'],
+ ['🕯️','촛농이 흘러내리다가 굳는다','LS'],['🍦','아이스크림이 녹아 흘러내린다','SL'],['💧','맑은 날 새벽 풀잎에 이슬이 맺힌다','GL'],['👔','옷장 속 나프탈렌이 점점 작아진다','SG'],['👓','뜨거운 국물을 먹을 때 안경이 뿌옇게 된다','GL'],['♨️','물이 끓어 수증기가 된다','LG'],
+ ['🍫','녹인 초콜릿을 틀에 부어 굳힌다','LS'],['❄️','냉동실 벽에 성에가 낀다','GS'],['🧴','손 소독제를 바르면 손이 시원해진다','LG']];
+const EO=['SL','LS','LG','GL','SG','GS'];let eq=[],ei=0,eok=0,eans=false;
+function newE(){eq=[...EX].sort(()=>Math.random()-.5).slice(0,10);ei=0;eok=0;showE()}
+function showE(){const x=eq[ei];eans=false;$('#eno').textContent=`${ei+1} / ${eq.length}`;$('#esc').textContent=`맞힌 수 ${eok}`;$('#eemo').textContent=x[0];$('#etxt').textContent=x[1];
+ $('#echs').innerHTML=EO.map(k=>`<button class="pill" data-k="${k}">${CH[k].n}${CH[k].d?`<br><small>${CH[k].d}</small>`:''}</button>`).join('');$('#m3').style.display='none';$('#enext').style.display='none'}
+$('#echs').onclick=e=>{const b=e.target.closest('.pill');if(!b||eans)return;eans=true;const x=eq[ei],k=x[2],c=CH[k],ok=b.dataset.k==k;if(ok)eok++;
+ document.querySelectorAll('#echs .pill').forEach(p=>{if(p.dataset.k==k)p.classList.add('ok');else if(p==b)p.classList.add('bad')});
+ $('#m3').style.display='block';$('#m3').innerHTML=`${ok?'⭕ 정답!':'❌ 아쉬워요.'} <b>${cname(k)}</b>: ${SN[c.f]} → ${SN[c.t]}, 열에너지 <span class="heat ${c.h?'in':'out'}">${c.h?'흡수':'방출'}</span>`+(k=='LG'&&x[1].includes('소독제')?' — 소독제가 기화하며 손의 열에너지를 흡수해 시원해져요.':'');
+ $('#esc').textContent=`맞힌 수 ${eok}`;$('#enext').style.display='inline-block';$('#enext').textContent=ei<eq.length-1?'다음 ›':`${eq.length}개 중 ${eok}개 정답 · 다시 하기 ↺`}
+$('#enext').onclick=()=>{if(ei<eq.length-1){ei++;showE()}else newE()};
+newE();
+
+/* 입자의 운동: 확산 */
+const k4=(()=>{const cv=$('#cv4'),w=cv.width,h=cv.height,r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);return{w,h,c}})();
+let dT=0,dOpen=false,dt0=0,dDone=false,dRec=[];const AIR=[],PF=[];
+for(let i=0;i<34;i++)AIR.push({x:110+Math.random()*250,y:30+Math.random()*260,a:Math.random()*6.28});
+function dReset(){PF.length=0;for(let i=0;i<20;i++)PF.push({x:52+Math.random()*22,y:232+Math.random()*44,a:Math.random()*6.28,in:true});dOpen=false;dDone=false;$('#dGo').disabled=false}
+$('#dGo').onclick=()=>{dReset();dOpen=true;dt0=0;$('#dGo').disabled=true;$('#m4').innerHTML='향수 입자들이 공기 입자와 부딪치며 <b>모든 방향으로</b> 퍼져 나가요…'};
+document.querySelectorAll('.tp').forEach(b=>b.onclick=()=>{dT=+b.dataset.v;document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('on',x==b));dReset();$('#m4').innerHTML=`온도 ${dT?'높게':'낮게'}! 뚜껑을 열어 보세요.`});
+function stepD(dt){const v=dT?150:55;if(dOpen)dt0+=dt;
+ const mv=(p,sp,x0,x1,y0,y1)=>{if(Math.random()<dt*3)p.a+=(Math.random()-.5)*3;p.x+=Math.cos(p.a)*sp*dt;p.y+=Math.sin(p.a)*sp*dt;
+  if(p.x<x0){p.x=x0;p.a=Math.PI-p.a}if(p.x>x1){p.x=x1;p.a=Math.PI-p.a}if(p.y<y0){p.y=y0;p.a=-p.a}if(p.y>y1){p.y=y1;p.a=-p.a}};
+ AIR.forEach(p=>mv(p,v*1.1,24,456,24,296));
+ PF.forEach(p=>{if(p.in){if(!dOpen){mv(p,v*.4,54,78,234,282);return}if(p.y<240||Math.random()<dt*1.5){p.in=false;p.y=Math.min(p.y,226);p.a=-Math.PI/2+(Math.random()-.5)*2}else{mv(p,v*.6,54,78,215,282);return}}mv(p,v,24,456,24,296)});
+ if(dOpen&&!dDone&&PF.some(p=>!p.in&&Math.hypot(p.x-430,p.y-160)<42)){dDone=true;dRec.push([dT,dt0]);$('#m4').innerHTML=`향기가 났어요! ⏱ <b>${dt0.toFixed(1)}초</b> — 온도를 바꿔 다시 비교해 보세요.`;
+  $('#drec').innerHTML=dRec.slice(-6).map(([t,s])=>`<span class="done">${t?'☀️ 높게':'🧊 낮게'} ${s.toFixed(1)}초</span>`).join('')}}
+function drawD(){const c=k4.c;c.clearRect(0,0,k4.w,k4.h);c.fillStyle='#FBFDFF';c.strokeStyle='#B9D3EA';c.lineWidth=4;c.beginPath();c.roundRect(12,12,k4.w-24,k4.h-24,16);c.fill();c.stroke();
+ /* 향수병 */c.fillStyle='#FDE3EC';c.strokeStyle='#E99AB5';c.lineWidth=3;c.beginPath();c.roundRect(44,228,42,62,10);c.fill();c.stroke();
+ if(!dOpen){c.fillStyle='#E99AB5';c.beginPath();c.roundRect(52,212,26,16,5);c.fill()}else{c.fillStyle='#E99AB5';c.beginPath();c.roundRect(88,268,26,16,5);c.fill()}
+ AIR.forEach(p=>{c.fillStyle='#E6EEF5';c.beginPath();c.arc(p.x,p.y,6,0,6.29);c.fill()});
+ PF.forEach(p=>face(c,p.x,p.y,8,'#F8B4CB','#E58AAA',dT?'wow':'smile'));
+ /* 친구 */face(c,430,160,30,'#FFE7B8','#E7B86A',dDone?'wow':'smile');c.font='15px IsYun,sans-serif';c.fillStyle='#5D6B7C';c.textAlign='center';c.fillText(dDone?'향기 나!':'킁킁?',430,212);c.fillText('공기 입자',140,40)}
+dReset();
+/* 입자의 운동: 증발 */
+const k5=(()=>{const cv=$('#cv5'),w=cv.width,h=cv.height,r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);return{w,h,c}})();
+let eT=0,eW=0,WN=[],VP=[],eTime=0,acc=0;
+function eReset(){WN=[...Array(30)].map(()=>({ph:Math.random()*6.28}));VP=[];eTime=0;acc=0;$('#m5').innerHTML='물 표면의 입자가 스스로 움직이다가 공기 중으로 튀어 나가요.'}
+document.querySelectorAll('.ev').forEach(b=>b.onclick=()=>{if(b.dataset.k=='t')eT=+b.dataset.v;else eW=+b.dataset.v;document.querySelectorAll(`.ev[data-k=${b.dataset.k}]`).forEach(x=>x.classList.toggle('on',x==b));eReset()});
+$('#eRe').onclick=eReset;
+const EW=10,ES=24,EX0=240-EW*ES/2+ES/2,EY0=262;
+function stepE(dt){if(WN.length)eTime+=dt;acc+=dt*(eT?1.1:.35)*(eW?2:1);
+ while(acc>1&&WN.length){acc-=1;WN.pop();const i=WN.length,x=EX0+(i%EW)*ES,y=EY0-Math.floor(i/EW)*ES*.9;VP.push({x,y,vx:(Math.random()-.5)*40,vy:-60-Math.random()*40})}
+ VP.forEach(p=>{p.vx+=((eW?120:0)-p.vx)*dt*1.5+(Math.random()-.5)*200*dt;p.x+=p.vx*dt;p.y+=p.vy*dt});VP=VP.filter(p=>p.y>-10&&p.x<k5.w+10);
+ if(!WN.length&&eTime)$('#m5').innerHTML=`물이 모두 증발했어요! ⏱ <b>${eTime.toFixed(1)}초</b> (온도 ${eT?'높게':'낮게'}, 바람 ${eW?'있음':'없음'})`;
+ else $('#m5').innerHTML=`남은 물 입자 <b>${WN.length}</b> / 30 · ⏱ ${eTime.toFixed(1)}초`}
+function drawE(){const c=k5.c,sp=eT?9:4;c.clearRect(0,0,k5.w,k5.h);
+ c.fillStyle='#EEF6FC';c.beginPath();c.roundRect(12,12,k5.w-24,k5.h-24,16);c.fill();
+ if(eW){c.strokeStyle='#B9D3EA';c.lineWidth=3;c.lineCap='round';for(let i=0;i<3;i++){const y=60+i*50,o=(performance.now()/8+i*90)%300;c.beginPath();c.moveTo(o-40,y);c.lineTo(o+30,y);c.stroke()}}
+ c.font='34px sans-serif';c.textAlign='center';c.fillText(eT?'☀️':'⛅',420,56);
+ /* 접시 */c.fillStyle='#fff';c.strokeStyle='#B9C7D6';c.lineWidth=4;c.beginPath();c.moveTo(100,250);c.quadraticCurveTo(240,310,380,250);c.lineTo(360,282);c.quadraticCurveTo(240,306,120,282);c.closePath();c.fill();c.stroke();
+ const t=performance.now()/1000;WN.forEach((p,i)=>{const x=EX0+(i%EW)*ES+Math.sin(t*sp+p.ph)*2.5,y=EY0-Math.floor(i/EW)*ES*.9+Math.cos(t*sp*1.2+p.ph)*2;face(c,x,y,10,'#A8D4F5','#6BA6D6','smile')});
+ VP.forEach(p=>face(c,p.x,p.y,10,'#CFE7FA','#8BBBE2','wow'))}
+eReset();
+
+/* 탭 */
+let mode='sim',tab='m';
+function show(){const D={m:'grid',p:'grid',c:'grid',e:'block'};for(const k in D)$('#v-'+k).style.display=mode=='sim'&&tab==k?D[k]:'none';$('#v-quiz').style.display=mode=='quiz'?'block':'none';$('#ctabs').classList.toggle('off',mode!='sim');
+ document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==mode))}
+$('#ctabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;show()}};
+$('#mtabs').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}};
+
+/* 확인 퀴즈 (문제은행) */
+const BANK=[
+['향수 냄새가 방 전체로 퍼지는 현상과 관계있는 것은?',['확산','증발','응고','액화'],0,'향수 입자가 스스로 움직여 퍼져 나가는 <b>확산</b>이에요.'],
+['물에 잉크를 떨어뜨리면 잉크가 퍼지는 까닭은?',['잉크 입자가 스스로 움직이기 때문','잉크 입자가 커지기 때문','물이 잉크를 밀어내기 때문','잉크 입자가 사라지기 때문'],0,'입자는 <b>스스로 끊임없이 모든 방향으로</b> 움직여요.'],
+['확산이 더 빠르게 일어나는 경우는?',['온도가 높을 때','온도가 낮을 때','입자가 멈췄을 때','물질의 양이 적을 때'],0,'온도가 높을수록 입자 운동이 <b>활발</b>해져 더 빨리 퍼져요.'],
+['젖은 빨래가 가장 빨리 마르는 조건은?',['햇볕이 강하고 바람이 부는 날','흐리고 바람이 없는 날','비가 오는 날','추운 밤'],0,'온도가 높고 바람이 불수록 <b>증발</b>이 잘 일어나요.'],
+['증발에 대한 설명으로 옳은 것은?',['액체 표면에서 입자가 스스로 움직여 기체로 변한다','고체가 바로 기체로 변한다','기체가 액체로 변한다','액체 속 입자가 멈춘다'],0,'<b>증발</b>은 액체 <b>표면</b>의 입자가 스스로 움직여 공기 중으로 날아가는 현상이에요.'],
+['고체가 액체로 변하는 상태 변화는?',['융해','응고','기화','액화'],0,'고체 → 액체는 <b>융해</b>예요. 반대(액체 → 고체)는 응고예요.'],
+['열에너지를 <b>방출</b>하는 상태 변화로만 짝지은 것은?',['응고, 액화','융해, 기화','융해, 응고','기화, 승화(고체→기체)'],0,'입자 운동이 둔해지는 <b>응고·액화·승화(기체→고체)</b>는 열에너지를 방출해요.'],
+['차가운 컵 표면에 물방울이 맺히는 것과 같은 상태 변화는?',['새벽 풀잎에 이슬이 맺힌다','젖은 빨래가 마른다','얼음이 녹는다','드라이아이스가 작아진다'],0,'공기 중의 수증기가 차가워져 물방울이 되는 <b>액화</b>예요.'],
+['물질의 상태가 변할 때 변하지 <b>않는</b> 것은?',['입자의 종류와 수','입자 배열','입자 사이의 거리','입자 운동의 정도'],0,'상태가 변해도 입자의 <b>종류와 수</b>는 그대로라서 질량이 변하지 않아요.'],
+['고체 → 액체 → 기체로 변할 때 입자 운동은?',['점점 활발해진다','점점 둔해진다','변하지 않는다','둔해졌다가 활발해진다'],0,'열에너지를 흡수할수록 입자 운동이 <b>활발</b>해져요.'],
+['물이 끓는 동안 계속 가열해도 온도가 일정한 까닭은?',['가해 준 열에너지가 상태 변화에 쓰이기 때문','열에너지가 모두 빠져나가기 때문','입자의 수가 줄어들기 때문','입자의 크기가 커지기 때문'],0,'끓는 동안 가해 준 열에너지는 온도를 높이는 대신 <b>상태 변화(기화)</b>에 쓰여요.'],
+['추운 겨울 아침 풀잎에 서리가 생기는 상태 변화는?',['승화(기체→고체)','응고','액화','융해'],0,'수증기(기체)가 바로 얼음(고체)이 되는 <b>승화(기체→고체)</b>예요.'],
+['손 소독제를 바르면 손이 시원해지는 까닭은?',['소독제가 기화하면서 열에너지를 흡수하기 때문','소독제가 액화하면서 열에너지를 방출하기 때문','소독제가 응고하면서 열에너지를 흡수하기 때문','소독제의 입자가 사라지기 때문'],0,'소독제가 <b>기화</b>하면서 손의 열에너지를 <b>흡수</b>해 시원해져요.'],
+['얼음의 녹는점과 물의 어는점을 옳게 비교한 것은?',['0 °C로 같다','녹는점이 더 높다','어는점이 더 높다','물의 양에 따라 다르다'],0,'같은 물질의 녹는점과 어는점은 <b>같아요</b>.'],
+['입자 사이의 거리가 가장 먼 상태는?',['기체','액체','고체','모두 같다'],0,'<b>기체</b>는 입자 사이 거리가 매우 멀고 입자가 자유롭게 움직여요.'],
+['드라이아이스의 크기가 점점 작아질 때 일어나는 일로 옳은 것은?',['승화(고체→기체)가 일어나며 열에너지를 흡수한다','융해가 일어나며 열에너지를 방출한다','기화가 일어나며 열에너지를 방출한다','응고가 일어나며 열에너지를 흡수한다'],0,'드라이아이스는 고체에서 바로 기체가 되는 <b>승화</b>를 하며 열에너지를 <b>흡수</b>해요.'],
+['열에너지를 <b>흡수</b>하는 상태 변화가 <b>아닌</b> 것은?',['액화','융해','기화','승화(고체→기체)'],0,'<b>액화</b>는 입자 운동이 둔해지는 변화로 열에너지를 방출해요.'],
+['촛농이 흘러내리다가 굳는 상태 변화는?',['응고','융해','기화','승화'],0,'액체 촛농이 고체가 되는 <b>응고</b>예요.'],
+['가열 곡선에서 고체와 액체가 함께 있는 구간의 온도는?',['녹는점','끓는점','어는점보다 높은 온도','계속 올라가는 온도'],0,'고체가 녹는 동안 온도는 <b>녹는점</b>에서 일정해요.'],
+['여름날 마당에 물을 뿌리면 시원해지는 까닭은?',['물이 기화하면서 주변의 열에너지를 흡수하기 때문','물이 액화하면서 열에너지를 방출하기 때문','물이 응고하면서 열에너지를 흡수하기 때문','물의 입자가 작아지기 때문'],0,'물이 <b>기화</b>하면서 주변의 열에너지를 <b>흡수</b>해 시원해져요.'],
+['추운 날 과일 창고에 물을 담은 그릇을 두면 과일이 덜 어는 까닭은?',['물이 얼면서 열에너지를 방출하기 때문','물이 얼면서 열에너지를 흡수하기 때문','물이 기화하면서 열에너지를 방출하기 때문','물이 과일의 수분을 빼앗기 때문'],0,'물이 <b>응고</b>할 때 열에너지를 <b>방출</b>해 주변 온도가 덜 내려가요.'],
+['액체 상태의 입자 배열과 운동으로 옳은 것은?',['배열이 비교적 불규칙하고 입자가 서로 자리를 바꾸며 움직인다','배열이 규칙적이고 제자리에서 떨기만 한다','입자 사이가 매우 멀고 매우 빠르게 날아다닌다','입자가 움직이지 않는다'],0,'액체는 입자 배열이 <b>비교적 불규칙</b>하고 입자들이 서로 위치를 바꾸며 움직여요.'],
+['물이 얼어 얼음이 될 때 부피는?',['늘어난다','줄어든다','변하지 않는다','늘었다가 줄어든다'],0,'대부분의 물질은 응고할 때 부피가 줄지만, <b>물은 예외</b>로 얼음이 될 때 부피가 <b>늘어나요</b>.'],
+['비닐봉지에 아세톤을 넣고 입구를 막아 가열했더니 봉지가 부풀었다. 이때 아세톤의 질량은?',['변하지 않는다','늘어난다','줄어든다','0이 된다'],0,'아세톤이 기화해 부피는 늘었지만 입자의 수는 그대로라 <b>질량은 변하지 않아요</b>.'],
+['냉동실 벽에 성에가 끼는 것과 같은 상태 변화는?',['서리가 생긴다','고드름이 생긴다','이슬이 맺힌다','나프탈렌이 작아진다'],0,'둘 다 수증기가 바로 얼음이 되는 <b>승화(기체→고체)</b>예요.']];
+const QN=10;let Qz=[],qi=0;
+function newQuiz(){Qz=[...BANK].sort(()=>Math.random()-.5).slice(0,QN).map(([q,o,a,e])=>{const idx=o.map((_,i)=>i).sort(()=>Math.random()-.5);return{q,o:idx.map(i=>o[i]),a:idx.indexOf(a),e,pick:null}});
+ $('#qs').innerHTML=Qz.map((x,i)=>`<div class="card qc"><div class="n">문제 ${i+1}</div><h2>${x.q}</h2>${x.o.map((t,j)=>`<button class="op" data-q="${i}" data-j="${j}">${'①②③④'[j]} ${t}</button>`).join('')}<div class="ex" id="ex${i}"></div></div>`).join('');
+ $('#qs').scrollLeft=0;qi=0;$('#qscore').textContent='';updQ()}
+function updQ(){$('#qi').textContent=`${qi+1} / ${QN}`;$('#dots').innerHTML=Qz.map((x,i)=>`<i class="${i==qi?'on':''} ${x.pick==null?'':x.pick==x.a?'r':'w'}"></i>`).join('')}
+$('#qs').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j,x=Qz[i];if(x.pick!=null)return;x.pick=j;
+ document.querySelectorAll(`.op[data-q="${i}"]`).forEach(o=>{const k=+o.dataset.j;if(k==x.a)o.classList.add('ok');else if(k==j)o.classList.add('bad')});
+ const ex=$('#ex'+i);ex.innerHTML=(j==x.a?'⭕ 정답이에요! ':'❌ 아쉬워요. ')+x.e;ex.classList.add('show');updQ();
+ const dn=Qz.filter(q=>q.pick!=null);if(dn.length==QN)$('#qscore').textContent=`${QN}문제 중 ${dn.filter(q=>q.pick==q.a).length}문제 맞힘 · `};
+const go=i=>{qi=Math.max(0,Math.min(QN-1,i));const c=$('#qs').children[qi];$('#qs').scrollTo({left:c.offsetLeft-$('#qs').offsetLeft,behavior:'smooth'});updQ()};
+$('#qp').onclick=()=>go(qi-1);$('#qn').onclick=()=>go(qi+1);$('#qnew').onclick=newQuiz;
+$('#qs').addEventListener('scroll',()=>{const w=$('#qs').clientWidth+14,i=Math.round($('#qs').scrollLeft/w);if(i!=qi){qi=i;updQ()}},{passive:true});
+newQuiz();show();
+
+/* 반복 */
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(run){const c=CH[run.k];run.t+=dt;b1.temp=c.h?Math.min(1,.4+run.t*.15):Math.max(0,.6-run.t*.15);const target=Math.min(36,Math.floor(run.t/3*36));
+  while(run&&run.n<target){const p=b1.pick(c.f,c.t);if(!p){break}b1.conv(p,c.t);run.n++}if(run.t>3.4)endCh()}
+ else b1.temp=cur=='S'?.3:cur=='L'?.5:.6;
+ if(tab=='m'&&mode=='sim'){stepD(dt);drawD();stepE(dt);drawE()}
+ if(tab=='p'&&mode=='sim'){b1.step(dt);b1.draw(dt)}
+ if(tab=='c'&&mode=='sim'){tick2(dt);b3.step(dt);b3.draw(dt)}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+<a href="../" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>

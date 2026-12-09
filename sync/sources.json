@@ -1,23 +1,138 @@
 [
-  {"id": "heart",       "artifact": "https://claude.ai/artifact/FpzSG7sYUVy6T3XY6NCb8n", "file": "life-science/heart.html",        "back": "../#life-science"},
-  {"id": "nephron",     "artifact": "https://claude.ai/artifact/G5g5UhCVj6PEkr4VA6gqD7", "file": "life-science/nephron.html",      "back": "../#life-science"},
-  {"id": "diurnal",     "artifact": "https://claude.ai/artifact/TphDiwA8pMVV7nTtue9WDC", "file": "earth-science/diurnal.html",     "back": "../#earth-science"},
-  {"id": "sun-annual",  "artifact": "https://claude.ai/artifact/6b1uPbB9ynRJw6JcMNCUvn", "file": "earth-science/sun-annual.html",  "back": "../#earth-science"},
-  {"id": "moon-phases", "artifact": "https://claude.ai/artifact/JP5wrEWMpwbkUsebvssfwT", "file": "earth-science/moon-phases.html", "back": "../#earth-science"},
-  {"id": "eclipse",     "artifact": "https://claude.ai/artifact/GyQLu71BWhpffxf1gBYeeB", "file": "earth-science/eclipse.html",     "back": "../#earth-science"},
-  {"id": "light-distance", "artifact": "https://claude.ai/artifact/RRQ8JkV2SNWcQn1iEodUap", "file": "earth-science/light-distance.html", "back": "../#earth-science"},
-  {"id": "star-distance", "artifact": "https://claude.ai/artifact/JNjExJJnZixNcnyPmZjGYU", "file": "earth-science/star-distance.html", "back": "../#earth-science"},
-  {"id": "gas-exchange", "artifact": "https://claude.ai/artifact/BP4S5AYEB6y2nte1atmuiM", "file": "life-science/gas-exchange.html", "back": "../#life-science"},
-  {"id": "organ-systems", "artifact": "https://claude.ai/artifact/3q2BZp8zjgQGDpZhDynjQE", "file": "life-science/organ-systems.html", "back": "../#life-science", "extra": ["organ-anatomy.json", "organ-anatomy.b64.txt"]},
-  {"id": "forces", "artifact": "https://claude.ai/artifact/LyrBASjGLc9iU42Pt1SDbP", "file": "physics/forces.html", "back": "../#physics"},
-  {"id": "ohm", "artifact": "https://claude.ai/artifact/4GEPzDFz7rAU56MsHqndW6", "file": "physics/ohm.html", "back": "../#physics"},
-  {"id": "induction", "artifact": "https://claude.ai/artifact/MQB54nwvBqP4kUnxgNFzYT", "file": "physics/induction.html", "back": "../#physics"},
-  {"id": "energy", "artifact": "https://claude.ai/artifact/1ZyBaXCqgTH7kxNrmSET5o", "file": "physics/energy.html", "back": "../#physics"},
-  {"id": "free-fall", "artifact": "https://claude.ai/artifact/KakVKMxip6dPppvDrTBLvU", "file": "physics/free-fall.html", "back": "../#physics"},
-  {"id": "heredity", "artifact": "https://claude.ai/artifact/XYu2baQngD11QFLwjT4sp9", "file": "life-science/heredity.html", "back": "../#life-science"},
-  {"id": "cell-division", "artifact": "https://claude.ai/artifact/YUifg88VgPPU7sgDs43n9U", "file": "life-science/cell-division.html", "back": "../#life-science"},
-  {"id": "mirror-lens", "artifact": "https://claude.ai/artifact/RBwtuSgJxtxasnbginzTYg", "file": "physics/mirror-lens.html", "back": "../#physics"},
-  {"id": "ion-precipitation", "artifact": "https://claude.ai/artifact/3bPXztFHHWikd5jt5P2pXe", "file": "chemistry/ion-precipitation.html", "back": "../#chemistry"},
-  {"id": "mass-conservation", "artifact": "https://claude.ai/artifact/EwAREMZG43N8z8BkfFiH2K", "file": "chemistry/mass-conservation.html", "back": "../#chemistry"},
-  {"id": "dictionary",  "artifact": "https://claude.ai/artifact/CZrgLo28mfjQFPRJ2UR4K6", "file": "helper/dictionary.html",       "back": "../"}
+  {
+    "id": "heart",
+    "artifact": "https://claude.ai/artifact/FpzSG7sYUVy6T3XY6NCb8n",
+    "file": "life-science/heart.html",
+    "back": "../#life-science"
+  },
+  {
+    "id": "nephron",
+    "artifact": "https://claude.ai/artifact/G5g5UhCVj6PEkr4VA6gqD7",
+    "file": "life-science/nephron.html",
+    "back": "../#life-science"
+  },
+  {
+    "id": "diurnal",
+    "artifact": "https://claude.ai/artifact/TphDiwA8pMVV7nTtue9WDC",
+    "file": "earth-science/diurnal.html",
+    "back": "../#earth-science"
+  },
+  {
+    "id": "sun-annual",
+    "artifact": "https://claude.ai/artifact/6b1uPbB9ynRJw6JcMNCUvn",
+    "file": "earth-science/sun-annual.html",
+    "back": "../#earth-science"
+  },
+  {
+    "id": "moon-phases",
+    "artifact": "https://claude.ai/artifact/JP5wrEWMpwbkUsebvssfwT",
+    "file": "earth-science/moon-phases.html",
+    "back": "../#earth-science"
+  },
+  {
+    "id": "eclipse",
+    "artifact": "https://claude.ai/artifact/GyQLu71BWhpffxf1gBYeeB",
+    "file": "earth-science/eclipse.html",
+    "back": "../#earth-science"
+  },
+  {
+    "id": "light-distance",
+    "artifact": "https://claude.ai/artifact/RRQ8JkV2SNWcQn1iEodUap",
+    "file": "earth-science/light-distance.html",
+    "back": "../#earth-science"
+  },
+  {
+    "id": "star-distance",
+    "artifact": "https://claude.ai/artifact/JNjExJJnZixNcnyPmZjGYU",
+    "file": "earth-science/star-distance.html",
+    "back": "../#earth-science"
+  },
+  {
+    "id": "gas-exchange",
+    "artifact": "https://claude.ai/artifact/BP4S5AYEB6y2nte1atmuiM",
+    "file": "life-science/gas-exchange.html",
+    "back": "../#life-science"
+  },
+  {
+    "id": "organ-systems",
+    "artifact": "https://claude.ai/artifact/3q2BZp8zjgQGDpZhDynjQE",
+    "file": "life-science/organ-systems.html",
+    "back": "../#life-science",
+    "extra": [
+      "organ-anatomy.json",
+      "organ-anatomy.b64.txt"
+    ]
+  },
+  {
+    "id": "forces",
+    "artifact": "https://claude.ai/artifact/LyrBASjGLc9iU42Pt1SDbP",
+    "file": "physics/forces.html",
+    "back": "../#physics"
+  },
+  {
+    "id": "ohm",
+    "artifact": "https://claude.ai/artifact/4GEPzDFz7rAU56MsHqndW6",
+    "file": "physics/ohm.html",
+    "back": "../#physics"
+  },
+  {
+    "id": "induction",
+    "artifact": "https://claude.ai/artifact/MQB54nwvBqP4kUnxgNFzYT",
+    "file": "physics/induction.html",
+    "back": "../#physics"
+  },
+  {
+    "id": "energy",
+    "artifact": "https://claude.ai/artifact/1ZyBaXCqgTH7kxNrmSET5o",
+    "file": "physics/energy.html",
+    "back": "../#physics"
+  },
+  {
+    "id": "free-fall",
+    "artifact": "https://claude.ai/artifact/KakVKMxip6dPppvDrTBLvU",
+    "file": "physics/free-fall.html",
+    "back": "../#physics"
+  },
+  {
+    "id": "heredity",
+    "artifact": "https://claude.ai/artifact/XYu2baQngD11QFLwjT4sp9",
+    "file": "life-science/heredity.html",
+    "back": "../#life-science"
+  },
+  {
+    "id": "cell-division",
+    "artifact": "https://claude.ai/artifact/YUifg88VgPPU7sgDs43n9U",
+    "file": "life-science/cell-division.html",
+    "back": "../#life-science"
+  },
+  {
+    "id": "mirror-lens",
+    "artifact": "https://claude.ai/artifact/RBwtuSgJxtxasnbginzTYg",
+    "file": "physics/mirror-lens.html",
+    "back": "../#physics"
+  },
+  {
+    "id": "ion-precipitation",
+    "artifact": "https://claude.ai/artifact/3bPXztFHHWikd5jt5P2pXe",
+    "file": "chemistry/ion-precipitation.html",
+    "back": "../#chemistry"
+  },
+  {
+    "id": "mass-conservation",
+    "artifact": "https://claude.ai/artifact/EwAREMZG43N8z8BkfFiH2K",
+    "file": "chemistry/mass-conservation.html",
+    "back": "../#chemistry"
+  },
+  {
+    "id": "dictionary",
+    "artifact": "https://claude.ai/artifact/CZrgLo28mfjQFPRJ2UR4K6",
+    "file": "helper/dictionary.html",
+    "back": "../"
+  },
+  {
+    "id": "state-change",
+    "artifact": "https://claude.ai/artifact/6aD4uN488epgAtPZMfokXK",
+    "file": "chemistry/state-change.html",
+    "back": "../"
+  }
 ]
