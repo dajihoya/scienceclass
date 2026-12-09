@@ -18,5 +18,6 @@
   {"id": "cell-division", "artifact": "https://claude.ai/artifact/YUifg88VgPPU7sgDs43n9U", "file": "life-science/cell-division.html", "back": "../#life-science"},
   {"id": "mirror-lens", "artifact": "https://claude.ai/artifact/RBwtuSgJxtxasnbginzTYg", "file": "physics/mirror-lens.html", "back": "../#physics"},
   {"id": "ion-precipitation", "artifact": "https://claude.ai/artifact/3bPXztFHHWikd5jt5P2pXe", "file": "chemistry/ion-precipitation.html", "back": "../#chemistry"},
-  {"id": "mass-conservation", "artifact": "https://claude.ai/artifact/EwAREMZG43N8z8BkfFiH2K", "file": "chemistry/mass-conservation.html", "back": "../#chemistry"}
+  {"id": "mass-conservation", "artifact": "https://claude.ai/artifact/EwAREMZG43N8z8BkfFiH2K", "file": "chemistry/mass-conservation.html", "back": "../#chemistry"},
+  {"id": "dictionary",  "artifact": "https://claude.ai/artifact/CZrgLo28mfjQFPRJ2UR4K6", "file": "helper/dictionary.html",       "back": "../"}
 ]
