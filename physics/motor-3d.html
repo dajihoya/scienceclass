@@ -44,6 +44,9 @@ button:active{transform:scale(.95)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
 .rule{background:#F5F1FF;border-radius:12px;padding:8px 11px;color:#5B4B8A;font-size:15px;line-height:1.6}
 .hand{display:block;width:100%;max-width:640px;height:auto;border-radius:12px;margin:2px auto 8px;font-family:'Jua',sans-serif;font-size:14px}
+.seg{display:flex;background:#F0F1FA;border-radius:999px;padding:4px;gap:4px;margin-bottom:10px}
+.seg button{flex:1;background:transparent;color:#6A6FA8;padding:9px 10px;font-size:16px}
+.seg button.sel{background:#8B5CF6;color:#fff}
 .k{display:inline-block;border-radius:6px;padding:0 6px;color:#fff;font-size:13px}
 .box{background:#F5F6FD;border-radius:12px;padding:9px 11px;font-size:15.5px}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}}
@@ -61,13 +64,14 @@ button:active{transform:scale(.95)}
       <div class="legend"><span><i style="background:#2FA36B"></i>자기장 (N극→S극)</span><span><i style="background:#F2822F"></i>전류</span><span><i style="background:#8B5CF6"></i>힘</span></div>
       <div class="box" style="margin-top:8px">코일이 반 바퀴 돌 때마다 <b style="font-weight:400;color:#B07A10">정류자</b>와 브러시가 코일에 흐르는 전류의 방향을 바꿔 줘요. 그래서 N극 쪽 변은 늘 위로, S극 쪽 변은 늘 아래로 힘을 받아 코일이 한 방향으로 계속 회전해요.</div>
     </div>
-    <div class="card"><h2>✋ 오른손 법칙</h2><img class="hand" src="hand-right-rule.png" alt="오른손 법칙 그림"><div class="rule">
-      오른손의 <span class="k" style="background:#2FA36B">네 손가락</span>을 자기장 방향(N극→S극)으로, <span class="k" style="background:#F2822F">엄지손가락</span>을 전류 방향으로 향하게 하면 <span class="k" style="background:#8B5CF6">손바닥</span>이 향하는 방향이 힘의 방향이에요.</div>
-    </div>
-    <div class="card"><h2>🤚 플레밍의 왼손 법칙</h2><img class="hand" src="hand-left-rule.png" alt="플레밍의 왼손 법칙 그림"><div class="rule">
+    <div class="card"><div class="seg" id="rt"><button class="sel" data-p="pr">✋ 오른손 법칙</button><button data-p="pl">🤚 플레밍의 왼손 법칙</button></div>
+      <div class="rp" id="pr"><img class="hand" src="hand-right-rule.png" alt="오른손 법칙 그림"><div class="rule">
+      오른손의 <span class="k" style="background:#2FA36B">네 손가락</span>을 자기장 방향(N극→S극)으로, <span class="k" style="background:#F2822F">엄지손가락</span>을 전류 방향으로 향하게 하면 <span class="k" style="background:#8B5CF6">손바닥</span>이 향하는 방향이 힘의 방향이에요.</div></div>
+      <div class="rp" id="pl" hidden><img class="hand" src="hand-left-rule.png" alt="플레밍의 왼손 법칙 그림"><div class="rule">
       왼손의 세 손가락을 서로 직각으로 펴요.<br><span class="k" style="background:#8B5CF6">엄지</span> = 힘 · <span class="k" style="background:#2FA36B">검지</span> = 자기장 · <span class="k" style="background:#F2822F">중지</span> = 전류</div>
-      <div style="color:#6A6FA8;font-size:13px;margin-top:6px">두 법칙 모두 같은 힘의 방향을 알려 줘요.</div>
+      <div style="color:#6A6FA8;font-size:13px;margin-top:6px">두 법칙 모두 같은 힘의 방향을 알려 줘요.</div></div>
     </div>
+<script>document.querySelectorAll('#rt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rt button').forEach(x=>x.classList.toggle('sel',x===b));document.querySelectorAll('.rp').forEach(p=>p.hidden=p.id!==b.dataset.p)});</script>
   </div>
 </div>
 <script src="three-d-stage.js"></script>
