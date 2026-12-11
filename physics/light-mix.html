@@ -255,10 +255,10 @@ function rg(x,y,r,rf,st=[[0,1.25],[.45,1],[1,.42]],ox=-.35,oy=-.42){const g=x2.c
 function lg(x0,y0,x1,y1,rf,st){const g=x2.createLinearGradient(x0,y0,x1,y1);st.forEach(([p,k])=>g.addColorStop(p,cl(rf,k)));return g}
 function spec(x,y,rx,ry,a,r=-.5){if(!L2.some(v=>v))return;x2.save();x2.globalAlpha=a;x2.fillStyle=cl([1,1,1]);x2.beginPath();x2.ellipse(x,y,rx,ry,r,0,7);x2.fill();x2.restore()}
 // 귀여운 얼굴 (볼 터치도 비춘 빛에 따라 색이 바뀜)
-function cute(cx,cy,s){x2.save();x2.fillStyle=cl([1,.55,.6],.85);x2.globalAlpha=.55;[-1,1].forEach(k=>{x2.beginPath();x2.ellipse(cx+k*s*.48,cy+s*.16,s*.13,s*.08,0,0,7);x2.fill()});x2.globalAlpha=1;
+function cute(cx,cy,s,mo=.1){x2.save();x2.fillStyle=cl([1,.55,.6],.85);x2.globalAlpha=.55;[-1,1].forEach(k=>{x2.beginPath();x2.ellipse(cx+k*s*.48,cy+s*.16,s*.13,s*.08,0,0,7);x2.fill()});x2.globalAlpha=1;
  x2.fillStyle='#1B1D2B';[-1,1].forEach(k=>{x2.beginPath();x2.ellipse(cx+k*s*.3,cy,s*.075,s*.095,0,0,7);x2.fill()});
  x2.fillStyle='rgba(255,255,255,.9)';[-1,1].forEach(k=>{x2.beginPath();x2.arc(cx+k*s*.3+s*.025,cy-s*.035,s*.028,0,7);x2.fill()});
- x2.strokeStyle='#1B1D2B';x2.lineWidth=Math.max(2,s*.035);x2.lineCap='round';x2.beginPath();x2.arc(cx,cy+s*.1,s*.11,.15*Math.PI,.85*Math.PI);x2.stroke();x2.restore()}
+ x2.strokeStyle='#1B1D2B';x2.lineWidth=Math.max(2,s*.035);x2.lineCap='round';x2.beginPath();x2.arc(cx,cy+s*mo,s*.11,.15*Math.PI,.85*Math.PI);x2.stroke();x2.restore()}
 function shadow(w,y=170,a=.5){x2.fillStyle=`rgba(0,0,0,${a})`;x2.beginPath();x2.ellipse(0,y,w,16,0,0,7);x2.fill()}
 function draw2(){x2.fillStyle='#05060C';x2.fillRect(0,0,W2,H2);
  const lit=L2.some(v=>v);
@@ -283,7 +283,7 @@ function draw2(){x2.fillStyle='#05060C';x2.fillRect(0,0,W2,H2);
   bp();x2.fillStyle=lg(0,-30,0,70,rf,[[0,1.2],[.35,1],[.75,.75],[1,.45]]);x2.fill();x2.strokeStyle=OL;x2.lineWidth=2;x2.stroke();
   x2.fillStyle=cl([.3,.22,.1]);x2.beginPath();x2.ellipse(-163,-55,9,7,.6,0,7);x2.fill();
   x2.fillStyle=lg(160,-90,180,-70,[.45,.5,.15],[[0,1],[1,.5]]);x2.beginPath();x2.moveTo(163,-80);x2.lineTo(178,-104);x2.lineTo(188,-98);x2.lineTo(172,-72);x2.closePath();x2.fill();
-  if(L2.some(v=>v)){x2.save();x2.globalAlpha=.3;x2.strokeStyle=cl([1,1,1]);x2.lineWidth=7;x2.beginPath();x2.moveTo(-120,-25);x2.quadraticCurveTo(-5,75,120,-45);x2.stroke();x2.restore()}cute(0,32,70)}
+  if(L2.some(v=>v)){x2.save();x2.globalAlpha=.3;x2.strokeStyle=cl([1,1,1]);x2.lineWidth=7;x2.beginPath();x2.moveTo(-120,-25);x2.quadraticCurveTo(-5,75,120,-45);x2.stroke();x2.restore()}cute(0,14,56)}
  else if(o===2){ // 잎
   shadow(150,150,.4);x2.rotate(-.3);
   const lp=()=>{x2.beginPath();x2.moveTo(-150,0);x2.bezierCurveTo(-90,-110,80,-120,170,0);x2.bezierCurveTo(80,110,-90,105,-150,0);x2.closePath()};
@@ -303,9 +303,9 @@ function draw2(){x2.fillStyle='#05060C';x2.fillRect(0,0,W2,H2);
   x2.fillStyle=rg(0,72,98,rf,sn);x2.beginPath();x2.arc(0,72,96,0,7);x2.fill();x2.strokeStyle=OL;x2.lineWidth=2;x2.stroke();
   x2.fillStyle=rg(0,-72,72,rf,sn);x2.beginPath();x2.arc(0,-72,66,0,7);x2.fill();x2.stroke();
   x2.strokeStyle=cl([.45,.3,.15],.9);x2.lineWidth=5;[[-1],[1]].forEach(([d])=>{x2.beginPath();x2.moveTo(d*80,30);x2.lineTo(d*165,-25);x2.moveTo(d*140,-9);x2.lineTo(d*150,-40);x2.stroke()});
-  cute(0,-96,70);x2.fillStyle='#141519';
+  cute(0,-98,70,.32);x2.fillStyle='#141519';
   [30,70,110].forEach(y=>{x2.beginPath();x2.arc(0,y-10,6,0,7);x2.fill()});
-  x2.fillStyle=lg(0,-78,0,-62,[1,.45,.05],[[0,1],[1,.6]]);x2.beginPath();x2.moveTo(-2,-78);x2.lineTo(55,-68);x2.lineTo(-2,-60);x2.closePath();x2.fill();
+  x2.fillStyle=lg(0,-90,0,-79,[1,.45,.05],[[0,1],[1,.6]]);x2.beginPath();x2.moveTo(-1,-90);x2.lineTo(42,-84);x2.lineTo(-1,-79);x2.closePath();x2.fill();
   spec(-30,-100,10,16,.25);spec(-40,30,14,26,.2)}
 x2.restore();
  x2.fillStyle='#9AA0C4';x2.font='24px IsYun,sans-serif';x2.textAlign='center';x2.fillText(OB[ob].n,450,H2-14);
