@@ -141,6 +141,8 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
 .qb-tabs button.on{background:var(--qb-main,#333);border-color:var(--qb-main,#333);color:#fff}
 </style><style id="shared-mag-review-style">
 .mag-review{display:flex;flex-direction:column;gap:16px;margin-top:16px}.mag-review[hidden],.mag-topic[hidden]{display:none!important}.mag-topic-tabs{display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap}.mag-topic-tabs button{flex:1;min-width:64px}.mag-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}.mag-tile{min-width:0;background:#FFFDF8;border:1.5px solid var(--light);border-radius:14px;padding:10px;text-align:center}.mag-tile h3{margin:0 0 4px;color:var(--green)}.mag-figure{display:block;width:100%;height:auto;max-width:390px;margin:0 auto;overflow:hidden}.mag-hand-crop{max-width:390px;border-radius:10px}.mag-summary{margin-top:10px;background:var(--cream);border-radius:12px;padding:10px 14px;line-height:1.55;word-break:keep-all}.mag-key{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}.mag-review .cmp{min-width:520px}.mag-review .mag-figure text{font-family:var(--body)!important}@media(max-width:700px){.mag-tiles{grid-template-columns:1fr}.mag-figure{max-width:320px}.mag-topic-tabs{gap:5px}.mag-topic-tabs button{padding:7px 9px}}
+</style><style id="review-switch-style">
+.review-switch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;background:var(--cream);border-radius:14px;padding:5px}.review-switch .btn{flex:1 1 0;min-width:0;border-radius:10px;border:0;background:transparent;color:var(--green);line-height:1.35;white-space:normal;word-break:keep-all;font-size:17px;padding:9px 10px}.review-switch .btn.on{background:var(--dark);color:white}.wire-summary-card [hidden],.shared-review-card [hidden]{display:none!important}.wire-summary-card .concl{margin-top:0}.wire-summary-card .concl.show{display:block}.wire-summary-card,.shared-review-card{min-width:0}@media(max-width:480px){.review-switch .btn{font-size:15px;padding:8px 5px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -175,7 +177,22 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
         <button class="btn" id="bView">↺ 처음 시점으로</button>
       </div>
     </div>
-    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>막대자석 주위의 자기장과 비슷한 모양 · <b>내부</b>: 나란한 직선 모양</div></div><div class="sm"><span>방향</span><div>네 손가락: 전류 방향 → 엄지손가락: 내부 자기장 방향(N극)</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 코일을 많이 감을수록 세다</div></div></div></div>
+    <div class="card wire-summary-card">
+      <div class="review-switch" role="tablist" aria-label="자기장과 탐구 결과 정리">
+        <button type="button" class="btn on" role="tab" aria-selected="true" aria-controls="p1WireSummary" data-review-select="concept">이 도선의 자기장 정리</button>
+        <button type="button" class="btn" id="bConcl" role="tab" aria-selected="false" aria-controls="concl" data-review-select="result">탐구 결과 정리</button>
+      </div>
+      <div id="p1WireSummary" role="tabpanel" data-review-pane="concept"><div class="sumx"><div class="sm"><span>모양</span><div>막대자석 주위의 자기장과 비슷한 모양 · <b>내부</b>: 나란한 직선 모양</div></div><div class="sm"><span>방향</span><div>네 손가락: 전류 방향 → 엄지손가락: 내부 자기장 방향(N극)</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 코일을 많이 감을수록 세다</div></div></div></div>
+      <div class="concl show" id="concl" role="tabpanel" data-review-pane="result" hidden>
+          <ul class="find" style="margin:0">
+            <li>전류가 흐르는 코일 주위에는 자기장이 생긴다.</li>
+            <li>코일 주위의 자기장 모양은 막대자석 주위의 자기장 모양과 비슷하다.</li>
+            <li>코일 내부에서는 자기장의 방향이 한쪽으로 거의 일정하다.</li>
+            <li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li>
+            <li>전류의 세기가 셀수록 자기장이 세다.</li>
+          </ul>
+        </div>
+    </div>
     
     </div>
     <div class="col">
@@ -202,19 +219,7 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
         <h2>탐구 미션 <span class="badge" id="misCnt">0 / 6</span></h2>
         <ul class="mis" id="mis"></ul>
       </div>
-      <div class="card note">
-        <h2>탐구 결과 정리</h2>
-        <button class="btn gold" id="bConcl">결과 보기</button>
-        <div class="concl" id="concl">
-          <ul class="find" style="margin:0">
-            <li>전류가 흐르는 코일 주위에는 자기장이 생긴다.</li>
-            <li>코일 주위의 자기장 모양은 막대자석 주위의 자기장 모양과 비슷하다.</li>
-            <li>코일 내부에서는 자기장의 방향이 한쪽으로 거의 일정하다.</li>
-            <li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li>
-            <li>전류의 세기가 셀수록 자기장이 세다.</li>
-          </ul>
-        </div>
-      </div>
+      
     </div>
   </div>
 </section>
@@ -251,7 +256,14 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
   </div>
   <div class="grid">
     <div class="col">
-    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>도선을 중심으로 한 <b>동심원</b> 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 전류 방향 → 네 손가락: 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
+    <div class="card wire-summary-card">
+      <div class="review-switch" role="tablist" aria-label="자기장과 탐구 결과 정리">
+        <button type="button" class="btn on" role="tab" aria-selected="true" aria-controls="p3WireSummary" data-review-select="concept">이 도선의 자기장 정리</button>
+        <button type="button" class="btn" id="swCB" role="tab" aria-selected="false" aria-controls="swCc" data-review-select="result">탐구 결과 정리</button>
+      </div>
+      <div id="p3WireSummary" role="tabpanel" data-review-pane="concept"><div class="sumx"><div class="sm"><span>모양</span><div>도선을 중심으로 한 <b>동심원</b> 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 전류 방향 → 네 손가락: 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
+      <div class="concl show" id="swCc" role="tabpanel" data-review-pane="result" hidden><ul class="find" style="margin:0"><li>전류가 흐르는 직선 도선 주위에는 도선을 중심으로 한 동심원 모양의 자기장이 생긴다.</li><li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li><li>전류가 셀수록, 도선에 가까울수록 자기장이 세다.</li></ul></div>
+    </div>
     
     </div>
     <div class="col">
@@ -262,8 +274,7 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
         오른손 <b>엄지손가락</b>을 <b>전류의 방향</b>으로 하고 도선을 감아쥐면, <b>네 손가락</b>이 감아쥐는 방향이 <b>자기장의 방향</b>이에요.
       </div>
       <div class="card"><h2>탐구 미션 <span class="badge" id="swCnt">0 / 4</span></h2><ul class="mis" id="swMis"></ul></div>
-      <div class="card note"><h2>탐구 결과 정리</h2><button class="btn gold" id="swCB">결과 보기</button>
-        <div class="concl" id="swCc"><ul class="find" style="margin:0"><li>전류가 흐르는 직선 도선 주위에는 도선을 중심으로 한 동심원 모양의 자기장이 생긴다.</li><li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li><li>전류가 셀수록, 도선에 가까울수록 자기장이 세다.</li></ul></div></div>
+      
     </div>
   </div>
 </section>
@@ -276,7 +287,14 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
       <div class="ctrl"><button class="btn" id="clLine">자기력선 보기</button><button class="btn" id="clAdd">나침반 추가</button><button class="btn" id="clReset">처음 배치로</button></div>
       <div class="hint">원형 도선이 판을 수직으로 뚫고 지나가요. 판을 뚫는 두 곳에서 전류 방향이 서로 반대예요(⊙, ⊗).</div>
     </div>
-    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>도선 가까이: 원 모양 · <b>중심</b>: 직선 모양</div></div><div class="sm"><span>방향</span><div>네 손가락: 전류 방향 → 엄지손가락: 중심의 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록 세다</div></div></div></div>
+    <div class="card wire-summary-card">
+      <div class="review-switch" role="tablist" aria-label="자기장과 탐구 결과 정리">
+        <button type="button" class="btn on" role="tab" aria-selected="true" aria-controls="p4WireSummary" data-review-select="concept">이 도선의 자기장 정리</button>
+        <button type="button" class="btn" id="clCB" role="tab" aria-selected="false" aria-controls="clCc" data-review-select="result">탐구 결과 정리</button>
+      </div>
+      <div id="p4WireSummary" role="tabpanel" data-review-pane="concept"><div class="sumx"><div class="sm"><span>모양</span><div>도선 가까이: 원 모양 · <b>중심</b>: 직선 모양</div></div><div class="sm"><span>방향</span><div>네 손가락: 전류 방향 → 엄지손가락: 중심의 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록 세다</div></div></div></div>
+      <div class="concl show" id="clCc" role="tabpanel" data-review-pane="result" hidden><ul class="find" style="margin:0"><li>원형 도선 가까이에서는 도선을 중심으로 원 모양의 자기장이 생긴다.</li><li>원형 도선 중심에서는 자기장이 직선 모양이고, 방향이 한쪽으로 일정하다.</li><li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li></ul></div>
+    </div>
     
     </div>
     <div class="col">
@@ -299,8 +317,7 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
         오른손 <b>네 손가락</b>을 원형 도선에 흐르는 <b>전류의 방향</b>으로 감아쥐면, <b>엄지손가락</b>이 가리키는 방향이 원형 도선 <b>중심의 자기장 방향</b>이에요. 도선 가까이에서는 직선 도선처럼 도선을 중심으로 원 모양 자기장이 생겨요.
       </div>
       <div class="card"><h2>탐구 미션 <span class="badge" id="clCnt">0 / 4</span></h2><ul class="mis" id="clMis"></ul></div>
-      <div class="card note"><h2>탐구 결과 정리</h2><button class="btn gold" id="clCB">결과 보기</button>
-        <div class="concl" id="clCc"><ul class="find" style="margin:0"><li>원형 도선 가까이에서는 도선을 중심으로 원 모양의 자기장이 생긴다.</li><li>원형 도선 중심에서는 자기장이 직선 모양이고, 방향이 한쪽으로 일정하다.</li><li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li></ul></div></div>
+      
     </div>
   </div>
 </section>
@@ -313,7 +330,14 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
       <div class="ctrl"><button class="btn gold" id="sqAddUp">도선 위에 나침반 놓기</button><button class="btn" id="sqAddDn">도선 아래에 나침반 놓기</button><button class="btn" id="sqReset">처음 배치로</button></div>
       <div class="hint">사각 도선이 책상 위에 놓여 있어요. 금색 꼬리표 = 도선 <b>위</b> 나침반, 남색 꼬리표 = 도선 <b>아래</b> 나침반. 도선 근처에 놓으면 도선 위에 딱 붙어요.</div>
     </div>
-    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>각 변마다 직선 도선처럼 원 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 그 변의 전류 방향 → 도선 위와 아래에서 자기장 방향이 <b>반대</b></div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
+    <div class="card wire-summary-card">
+      <div class="review-switch" role="tablist" aria-label="자기장과 탐구 결과 정리">
+        <button type="button" class="btn on" role="tab" aria-selected="true" aria-controls="p5WireSummary" data-review-select="concept">이 도선의 자기장 정리</button>
+        <button type="button" class="btn" id="sqCB" role="tab" aria-selected="false" aria-controls="sqCc" data-review-select="result">탐구 결과 정리</button>
+      </div>
+      <div id="p5WireSummary" role="tabpanel" data-review-pane="concept"><div class="sumx"><div class="sm"><span>모양</span><div>각 변마다 직선 도선처럼 원 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 그 변의 전류 방향 → 도선 위와 아래에서 자기장 방향이 <b>반대</b></div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
+      <div class="concl show" id="sqCc" role="tabpanel" data-review-pane="result" hidden><ul class="find" style="margin:0"><li>사각 도선의 각 변 주위에도 직선 도선처럼 원 모양의 자기장이 생긴다.</li><li>도선 위와 도선 아래에서 자기장의 방향은 서로 반대이다.</li><li>그래서 나침반을 도선 위에 놓을 때와 아래에 놓을 때 바늘이 반대 방향으로 돌아간다.</li></ul></div>
+    </div>
     
     </div>
     <div class="col">
@@ -336,8 +360,7 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
         엄지손가락을 그 변의 <b>전류 방향</b>으로 하고 감아쥐면, 도선 <b>위</b>를 지나는 손가락과 도선 <b>아래</b>를 지나는 손가락의 방향이 서로 반대예요. 그래서 나침반을 도선 위에 놓을 때와 아래에 놓을 때 바늘이 반대쪽으로 돌아가요.<div class="hint" id="sqMsg"></div>
       </div>
       <div class="card"><h2>탐구 미션 <span class="badge" id="sqCnt">0 / 4</span></h2><ul class="mis" id="sqMis"></ul></div>
-      <div class="card note"><h2>탐구 결과 정리</h2><button class="btn gold" id="sqCB">결과 보기</button>
-        <div class="concl" id="sqCc"><ul class="find" style="margin:0"><li>사각 도선의 각 변 주위에도 직선 도선처럼 원 모양의 자기장이 생긴다.</li><li>도선 위와 도선 아래에서 자기장의 방향은 서로 반대이다.</li><li>그래서 나침반을 도선 위에 놓을 때와 아래에 놓을 때 바늘이 반대 방향으로 돌아간다.</li></ul></div></div>
+      
     </div>
   </div>
 </section>
@@ -346,15 +369,17 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
 </section>
 
 <section id="sharedMagReview" class="mag-review" aria-label="공통 자기장 정리">
-<div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="co" id="sharedMagCompare"></div></div>
-<div class="card"><h2>그림으로 정리하는 전류와 자기장</h2>
+<div class="card shared-review-card">
+<div class="review-switch" role="tablist" aria-label="공통 정리 종류"><button type="button" class="btn on" role="tab" aria-selected="true" aria-controls="sharedComparisonPane" data-review-select="compare">한눈에 보는 비교 정리</button><button type="button" class="btn" role="tab" aria-selected="false" aria-controls="sharedFigurePane" data-review-select="figures">그림으로 정리하는 전류와 자기장</button></div>
+<div id="sharedComparisonPane" role="tabpanel" data-review-pane="compare"><div class="hint" style="margin:0 0 8px">지금 보는 도선은 색칠돼 있어요</div><div class="cmpBox" data-col="co" id="sharedMagCompare"></div></div>
+<div id="sharedFigurePane" role="tabpanel" data-review-pane="figures" hidden>
 <div class="mag-topic-tabs" role="tablist" aria-label="그림 정리 종류"><button type="button" class="btn on" data-mag-select="coil" role="tab" aria-selected="true">코일</button><button type="button" class="btn" data-mag-select="force" role="tab" aria-selected="false">힘</button><button type="button" class="btn" data-mag-select="right" role="tab" aria-selected="false">오른손</button><button type="button" class="btn" data-mag-select="left" role="tab" aria-selected="false">왼손</button></div>
 <div class="mag-topic is-active" data-mag-topic="coil" ><div class="mag-tiles"><div class="mag-tile"><h3>① 직선 도선</h3><svg class="mag-figure" viewBox="0 0 320 205" role="img" aria-label="직선 도선: 전류가 종이 밖으로 나오면 자기장은 반시계 방향" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="100" r="30" fill="none" stroke="#2F5D8C" stroke-width="2" opacity=".8"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(160 70) rotate(180)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(190 100) rotate(-90)"/><circle cx="160" cy="100" r="53" fill="none" stroke="#2F5D8C" stroke-width="2" opacity=".8"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(160 47) rotate(180)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(213 100) rotate(-90)"/><circle cx="160" cy="100" r="76" fill="none" stroke="#2F5D8C" stroke-width="2" opacity=".8"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(160 24) rotate(180)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(236 100) rotate(-90)"/><circle cx="160" cy="100" r="12" fill="#fff" stroke="#D9843A" stroke-width="4"/><circle cx="160" cy="100" r="4" fill="#E0663A"/><text x="160" y="196" text-anchor="middle" font-size="13" fill="#1F3A5F" font-weight="bold">⊙ 전류 · 반시계 방향</text></svg></div><div class="mag-tile"><h3>② 원형 도선</h3><svg class="mag-figure" viewBox="0 0 320 205" role="img" aria-label="원형 도선: 반시계 방향 전류와 중심에서 종이 밖으로 향하는 자기장" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="100" r="69" fill="none" stroke="#D9843A" stroke-width="9"/><path d="M7 0L-5 -4L-5 4Z" fill="#E0663A" transform="translate(160 31) rotate(180)"/><path d="M7 0L-5 -4L-5 4Z" fill="#E0663A" transform="translate(91 100) rotate(90)"/><path d="M7 0L-5 -4L-5 4Z" fill="#E0663A" transform="translate(160 169) rotate(0)"/><path d="M7 0L-5 -4L-5 4Z" fill="#E0663A" transform="translate(229 100) rotate(-90)"/><circle cx="160" cy="100" r="15" fill="#fff" stroke="#2F5D8C" stroke-width="3"/><circle cx="160" cy="100" r="5" fill="#2F5D8C"/><text x="160" y="196" text-anchor="middle" font-size="13" fill="#1F3A5F" font-weight="bold">반시계 전류 · 중심 자기장 ⊙</text></svg></div><div class="mag-tile"><h3>③ 코일(솔레노이드)</h3><svg class="mag-figure" viewBox="0 0 320 205" role="img" aria-label="코일 외부 자기장은 N극에서 나와 S극으로 들어가고 내부는 S극에서 N극으로 향함" xmlns="http://www.w3.org/2000/svg"><rect x="70" y="67" width="180" height="74" rx="22" fill="#F7E6D3" opacity=".65"/><ellipse cx="78" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="96" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="114" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="132" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="150" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="168" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="186" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="204" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="222" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><ellipse cx="240" cy="104" rx="12" ry="39" fill="none" stroke="#D9843A" stroke-width="4"/><path d="M68 84 H252 C327 84 297 23 160 23 C23 23 -7 84 68 84 Z" fill="none" stroke="#2F5D8C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(164.08 84.00) rotate(0.00)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(291.10 70.82) rotate(-65.23)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(108.75 26.25) rotate(172.19)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(38.86 79.31) rotate(23.69)"/><path d="M68 124 H252 C327 124 297 185 160 185 C23 185 -7 124 68 124 Z" fill="none" stroke="#2F5D8C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(164.08 124.00) rotate(0.00)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(291.10 137.18) rotate(65.23)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(108.75 181.75) rotate(-172.19)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(38.86 128.69) rotate(-23.69)"/><path d="M68 94 H252 C327 94 297 48 160 48 C23 48 -7 94 68 94 Z" fill="none" stroke="#2F5D8C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(164.08 94.00) rotate(0.00)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(291.10 84.06) rotate(-58.54)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(108.75 50.45) rotate(174.09)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(38.86 90.46) rotate(18.30)"/><path d="M68 114 H252 C327 114 297 160 160 160 C23 160 -7 114 68 114 Z" fill="none" stroke="#2F5D8C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(164.08 114.00) rotate(0.00)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(291.10 123.94) rotate(58.54)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(108.75 157.55) rotate(-174.09)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(38.86 117.54) rotate(-18.30)"/><path d="M20 104 H300" stroke="#2F5D8C" stroke-width="2.3" stroke-linecap="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(30.00 104.00) rotate(0.00)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(160.00 104.00) rotate(0.00)"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(290.00 104.00) rotate(0.00)"/><rect x="45" y="92" width="26" height="24" rx="8" fill="#DCE7F2" stroke="#2F5D8C"/><rect x="249" y="92" width="26" height="24" rx="8" fill="#F4B6B6" stroke="#D9534F"/><text x="58" y="109" text-anchor="middle" font-size="13" fill="#1F3A5F" font-weight="bold">S</text><text x="262" y="109" text-anchor="middle" font-size="13" fill="#A33" font-weight="bold">N</text><text x="160" y="198" text-anchor="middle" font-size="13" fill="#1F3A5F" font-weight="bold">내부 S → N · 외부 N → S</text></svg></div></div><div class="mag-summary">네 손가락을 전류 방향으로 감아쥐면 엄지는 코일 내부의 자기장 방향(N극)을 가리켜요. 코일 외부의 자기력선은 N극에서 나와 S극으로 들어가요.</div></div>
 <div class="mag-topic" data-mag-topic="force" hidden><div class="mag-tiles"><div class="mag-tile"><h3>전류가 흐르는 도선이 받는 힘</h3><svg class="mag-figure" viewBox="0 0 320 205" role="img" aria-label="전류 오른쪽, 자기장 위쪽, 힘 종이 밖" xmlns="http://www.w3.org/2000/svg"><path d="M30 109 H290" fill="none" stroke="#D9843A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 109 H248" fill="none" stroke="#E0663A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#E0663A" transform="translate(247 109) rotate(0)"/><path d="M80 169 V38" fill="none" stroke="#2F5D8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(80 38) rotate(-90)"/><path d="M160 169 V38" fill="none" stroke="#2F5D8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(160 38) rotate(-90)"/><path d="M240 169 V38" fill="none" stroke="#2F5D8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 0L-5 -4L-5 4Z" fill="#2F5D8C" transform="translate(240 38) rotate(-90)"/><circle cx="160" cy="109" r="15" stroke="#D9534F" stroke-width="3" fill="#fff"/><circle cx="160" cy="109" r="5" fill="#D9534F"/><text x="275" y="96" text-anchor="middle" font-size="13" fill="#E0663A" font-weight="bold">I</text><text x="257" y="34" text-anchor="middle" font-size="13" fill="#2F5D8C" font-weight="bold">B</text><text x="160" y="192" text-anchor="middle" font-size="13" fill="#D9534F" font-weight="bold">힘 F : 종이 밖으로 (⊙)</text></svg></div></div><div class="mag-summary">힘은 전류와 자기장에 모두 수직이에요. 전류 또는 자기장 방향 중 하나만 바꾸면 힘의 방향도 반대로 바뀌어요.</div></div>
 <div class="mag-topic" data-mag-topic="right" hidden><div class="mag-tiles"><div class="mag-tile"><h3>오른손 감기 법칙</h3><svg class="mag-figure mag-hand-crop" viewBox="8 553 465 412" role="img" aria-label="직선 도선과 코일의 오른손 감기 법칙" xmlns="http://www.w3.org/2000/svg"><image href="mag-rules.webp" width="1448" height="1086"/></svg></div><div class="mag-tile"><h3>오른손 손바닥 법칙</h3><svg class="mag-figure mag-hand-crop" viewBox="490 554 479 412" role="img" aria-label="오른손 손바닥 법칙" xmlns="http://www.w3.org/2000/svg"><image href="mag-rules.webp" width="1448" height="1086"/></svg></div></div><div class="mag-summary">손바닥 법칙: 엄지는 전류, 네 손가락은 자기장, 손바닥이 미는 방향은 힘이에요.</div></div>
 <div class="mag-topic" data-mag-topic="left" hidden><div class="mag-tiles"><div class="mag-tile"><h3>플레밍의 왼손 법칙</h3><svg class="mag-figure mag-hand-crop" viewBox="985 557 455 406" role="img" aria-label="왼손 법칙" xmlns="http://www.w3.org/2000/svg"><image href="mag-rules.webp" width="1448" height="1086"/></svg></div></div><div class="mag-summary">엄지는 힘, 검지는 자기장, 중지는 전류 방향을 나타내요.</div></div>
 <div class="mag-key"><span style="color:#2F5D8C">● 자기장 B</span><span id="magCurrentKey" style="color:#E0663A">● 전류 I</span><span style="color:#D9534F">● 힘 F</span></div>
-</div></section>
+</div></div></section>
 </div>
 <script>
 (function(){
@@ -776,7 +801,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
     fit();window.scrollTo(0,0);
   });
 });
-document.getElementById('bConcl').addEventListener('click',function(){var c=document.getElementById('concl');c.classList.toggle('show');this.textContent=c.classList.contains('show')?'결과 숨기기':'결과 보기';});
+
 // 확인 퀴즈
 var QZ=[
   {q:'전류가 흐르는 코일 주위에 놓인 나침반 바늘이 움직이는 까닭은?',o:['코일 주위에 자기장이 생기기 때문','코일이 뜨거워지기 때문','나침반에 전류가 흐르기 때문','지구 자기장이 사라지기 때문'],a:0,e:'전류가 흐르는 코일 주위에는 자기장이 생겨서 나침반 바늘이 그 방향으로 돌아가요.'},
@@ -925,7 +950,7 @@ function Sim(o){
   if($('AddUp'))$('AddUp').onclick=function(){add(12);};
   if($('AddDn'))$('AddDn').onclick=function(){add(-12);};
   $('Reset').onclick=reset;
-  $('CB').onclick=function(){var c=$('Cc');c.classList.toggle('show');this.textContent=c.classList.contains('show')?'결과 숨기기':'결과 보기';};
+  
   fit();reset();ui();
   sims.push({cv:cv,frame:frame,fit:fit,S:S,p:p});}
 function sym(ctx,x,y,s){ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fillStyle=CU;ctx.fill();ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#fff';ctx.fill();
@@ -1125,5 +1150,7 @@ if(TABS){
 <!--fitpc--><script src="../fitpc.js"></script><!--/fitpc-->
 <script id="shared-mag-review-controls">
 (function(){var review=document.getElementById('sharedMagReview');var table=document.getElementById('sharedMagCompare');var columns={p1:4,p3:1,p4:2,p5:3};function sync(){var active=document.querySelector('nav.tabs .tab.on');if(!active)return;var n=columns[active.getAttribute('data-tab')];review.hidden=!n;if(!n)return;table.querySelectorAll('tr').forEach(function(row){Array.from(row.children).forEach(function(cell,i){cell.classList.toggle('on',i===n);});});}document.querySelectorAll('nav.tabs .tab').forEach(function(tab){tab.addEventListener('click',sync);});review.querySelectorAll('[data-mag-select]').forEach(function(btn){btn.addEventListener('click',function(){var key=btn.getAttribute('data-mag-select');document.getElementById('magCurrentKey').style.color=(key==='right'||key==='left')?'#178538':'#E0663A';review.querySelectorAll('[data-mag-select]').forEach(function(b){var yes=b===btn;b.classList.toggle('on',yes);b.setAttribute('aria-selected',String(yes));});review.querySelectorAll('[data-mag-topic]').forEach(function(p){p.hidden=p.getAttribute('data-mag-topic')!==key;});});});sync();})();
+</script><script id="review-switch-controls">
+(function(){document.querySelectorAll('.wire-summary-card,.shared-review-card').forEach(function(card){var buttons=card.querySelectorAll('[data-review-select]'),panes=card.querySelectorAll('[data-review-pane]');buttons.forEach(function(btn){btn.addEventListener('click',function(){var key=btn.getAttribute('data-review-select');buttons.forEach(function(b){var yes=b===btn;b.classList.toggle('on',yes);b.setAttribute('aria-selected',String(yes));});panes.forEach(function(p){p.hidden=p.getAttribute('data-review-pane')!==key;});});});});})();
 </script></body>
 </html>
