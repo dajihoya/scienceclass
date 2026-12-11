@@ -147,8 +147,11 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
     <div class="sub">전류가 흐르는 코일 주위의 자기장 관찰하기</div>
   </div>
   <nav class="tabs">
-    <button class="tab on" data-tab="p1">① 모의실험</button>
-    <button class="tab" data-tab="p2">② 확인 퀴즈</button>
+    <button class="tab on" data-tab="p1">① 코일</button>
+    <button class="tab" data-tab="p3">② 직선 도선</button>
+    <button class="tab" data-tab="p4">③ 원형 도선</button>
+    <button class="tab" data-tab="p5">④ 사각 도선</button>
+    <button class="tab" data-tab="p2">⑤ 확인 퀴즈</button>
   </nav>
 </header>
 
@@ -193,9 +196,13 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
       </div>
       <div class="card note">
         <h2>오른손으로 자기장 방향 찾기</h2>
+        <svg class="hand" id="coHand" viewBox="0 0 300 260"></svg>
+        <div class="hlg"><span><i style="background:#E0663A"></i>전류</span><span><i style="background:#2F5D8C"></i>자기장</span></div>
         오른손 네 손가락을 코일에 흐르는 <b>전류의 방향</b>으로 감아쥐면, <b>엄지손가락</b>이 가리키는 방향이 코일 내부의 <b>자기장 방향</b>이에요. 엄지손가락 쪽 코일 끝이 막대자석의 N극처럼 행동해요.
         <div class="hint"><span class="tip">직접 해 보기</span>화면 속 노란 화살표 방향으로 손가락을 감아쥐어 보세요!</div>
       </div>
+      <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>막대자석 주위의 자기장과 비슷한 모양 · <b>내부</b>: 나란한 직선 모양</div></div><div class="sm"><span>방향</span><div>네 손가락: 전류 방향 → 엄지손가락: 내부 자기장 방향(N극)</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 코일을 많이 감을수록 세다</div></div></div></div>
+      <div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="co"></div></div>
       <div class="card note">
         <h2>탐구 결과 정리</h2>
         <button class="btn gold" id="bConcl">결과 보기</button>
@@ -213,6 +220,117 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
   </div>
 </section>
 
+<section class="panel" id="p3">
+  <div class="grid">
+    <div class="col">
+    <div class="card">
+      <h2>위에서 내려다본 모습 <span class="badge">나침반을 끌어서 옮겨 보세요</span></h2>
+      <canvas id="swCv"></canvas>
+      <div class="ctrl"><button class="btn" id="swLine">자기력선 보기</button><button class="btn" id="swAdd">나침반 추가</button><button class="btn" id="swReset">처음 배치로</button></div>
+      <div class="hint">도선이 판을 수직으로 뚫고 지나가요. ⊙ 판 위로 나오는 전류 · ⊗ 판 아래로 들어가는 전류</div>
+    </div>
+    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>도선을 중심으로 한 <b>동심원</b> 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 전류 방향 → 네 손가락: 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
+    <div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="sw"></div></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>전원 장치</h2>
+        <div class="ctrl" style="margin-top:0">
+          <button class="btn gold" id="swPower">스위치 켜기</button>
+          <button class="btn" id="swDir">⇄ 전류의 방향 바꾸기</button>
+        </div>
+        <div class="lbl">전류의 세기</div>
+        <div class="ctrl" style="margin-top:6px" id="swLv">
+          <button class="btn" data-lv="1">약하게</button><button class="btn on" data-lv="2">보통</button><button class="btn" data-lv="3">세게</button>
+        </div>
+        <div class="stats" id="swStats"></div>
+      </div>
+      <div class="card note">
+        <h2>오른손으로 자기장 방향 찾기</h2>
+        <svg class="hand" id="swHand" viewBox="0 0 300 260"></svg>
+        <div class="hlg"><span><i style="background:#E0663A"></i>전류</span><span><i style="background:#2F5D8C"></i>자기장</span></div>
+        오른손 <b>엄지손가락</b>을 <b>전류의 방향</b>으로 하고 도선을 감아쥐면, <b>네 손가락</b>이 감아쥐는 방향이 <b>자기장의 방향</b>이에요.
+      </div>
+      <div class="card"><h2>탐구 미션 <span class="badge" id="swCnt">0 / 4</span></h2><ul class="mis" id="swMis"></ul></div>
+      <div class="card note"><h2>탐구 결과 정리</h2><button class="btn gold" id="swCB">결과 보기</button>
+        <div class="concl" id="swCc"><ul class="find" style="margin:0"><li>전류가 흐르는 직선 도선 주위에는 도선을 중심으로 한 동심원 모양의 자기장이 생긴다.</li><li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li><li>전류가 셀수록, 도선에 가까울수록 자기장이 세다.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p4">
+  <div class="grid">
+    <div class="col">
+    <div class="card">
+      <h2>위에서 내려다본 모습 <span class="badge">나침반을 원 중심으로도 옮겨 보세요</span></h2>
+      <canvas id="clCv"></canvas>
+      <div class="ctrl"><button class="btn" id="clLine">자기력선 보기</button><button class="btn" id="clAdd">나침반 추가</button><button class="btn" id="clReset">처음 배치로</button></div>
+      <div class="hint">원형 도선이 판을 수직으로 뚫고 지나가요. 판을 뚫는 두 곳에서 전류 방향이 서로 반대예요(⊙, ⊗).</div>
+    </div>
+    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>도선 가까이: 원 모양 · <b>중심</b>: 직선 모양</div></div><div class="sm"><span>방향</span><div>네 손가락: 전류 방향 → 엄지손가락: 중심의 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록 세다</div></div></div></div>
+    <div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="cl"></div></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>전원 장치</h2>
+        <div class="ctrl" style="margin-top:0">
+          <button class="btn gold" id="clPower">스위치 켜기</button>
+          <button class="btn" id="clDir">⇄ 전류의 방향 바꾸기</button>
+        </div>
+        <div class="lbl">전류의 세기</div>
+        <div class="ctrl" style="margin-top:6px" id="clLv">
+          <button class="btn" data-lv="1">약하게</button><button class="btn on" data-lv="2">보통</button><button class="btn" data-lv="3">세게</button>
+        </div>
+        <div class="stats" id="clStats"></div>
+      </div>
+      <div class="card note">
+        <h2>오른손으로 자기장 방향 찾기</h2>
+        <svg class="hand" id="clHand" viewBox="0 0 300 260"></svg>
+        <div class="hlg"><span><i style="background:#E0663A"></i>전류</span><span><i style="background:#2F5D8C"></i>자기장</span></div>
+        오른손 <b>네 손가락</b>을 원형 도선에 흐르는 <b>전류의 방향</b>으로 감아쥐면, <b>엄지손가락</b>이 가리키는 방향이 원형 도선 <b>중심의 자기장 방향</b>이에요. 도선 가까이에서는 직선 도선처럼 도선을 중심으로 원 모양 자기장이 생겨요.
+      </div>
+      <div class="card"><h2>탐구 미션 <span class="badge" id="clCnt">0 / 4</span></h2><ul class="mis" id="clMis"></ul></div>
+      <div class="card note"><h2>탐구 결과 정리</h2><button class="btn gold" id="clCB">결과 보기</button>
+        <div class="concl" id="clCc"><ul class="find" style="margin:0"><li>원형 도선 가까이에서는 도선을 중심으로 원 모양의 자기장이 생긴다.</li><li>원형 도선 중심에서는 자기장이 직선 모양이고, 방향이 한쪽으로 일정하다.</li><li>전류의 방향을 바꾸면 자기장의 방향도 반대로 바뀐다.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p5">
+  <div class="grid">
+    <div class="col">
+    <div class="card">
+      <h2>위에서 내려다본 모습 <span class="badge">나침반을 누르면 도선 위 ↔ 아래가 바뀌어요</span></h2>
+      <canvas id="sqCv"></canvas>
+      <div class="ctrl"><button class="btn gold" id="sqAddUp">도선 위에 나침반 놓기</button><button class="btn" id="sqAddDn">도선 아래에 나침반 놓기</button><button class="btn" id="sqReset">처음 배치로</button></div>
+      <div class="hint">사각 도선이 책상 위에 놓여 있어요. 금색 꼬리표 = 도선 <b>위</b> 나침반, 남색 꼬리표 = 도선 <b>아래</b> 나침반. 도선 근처에 놓으면 도선 위에 딱 붙어요.</div>
+    </div>
+    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>각 변마다 직선 도선처럼 원 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 그 변의 전류 방향 → 도선 위와 아래에서 자기장 방향이 <b>반대</b></div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
+    <div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="sq"></div></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>전원 장치</h2>
+        <div class="ctrl" style="margin-top:0">
+          <button class="btn gold" id="sqPower">스위치 켜기</button>
+          <button class="btn" id="sqDir">⇄ 전류의 방향 바꾸기</button>
+        </div>
+        <div class="lbl">전류의 세기</div>
+        <div class="ctrl" style="margin-top:6px" id="sqLv">
+          <button class="btn" data-lv="1">약하게</button><button class="btn on" data-lv="2">보통</button><button class="btn" data-lv="3">세게</button>
+        </div>
+        <div class="stats" id="sqStats"></div>
+      </div>
+      <div class="card note">
+        <h2>오른손으로 자기장 방향 찾기</h2>
+        <svg class="hand" id="sqHand" viewBox="0 0 300 260"></svg>
+        <div class="hlg"><span><i style="background:#E0663A"></i>전류</span><span><i style="background:#2F5D8C"></i>자기장</span></div>
+        엄지손가락을 그 변의 <b>전류 방향</b>으로 하고 감아쥐면, 도선 <b>위</b>를 지나는 손가락과 도선 <b>아래</b>를 지나는 손가락의 방향이 서로 반대예요. 그래서 나침반을 도선 위에 놓을 때와 아래에 놓을 때 바늘이 반대쪽으로 돌아가요.<div class="hint" id="sqMsg"></div>
+      </div>
+      <div class="card"><h2>탐구 미션 <span class="badge" id="sqCnt">0 / 4</span></h2><ul class="mis" id="sqMis"></ul></div>
+      <div class="card note"><h2>탐구 결과 정리</h2><button class="btn gold" id="sqCB">결과 보기</button>
+        <div class="concl" id="sqCc"><ul class="find" style="margin:0"><li>사각 도선의 각 변 주위에도 직선 도선처럼 원 모양의 자기장이 생긴다.</li><li>도선 위와 도선 아래에서 자기장의 방향은 서로 반대이다.</li><li>그래서 나침반을 도선 위에 놓을 때와 아래에 놓을 때 바늘이 반대 방향으로 돌아간다.</li></ul></div></div>
+    </div>
+  </div>
+</section>
 <section class="panel" id="p2">
   <div class="quiz" id="quiz"></div>
 </section>
@@ -230,7 +348,7 @@ var BOARD={x:230,y:130,w:540,h:440};
 var holes=[];
 for(var i=0;i<NT;i++){holes.push({x:X0+i*PITCH,y:YT,s:1});holes.push({x:X0+i*PITCH+PITCH/2,y:YB,s:-1});}
 var K=8,EARTH=0.06;
-var st={on:false,dir:1,level:2,filings:false,lines:false};
+var st={on:false,dir:1,level:2,filings:false,lines:false};window.__coilSt=st;
 
 // 비스듬히 내려다보는 시점
 var ALPHA0=54*Math.PI/180,YAW0=26*Math.PI/180,ALPHA=ALPHA0,YAW=YAW0,SA=Math.sin(ALPHA),CA=Math.cos(ALPHA),SYW=Math.sin(YAW),CYW=Math.cos(YAW),DIST=1500,OX=520,OY=300,SC=0.86;
@@ -666,6 +784,187 @@ resetCompasses();updateObs();fit();
 requestAnimationFrame(function(t){last=t;frame(t);});
 })();
 </script>
+<style id="wire-tabs-style">.hand{display:block;width:100%;max-width:300px;margin:4px auto 6px;background:#FBF8F1;border-radius:14px}
+.hlg{display:flex;gap:16px;justify-content:center;font-size:15px;margin:0 0 8px}
+.hlg i{display:inline-block;width:20px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.sumx{display:flex;flex-direction:column;gap:7px}
+.sm{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:8px 10px;font-size:16px;line-height:1.5}
+.sm>span{flex:none;background:var(--dark);color:#fff;border-radius:999px;padding:1px 12px;font-size:14px;margin-top:2px}
+.sm b{color:var(--green);font-weight:normal;background:var(--light);padding:0 5px;border-radius:6px}
+.cmpBox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.4;min-width:520px}
+.cmp th,.cmp td{border-bottom:1.5px solid var(--light);padding:8px 6px;text-align:center;vertical-align:middle;word-break:keep-all}
+.cmp thead th{background:var(--dark);color:#fff;font-weight:normal}
+.cmp thead th:first-child{border-radius:12px 0 0 0}.cmp thead th:last-child{border-radius:0 12px 0 0}
+.cmp tbody th{background:var(--cream);color:var(--green);font-weight:normal;white-space:nowrap}
+.cmp td.on{background:#FFF4DC;color:var(--dark)}
+.cmp thead th.on{background:var(--gold)}
+.cmp svg{display:block;margin:0 auto;width:54px;height:40px}
+</style>
+<script id="wire-tabs-script">(function(){
+'use strict';
+var E=1,CUR='#E0663A',FLD='#2F5D8C',CU='#D9843A',SKIN='#F7D5BC',SKS='#C98F6A',LVN=['','약하게','보통','세게'];
+// ---------- 비교표 ----------
+var IC={sw:'<svg viewBox="0 0 54 40"><line x1="27" y1="3" x2="27" y2="37" stroke="'+CU+'" stroke-width="4" stroke-linecap="round"/><ellipse cx="27" cy="22" rx="16" ry="5" fill="none" stroke="'+FLD+'" stroke-width="2"/></svg>',
+cl:'<svg viewBox="0 0 54 40"><ellipse cx="27" cy="20" rx="12" ry="16" fill="none" stroke="'+CU+'" stroke-width="4"/><line x1="4" y1="20" x2="50" y2="20" stroke="'+FLD+'" stroke-width="2"/></svg>',
+sq:'<svg viewBox="0 0 54 40"><rect x="7" y="8" width="40" height="24" rx="2" fill="none" stroke="'+CU+'" stroke-width="4"/></svg>',
+co:'<svg viewBox="0 0 54 40"><g fill="none" stroke="'+CU+'" stroke-width="3">'+[12,20,28,36,44].map(function(x){return '<ellipse cx="'+x+'" cy="20" rx="4" ry="14"/>';}).join('')+'</g></svg>'};
+var COLS=[['sw','직선 도선'],['cl','원형 도선'],['sq','사각 도선'],['co','코일']];
+var ROWS=[['그림',function(k){return IC[k];}],
+['자기장 모양',{sw:'도선을 중심으로 한 동심원',cl:'도선 가까이는 원 모양,<br>중심은 직선 모양',sq:'각 변마다 원 모양<br>(도선 위·아래 방향 반대)',co:'막대자석과 비슷,<br>내부는 나란한 직선'}],
+['엄지손가락',{sw:'전류 방향',cl:'중심의 자기장 방향',sq:'그 변의 전류 방향',co:'내부의 자기장 방향(N극)'}],
+['네 손가락',{sw:'자기장 방향',cl:'전류 방향',sq:'자기장 방향',co:'전류 방향'}],
+['세기',{sw:'전류가 셀수록,<br>도선에 가까울수록 세다',cl:'전류가 셀수록 세다',sq:'전류가 셀수록,<br>도선에 가까울수록 세다',co:'전류가 셀수록,<br>많이 감을수록 세다'}]];
+[].forEach.call(document.querySelectorAll('.cmpBox'),function(b){var c=b.getAttribute('data-col');
+  var h='<table class="cmp"><thead><tr><th>구분</th>'+COLS.map(function(x){return '<th'+(x[0]===c?' class="on"':'')+'>'+x[1]+'</th>';}).join('')+'</tr></thead><tbody>';
+  ROWS.forEach(function(r){h+='<tr><th>'+r[0]+'</th>'+COLS.map(function(x){var v=typeof r[1]==='function'?r[1](x[0]):r[1][x[0]];return '<td'+(x[0]===c?' class="on"':'')+'>'+v+'</td>';}).join('')+'</tr>';});
+  b.innerHTML=h+'</tbody></table>';});
+// ---------- 물리 ----------
+function segB(A,B,P,I,o){var ux=B[0]-A[0],uy=B[1]-A[1],uz=B[2]-A[2],L=Math.sqrt(ux*ux+uy*uy+uz*uz);ux/=L;uy/=L;uz/=L;
+  var ax=P[0]-A[0],ay=P[1]-A[1],az=P[2]-A[2],t=ax*ux+ay*uy+az*uz,rx=ax-t*ux,ry=ay-t*uy,rz=az-t*uz,d=Math.sqrt(rx*rx+ry*ry+rz*rz);
+  if(d<1e-6)return;var dd=Math.max(d,7),m=I/dd*((L-t)/Math.hypot(L-t,dd)+t/Math.hypot(t,dd));rx/=d;ry/=d;rz/=d;
+  o[0]+=m*(uy*rz-uz*ry);o[1]+=m*(uz*rx-ux*rz);o[2]+=m*(ux*ry-uy*rx);}
+function fieldAt(segs,P,I){var o=[0,0,0];if(I)for(var i=0;i<segs.length;i++)segB(segs[i][0],segs[i][1],P,I,o);return o;}
+function ang8(a){var n=['동쪽','북동쪽','북쪽','북서쪽','서쪽','남서쪽','남쪽','남동쪽'],c=['→','↗','↑','↖','←','↙','↓','↘'];var k=((Math.round(a/(Math.PI/4))%8)+8)%8;return c[k]+' '+n[k];}
+// ---------- 손 그림 (rot 0 = 엄지 위, 앞쪽 손가락은 오른쪽으로) ----------
+function hand(rot,tx,ty,tc,cc){var f='';
+  for(var i=0;i<4;i++){var y=-27+i*15.5,w=i===3?56:64;f+='<rect x="-36" y="'+y+'" width="'+w+'" height="15" rx="7.5" fill="'+SKIN+'" stroke="'+SKS+'" stroke-width="2.2"/><path d="M'+(w-44)+' '+(y+4)+' q4 3.5 0 7" fill="none" stroke="'+SKS+'" stroke-width="1.6"/>';}
+  return '<g transform="translate('+tx+' '+ty+') rotate('+rot+')">'+
+  '<path d="M-36 46 A36 10 0 0 1 36 46" fill="none" stroke="'+cc+'" stroke-width="4" stroke-dasharray="5 6" opacity=".5"/>'+
+  '<rect x="-44" y="-32" width="40" height="70" rx="17" fill="'+SKIN+'" stroke="'+SKS+'" stroke-width="2.2"/>'+
+  '<path d="M-22 -24 C-24 -42 -19 -60 -10 -67 C-3 -72 7 -68 5 -58 L2 -26 Z" fill="'+SKIN+'" stroke="'+SKS+'" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<path d="M-7 -63 q5 -3 9 2" fill="none" stroke="'+SKS+'" stroke-width="1.6"/>'+f+
+  '<path d="M-36 46 A36 10 0 0 0 30 51.5" fill="none" stroke="'+cc+'" stroke-width="5" stroke-linecap="round"/>'+
+  '<polygon points="40,47.5 32.5,57.5 27.5,45.5" fill="'+cc+'"/>'+
+  '<path d="M-4 -78 V-100" stroke="'+tc+'" stroke-width="5" stroke-linecap="round"/><polygon points="-4,-114 -13,-99 5,-99" fill="'+tc+'"/></g>';}
+function cap(t){return '<text x="12" y="22" font-size="15" fill="#5B7089" font-family="inherit">'+t+'</text>';}
+// ---------- 공통 모의실험 ----------
+function trace(Bf,x0,y0,bx,by){
+  function st(x,y,s){var b=Bf(x,y),m=Math.hypot(b[0],b[1])||1,mx=x+b[0]/m*s/2,my=y+b[1]/m*s/2;b=Bf(mx,my);m=Math.hypot(b[0],b[1])||1;return [x+b[0]/m*s,y+b[1]/m*s];}
+  function run(s){var p=[[x0,y0]],x=x0,y=y0;for(var i=0;i<1400;i++){var q=st(x,y,s);x=q[0];y=q[1];p.push([x,y]);
+    if(Math.abs(x)>bx||Math.abs(y)>by)return {p:p,c:false};if(i>15&&Math.hypot(x-x0,y-y0)<4){p.push([x0,y0]);return {p:p,c:true};}}return {p:p,c:true};}
+  var f=run(3);if(f.c)return f.p;var b=run(-3);return b.p.reverse().concat(f.p.slice(1));}
+var sims=[];
+function Sim(o){
+  var p=o.p,cv=document.getElementById(p+'Cv');if(!cv)return;var ctx=cv.getContext('2d'),W=640,H=500;
+  var S={on:false,dir:1,lv:2,lines:false,comps:[],sel:null,flip:false,tog:false,done:{}},cache=null,kS='',kH='',kM='',kG='',spot=0;
+  var $=function(id){return document.getElementById(p+id);};
+  function I(){return S.on?120*S.lv*S.dir:0;}
+  function B(x,y,z){return fieldAt(o.segs,[x,y,z||0],I());}
+  function fit(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
+  function mk(c){return {x:c[0],y:c[1],z:c[2]||0,a:Math.PI/2};}
+  function reset(){S.comps=o.start.map(mk);S.sel=S.comps[0];}
+  function X(x){return W/2+x;}function Y(y){return H/2-y;}
+  S.X=X;S.Y=Y;
+  function compass(c){var x=X(c.x),y=Y(c.y);ctx.save();ctx.translate(x,y);
+    if(c===S.sel){ctx.beginPath();ctx.arc(0,0,26,0,7);ctx.strokeStyle='#CBA258';ctx.lineWidth=3;ctx.stroke();}
+    ctx.beginPath();ctx.arc(0,0,21,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#1F3A5F';ctx.stroke();
+    for(var k=0;k<4;k++){var t=k*Math.PI/2;ctx.beginPath();ctx.moveTo(Math.cos(t)*16,Math.sin(t)*16);ctx.lineTo(Math.cos(t)*19,Math.sin(t)*19);ctx.lineWidth=1.5;ctx.stroke();}
+    ctx.rotate(-c.a);ctx.beginPath();ctx.moveTo(0,-4.5);ctx.lineTo(17,0);ctx.lineTo(0,4.5);ctx.fillStyle='#D9534F';ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,-4.5);ctx.lineTo(-17,0);ctx.lineTo(0,4.5);ctx.fillStyle='#A9B3C2';ctx.fill();
+    ctx.beginPath();ctx.arc(0,0,3,0,7);ctx.fillStyle='#CBA258';ctx.fill();ctx.restore();
+    if(o.tags){var up=c.z>0;ctx.font='13px IsYun,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle=up?'#CBA258':'#1F3A5F';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-19,y-42,38,18,9):ctx.rect(x-19,y-42,38,18);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(up?'위':'아래',x,y-33);}}
+  function arrowAt(x,y,col){var b=B(x,y,0),a=Math.atan2(-b[1],b[0]);ctx.save();ctx.translate(X(x),Y(y));ctx.rotate(a);ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-5,-6);ctx.lineTo(-5,6);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.restore();}
+  function draw(){
+    ctx.fillStyle='#FFFDF8';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#F1EBDD';ctx.lineWidth=1;
+    for(var g=40;g<W;g+=40){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,H);ctx.stroke();}for(g=40;g<H;g+=40){ctx.beginPath();ctx.moveTo(0,g);ctx.lineTo(W,g);ctx.stroke();}
+    ctx.font='16px IsYun,sans-serif';ctx.fillStyle='#5B7089';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('↑ 북쪽',W-12,10);
+    if(S.lines&&S.on&&o.lines){if(!cache||cache.d!==S.dir)cache={d:S.dir,L:o.lines(function(x,y){return B(x,y,0);},W/2,H/2)};
+      ctx.strokeStyle='rgba(47,93,140,.45)';ctx.lineWidth=2;cache.L.forEach(function(l){ctx.beginPath();l.forEach(function(q,i){i?ctx.lineTo(X(q[0]),Y(q[1])):ctx.moveTo(X(q[0]),Y(q[1]));});ctx.stroke();
+        var acc=0;for(var i=1;i<l.length;i++){acc+=Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1]);if(acc>110){acc=0;arrowAt(l[i][0],l[i][1],'rgba(47,93,140,.85)');}}});}
+    S.comps.forEach(function(c){if(c.z<0)compass(c);});
+    o.wire(ctx,S);
+    S.comps.forEach(function(c){if(c.z>=0)compass(c);});}
+  function ui(){
+    var st=o.stats(S).concat([['전류의 세기',S.on?LVN[S.lv]:'-',1]]),h=st.map(function(r){return '<div class="stat'+(r[2]?' hl':'')+'"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>';}).join('');
+    if(h!==kS){kS=h;$('Stats').innerHTML=h;}
+    var hs=o.hand(S);if(hs!==kH){kH=hs;$('Hand').innerHTML=hs;}
+    if(o.msg){var m=o.msg(S);if(m!==kG){kG=m;$('Msg').innerHTML=m;}}
+    o.mis.forEach(function(m,i){if(!S.done[i]&&m[1](S))S.done[i]=1;});
+    var n=0,mh=o.mis.map(function(m,i){if(S.done[i])n++;return '<li'+(S.done[i]?' class="done"':'')+'><span class="ck">'+(S.done[i]?'✓':'')+'</span>'+m[0]+'</li>';}).join('');
+    if(mh!==kM){kM=mh;$('Mis').innerHTML=mh;$('Cnt').textContent=n+' / '+o.mis.length;}}
+  function frame(){S.comps.forEach(function(c){var b=B(c.x,c.y,c.z),t=Math.atan2(b[1]+E,b[0]),d=t-c.a;d=Math.atan2(Math.sin(d),Math.cos(d));c.a+=d*0.15;});draw();ui();}
+  // 끌기
+  var drag=null;
+  function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width-W/2,H/2-(e.clientY-r.top)*H/r.height];}
+  cv.addEventListener('pointerdown',function(e){var q=pt(e),best=null,bd=32;S.comps.forEach(function(c){var d=Math.hypot(c.x-q[0],c.y-q[1]);if(d<bd){bd=d;best=c;}});
+    if(!best)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}drag={c:best,dx:best.x-q[0],dy:best.y-q[1],x0:q[0],y0:q[1],m:false};S.sel=best;});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var q=pt(e);if(Math.hypot(q[0]-drag.x0,q[1]-drag.y0)>6)drag.m=true;if(!drag.m)return;
+    drag.c.x=Math.max(-W/2+26,Math.min(W/2-26,q[0]+drag.dx));drag.c.y=Math.max(-H/2+26,Math.min(H/2-26,q[1]+drag.dy));});
+  function up(){if(!drag)return;if(!drag.m){if(o.tap)o.tap(drag.c,S);}else if(o.snap)o.snap(drag.c);drag=null;}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  // 버튼
+  var bp=$('Power');bp.onclick=function(){S.on=!S.on;bp.classList.toggle('on',S.on);bp.textContent=S.on?'스위치 끄기':'스위치 켜기';};
+  $('Dir').onclick=function(){S.dir*=-1;if(S.on)S.flip=true;cache=null;};
+  $('Lv').addEventListener('click',function(e){var b=e.target.closest('[data-lv]');if(!b)return;S.lv=+b.getAttribute('data-lv');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});});
+  if($('Line')){var bl=$('Line');bl.onclick=function(){S.lines=!S.lines;bl.classList.toggle('on',S.lines);bl.textContent=S.lines?'자기력선 숨기기':'자기력선 보기';};}
+  function add(z){if(S.comps.length>=14)return;var q=o.spots[spot++%o.spots.length];var c=mk([q[0],q[1],z==null?(q[2]||0):z]);S.comps.push(c);S.sel=c;}
+  if($('Add'))$('Add').onclick=function(){add();};
+  if($('AddUp'))$('AddUp').onclick=function(){add(12);};
+  if($('AddDn'))$('AddDn').onclick=function(){add(-12);};
+  $('Reset').onclick=reset;
+  $('CB').onclick=function(){var c=$('Cc');c.classList.toggle('show');this.textContent=c.classList.contains('show')?'결과 숨기기':'결과 보기';};
+  fit();reset();ui();
+  sims.push({cv:cv,frame:frame,fit:fit});}
+function sym(ctx,x,y,s){ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fillStyle=CU;ctx.fill();ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#fff';ctx.fill();
+  ctx.fillStyle=ctx.strokeStyle='#1F3A5F';if(s>0){ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fill();}else if(s<0){ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();}}
+function circ(r){var a=[];for(var i=0;i<=96;i++){var t=i/96*Math.PI*2;a.push([r*Math.cos(t),r*Math.sin(t)]);}return a;}
+// ① 직선 도선
+Sim({p:'sw',segs:[[[0,0,-3000],[0,0,3000]]],
+  start:[0,60,120,180,240,300].map(function(d){var t=d*Math.PI/180;return [Math.round(90*Math.cos(t)),Math.round(90*Math.sin(t))];}),
+  spots:[[0,175],[175,0],[0,-175],[-175,0],[125,125],[-125,-125],[125,-125],[-125,125]],
+  lines:function(){return [42,80,128,186].map(circ);},
+  wire:function(ctx,S){sym(ctx,S.X(0),S.Y(0),S.on?S.dir:0);},
+  stats:function(S){return [['전류의 방향',S.on?(S.dir>0?'⊙ 판 위로':'⊗ 판 아래로'):'-'],['자기장 방향(위에서 볼 때)',S.on?(S.dir>0?'시계 반대 방향':'시계 방향'):'-',1]];},
+  hand:function(S){var u=S.dir>0,h=cap('옆에서 본 모습')+'<rect x="145" y="14" width="10" height="236" rx="5" fill="'+CU+'"/>';
+    [40,226].forEach(function(y){h+=u?'<polygon points="150,'+(y-9)+' 142,'+(y+5)+' 158,'+(y+5)+'" fill="'+CUR+'"/>':'<polygon points="150,'+(y+9)+' 142,'+(y-5)+' 158,'+(y-5)+'" fill="'+CUR+'"/>';});
+    return h+hand(u?0:180,150,140,CUR,FLD);},
+  mis:[['스위치를 켜고 나침반 바늘 관찰하기',function(S){return S.on;}],['전류의 방향을 바꿔 바늘 변화 보기',function(S){return S.flip;}],
+    ['전류를 세게 하고 먼 곳 나침반 보기',function(S){return S.on&&S.lv===3;}],['자기력선 보기',function(S){return S.on&&S.lines;}]]});
+// ② 원형 도선 (판에 수직으로 선 원형 도선, 왼쪽 ⊙ 오른쪽 ⊗)
+var R=120,CS=[];for(var k=0;k<72;k++){var t1=-k/72*Math.PI*2,t2=-(k+1)/72*Math.PI*2;CS.push([[R*Math.cos(t1),0,R*Math.sin(t1)],[R*Math.cos(t2),0,R*Math.sin(t2)]]);}
+Sim({p:'cl',segs:CS,start:[[-R,60],[-R,-60],[R,60],[R,-60],[-R-65,0],[R+65,0],[0,-120]],
+  spots:[[0,120],[-60,-60],[60,60],[-R-60,90],[R+60,-90],[0,180]],
+  lines:function(Bf,bx,by){var L=[];[0,-R+22,R-22,-R+52,R-52,-R-22,R+22,-R-52,R+52,-R-100,R+100].forEach(function(x){L.push(trace(Bf,x,0.5,bx,by));});return L;},
+  wire:function(ctx,S){ctx.strokeStyle='rgba(217,132,58,.4)';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(S.X(-R),S.Y(0));ctx.lineTo(S.X(R),S.Y(0));ctx.stroke();
+    sym(ctx,S.X(-R),S.Y(0),S.on?S.dir:0);sym(ctx,S.X(R),S.Y(0),S.on?-S.dir:0);
+    ctx.font='14px IsYun,sans-serif';ctx.fillStyle='#5B7089';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('원형 도선(판 위로 솟은 부분)',S.X(0),S.Y(0)+12);},
+  stats:function(S){var on=S.on,d=S.dir>0;return [['왼쪽 지점 전류',on?(d?'⊙ 판 위로':'⊗ 판 아래로'):'-'],['오른쪽 지점 전류',on?(d?'⊗ 판 아래로':'⊙ 판 위로'):'-'],['원 중심의 자기장 방향',on?(d?'↑ 북쪽':'↓ 남쪽'):'-',1]];},
+  hand:function(S){var u=S.dir>0;return cap('위에서 본 모습')+'<line x1="150" y1="20" x2="150" y2="250" stroke="'+FLD+'" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/>'+hand(u?0:180,150,135,FLD,CUR)+
+    '<text x="288" y="250" text-anchor="end" font-size="14" fill="#5B7089">네 손가락 = 원형 도선의 전류</text>';},
+  mis:[['스위치를 켜고 나침반 바늘 관찰하기',function(S){return S.on;}],['나침반을 원 중심으로 옮겨 보기',function(S){return S.on&&S.comps.some(function(c){return Math.hypot(c.x,c.y)<25;});}],
+    ['전류의 방향을 바꿔 바늘 변화 보기',function(S){return S.flip;}],['자기력선 보기',function(S){return S.on&&S.lines;}]]});
+// ③ 사각 도선 (책상에 누운 도선, 나침반은 도선 위/아래)
+var A=165,Bh=120,SQ=[[[-A,-Bh,0],[A,-Bh,0]],[[A,-Bh,0],[A,Bh,0]],[[A,Bh,0],[-A,Bh,0]],[[-A,Bh,0],[-A,-Bh,0]]];
+function nearSeg(c){var best=0,bd=1e9;SQ.forEach(function(s,i){var a=s[0],b=s[1],d;if(a[1]===b[1])d=Math.abs(c.y-a[1])+Math.max(0,Math.abs(c.x)-A);else d=Math.abs(c.x-a[0])+Math.max(0,Math.abs(c.y)-Bh);if(d<bd){bd=d;best=i;}});return [best,bd];}
+Sim({p:'sq',segs:SQ,tags:true,start:[[-60,-Bh,12],[60,-Bh,-12],[-60,Bh,12],[60,Bh,-12],[-A,0,12],[A,0,-12]],
+  spots:[[0,-Bh],[0,Bh],[-A,-55],[A,55],[-115,-Bh],[115,Bh],[A,-55],[-A,55]],
+  tap:function(c,S){c.z=-c.z;if(S.on)S.tog=true;},
+  snap:function(c){var n=nearSeg(c),s=SQ[n[0]];if(n[1]>30)return;if(s[0][1]===s[1][1]){c.y=s[0][1];c.x=Math.max(-A,Math.min(A,c.x));}else{c.x=s[0][0];c.y=Math.max(-Bh,Math.min(Bh,c.y));}},
+  wire:function(ctx,S){ctx.save();ctx.globalAlpha=.88;ctx.strokeStyle=CU;ctx.lineWidth=9;ctx.lineJoin='round';ctx.strokeRect(S.X(-A),S.Y(Bh),2*A,2*Bh);ctx.restore();
+    if(S.on)SQ.forEach(function(s){var a=s[0],b=s[1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,vx=(b[0]-a[0])*S.dir,vy=(b[1]-a[1])*S.dir,an=Math.atan2(-vy,vx);
+      [-0.55,0.55].forEach(function(f){var px=S.X(mx+(s[0][1]===s[1][1]?A*f:0)),py=S.Y(my+(s[0][1]===s[1][1]?0:Bh*f));ctx.save();ctx.translate(px,py);ctx.rotate(an);ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-7,-8);ctx.lineTo(-7,8);ctx.closePath();ctx.fillStyle=CUR;ctx.fill();ctx.restore();});});
+    ctx.font='14px IsYun,sans-serif';ctx.fillStyle='#5B7089';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('사각 도선 (책상 위에 놓임)',S.X(0),S.Y(0));},
+  stats:function(S){var c=S.sel,b=c?fieldAt(SQ,[c.x,c.y,c.z],S.on?120*S.lv*S.dir:0):[0,0];
+    return [['전류 방향(위에서 볼 때)',S.on?(S.dir>0?'시계 반대 방향':'시계 방향'):'-'],['고른 나침반',c?(c.z>0?'도선 위':'도선 아래'):'-'],['고른 나침반 N극',c?ang8(Math.atan2(b[1]+E,b[0])):'-',1]];},
+  hand:function(S){var c=S.sel,i=c?nearSeg(c)[0]:0,s=SQ[i],vx=(s[1][0]-s[0][0])*S.dir,vy=(s[1][1]-s[0][1])*S.dir,th=Math.atan2(vx,vy)*180/Math.PI;
+    return cap('위에서 본 모습 · 고른 나침반 쪽 변')+'<g transform="rotate('+th+' 150 138)"><rect x="145" y="16" width="10" height="244" rx="5" fill="'+CU+'"/></g>'+hand(th,150,138,CUR,FLD);},
+  msg:function(S){var c=S.sel,i=c?nearSeg(c)[0]:0,s=SQ[i],vx=(s[1][0]-s[0][0])*S.dir,vy=(s[1][1]-s[0][1])*S.dir,a=Math.atan2(vy,vx),up=a-Math.PI/2;
+    return '그림 속 변에서 → 도선 <b>위</b> 나침반 N극: '+ang8(up)+' · 도선 <b>아래</b> 나침반 N극: '+ang8(up+Math.PI);},
+  mis:[['스위치를 켜고 나침반 바늘 관찰하기',function(S){return S.on;}],['나침반을 눌러 도선 위 ↔ 아래 바꿔 보기',function(S){return S.tog;}],
+    ['전류의 방향을 바꿔 바늘 변화 보기',function(S){return S.flip;}],['도선에서 먼 곳(사각형 가운데)에 나침반 놓아 보기',function(S){return S.on&&S.comps.some(function(c){return Math.abs(c.x)<A-60&&Math.abs(c.y)<Bh-50;});}]]});
+// ④ 코일 탭 손 그림
+var coH=document.getElementById('coHand'),coK='';
+function coil(){var st=window.__coilSt;if(!st||!coH)return;var r=st.dir>0,k=String(r);if(k===coK)return;coK=k;
+  var t='';for(var x=62;x<=238;x+=22)t+='<path d="M'+x+' 102 A9 36 0 0 0 '+x+' 174" fill="none" stroke="'+CU+'" stroke-width="4" opacity=".45"/><path d="M'+x+' 102 A9 36 0 0 1 '+x+' 174" fill="none" stroke="'+CU+'" stroke-width="4"/>';
+  coH.innerHTML=cap('옆에서 본 모습')+t+hand(r?90:-90,150,138,FLD,CUR)+
+   '<text x="'+(r?286:14)+'" y="146" text-anchor="middle" font-size="24" fill="#D9534F">N</text><text x="'+(r?14:286)+'" y="146" text-anchor="middle" font-size="24" fill="#2F5D8C">S</text>';}
+function loop(){coil();sims.forEach(function(s){if(s.cv.offsetParent!==null)s.frame();});requestAnimationFrame(loop);}
+window.addEventListener('resize',function(){sims.forEach(function(s){s.fit();});});
+requestAnimationFrame(loop);
+})();
+</script>
 <!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
 <!--hsx--><script>
 /* 고등학교 탭 내용 (../hs.js가 lv=hs일 때만 보여 줌) */
@@ -719,7 +1018,7 @@ pre,table{max-width:100%;overflow-x:auto}
 <script id="qbank-script">
 (function(){
 'use strict';
-const BANK=[{"q": "그림과 같이 전류가 흐르는 코일에서 N극이 되는 쪽은?", "o": ["A", "B", "양쪽 모두 N극", "극이 생기지 않는다"], "a": 0, "e": "오른손 네 손가락을 코일에 흐르는 전류 방향으로 감아쥐면 엄지손가락이 가리키는 쪽이 N극이에요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"179\" y1=\"140\" x2=\"172\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M172,92 L178.2,101.1 L168.7,102.5 Z\" fill=\"#E0475B\"/><line x1=\"260\" y1=\"140\" x2=\"253\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M253,92 L259.2,101.1 L249.7,102.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "그림과 같이 전류가 흐르는 코일에서 N극이 되는 쪽은?", "o": ["A", "B", "양쪽 모두 N극", "극이 생기지 않는다"], "a": 1, "e": "오른손 네 손가락을 코일에 흐르는 전류 방향으로 감아쥐면 엄지손가락이 가리키는 쪽이 N극이에요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"92\" x2=\"179\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M179,140 L172.8,130.9 L182.3,129.5 Z\" fill=\"#E0475B\"/><line x1=\"253\" y1=\"92\" x2=\"260\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M260,140 L253.8,130.9 L263.3,129.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "그림의 코일 A쪽 바깥에 나침반을 놓았어요. 나침반 바늘의 N극이 가리키는 방향은?", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 2, "e": "코일의 A쪽이 N극이에요. 코일 바깥에서 자기장은 N극에서 나와 S극으로 들어가므로, A쪽 바깥의 나침반 N극은 그 자기장 방향을 따라요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"179\" y1=\"140\" x2=\"172\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M172,92 L178.2,101.1 L168.7,102.5 Z\" fill=\"#E0475B\"/><line x1=\"260\" y1=\"140\" x2=\"253\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M253,92 L259.2,101.1 L249.7,102.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "그림의 코일 A쪽 바깥에 나침반을 놓았어요. 나침반 바늘의 N극이 가리키는 방향은?", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 3, "e": "코일의 B쪽이 N극이에요. 코일 바깥에서 자기장은 N극에서 나와 S극으로 들어가므로, A쪽 바깥의 나침반 N극은 그 자기장 방향을 따라요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"92\" x2=\"179\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M179,140 L172.8,130.9 L182.3,129.5 Z\" fill=\"#E0475B\"/><line x1=\"253\" y1=\"92\" x2=\"260\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M260,140 L253.8,130.9 L263.3,129.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "직선 도선에 종이면에서 나오는 방향(⊙)으로 전류가 흘러요. 도선 오른쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 0, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊙일 때는 시계 반대 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><circle cx=\"200\" cy=\"115\" r=\"6\" fill=\"#D9843A\"/><circle cx=\"310\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"310\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면에서 나오는 방향(⊙)으로 전류가 흘러요. 도선 위쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 2, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊙일 때는 시계 반대 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><circle cx=\"200\" cy=\"115\" r=\"6\" fill=\"#D9843A\"/><circle cx=\"200\" cy=\"35\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"200\" y=\"35\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면으로 들어가는 방향(⊗)으로 전류가 흘러요. 도선 오른쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 1, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊗일 때는 시계 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><path d=\"M190,105 L210,125 M210,105 L190,125\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"310\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"310\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면으로 들어가는 방향(⊗)으로 전류가 흘러요. 도선 아래쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 2, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊗일 때는 시계 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><path d=\"M190,105 L210,125 M210,105 L190,125\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"195\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"200\" y=\"195\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면에서 나오는 방향(⊙)으로 전류가 흘러요. 도선 왼쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 1, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊙일 때는 시계 반대 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><circle cx=\"200\" cy=\"115\" r=\"6\" fill=\"#D9843A\"/><circle cx=\"90\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"90\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면으로 들어가는 방향(⊗)으로 전류가 흘러요. 도선 왼쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 0, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊗일 때는 시계 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><path d=\"M190,105 L210,125 M210,105 L190,125\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"90\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "전류가 흐르는 코일 주위에 놓인 나침반 바늘이 움직이는 까닭은?", "o": ["코일 주위에 자기장이 생기기 때문", "코일이 뜨거워지기 때문", "나침반에 전류가 흐르기 때문", "지구 자기장이 사라지기 때문"], "a": 0, "e": "전류가 흐르는 코일 주위에는 자기장이 생겨서 나침반 바늘이 그 방향으로 돌아가요."}, {"q": "전류가 흐르는 코일 주위의 자기장 모양과 가장 비슷한 것은?", "o": ["말굽자석 두 극 사이의 자기장", "막대자석 주위의 자기장", "직선 도선 주위의 동심원", "자기장이 생기지 않는다"], "a": 1, "e": "코일 주위의 자기장 모양은 막대자석 주위의 자기장 모양과 비슷해요. 코일 양 끝이 N극, S극처럼 행동해요."}, {"q": "코일에 흐르는 전류의 방향을 반대로 바꾸면 어떻게 될까요?", "o": ["자기장이 사라진다", "자기장의 세기만 세진다", "코일의 N극과 S극이 서로 바뀐다", "아무 변화가 없다"], "a": 2, "e": "전류의 방향을 바꾸면 자기장의 방향도 반대가 되어 코일의 N극과 S극이 바뀌어요."}, {"q": "코일에 흐르는 전류의 세기를 세게 하면 자기장은 어떻게 될까요?", "o": ["약해진다", "세진다", "방향이 바뀐다", "변하지 않는다"], "a": 1, "e": "전류의 세기가 셀수록 코일 주위의 자기장이 세져요."}, {"q": "코일에서 오른손 네 손가락을 전류의 방향으로 감아쥐었을 때 엄지손가락이 가리키는 것은?", "o": ["전류의 방향", "코일 내부 자기장의 방향(N극 쪽)", "지구의 북쪽", "힘의 방향"], "a": 1, "e": "엄지손가락이 가리키는 방향이 코일 내부의 자기장 방향이고, 그쪽 코일 끝이 N극이에요."}, {"q": "코일 내부의 자기장에 대한 설명으로 옳은 것은?", "o": ["자기장이 전혀 없다", "방향이 제멋대로 바뀐다", "방향이 한쪽으로 거의 일정하다", "코일 바깥보다 항상 약하다"], "a": 2, "e": "코일 내부에서는 자기장의 방향이 한쪽으로 거의 일정해서 안에 놓은 나침반들이 모두 같은 방향을 가리켜요."}, {"q": "직선 도선에 전류가 흐를 때 주위에 생기는 자기장의 모양은?", "o": ["도선을 중심으로 한 동심원", "도선과 나란한 직선", "도선 한쪽에만 생기는 반원", "자기장이 생기지 않는다"], "a": 0, "e": "직선 도선 주위에는 도선을 중심으로 동심원 모양의 자기장이 생겨요."}, {"q": "직선 도선 주위의 자기장 방향을 찾을 때 오른손 엄지손가락은 무엇을 가리키게 할까요?", "o": ["전류의 방향", "자기장의 방향", "힘의 방향", "지구의 북쪽"], "a": 0, "e": "엄지손가락을 전류 방향으로 하고 도선을 감아쥐면 네 손가락이 감기는 방향이 자기장 방향이에요."}, {"q": "직선 도선에서 멀어질수록 도선 주위 자기장의 세기는?", "o": ["약해진다", "세진다", "변하지 않는다", "방향만 바뀐다"], "a": 0, "e": "전류에 의한 자기장은 도선에 가까울수록 세고, 멀어질수록 약해져요."}, {"q": "직선 도선에 흐르는 전류의 방향을 반대로 바꾸면 주위 자기장은?", "o": ["방향이 반대로 바뀐다", "세기가 두 배가 된다", "모양이 직선으로 바뀐다", "변하지 않는다"], "a": 0, "e": "전류의 방향이 바뀌면 동심원 모양 자기장의 방향도 반대가 돼요."}, {"q": "코일 속에 철심을 넣고 전류를 흘려 자석처럼 만든 것을 무엇이라고 할까요?", "o": ["전자석", "영구 자석", "검전기", "전동기"], "a": 0, "e": "코일 속에 철심을 넣고 전류를 흘리면 강한 자석이 되는데, 이것을 전자석이라고 해요."}, {"q": "전자석의 세기를 세게 하는 방법으로 옳지 않은 것은?", "o": ["전류를 세게 한다", "코일을 더 많이 감는다", "코일 속에 철심을 넣는다", "전류의 방향을 바꾼다"], "a": 3, "e": "전류의 방향을 바꾸면 극만 바뀌고 세기는 그대로예요."}, {"q": "전자석이 영구 자석과 다른 점으로 옳은 것은?", "o": ["전류를 끊으면 자석의 성질이 거의 사라진다", "N극만 있다", "자기장이 생기지 않는다", "극을 바꿀 수 없다"], "a": 0, "e": "전자석은 전류가 흐를 때만 자석이 되고, 전류의 방향을 바꾸면 극도 바꿀 수 있어요."}, {"q": "전자석을 이용한 장치로 알맞은 것은?", "o": ["고철 운반용 기중기", "건전지", "전구의 필라멘트", "온도계"], "a": 0, "e": "전자석 기중기는 전류를 흘려 고철을 들어 올리고, 전류를 끊어 내려놓아요."}, {"q": "전류가 흐르는 코일의 N극 쪽에 막대자석의 N극을 가까이 하면?", "o": ["서로 밀어낸다", "서로 끌어당긴다", "아무 힘도 작용하지 않는다", "코일의 전류가 끊어진다"], "a": 0, "e": "같은 극끼리는 서로 밀어내요. 코일의 N극과 자석의 N극 사이에는 척력이 작용해요."}, {"q": "전류가 흐르는 코일의 S극 쪽에 막대자석의 N극을 가까이 하면?", "o": ["서로 끌어당긴다", "서로 밀어낸다", "아무 힘도 작용하지 않는다", "코일이 뜨거워진다"], "a": 0, "e": "다른 극끼리는 서로 끌어당겨요."}, {"q": "나침반 자침의 N극이 가리키는 방향은 무엇과 같을까요?", "o": ["그 지점의 자기장 방향", "전류의 방향", "전자의 이동 방향", "항상 동쪽"], "a": 0, "e": "자기장 속에 놓인 나침반 N극이 가리키는 방향이 그 지점의 자기장 방향이에요."}, {"q": "자석 바깥에서 자기장의 방향은?", "o": ["N극에서 나와 S극으로 들어간다", "S극에서 나와 N극으로 들어간다", "방향이 없다", "항상 아래쪽이다"], "a": 0, "e": "자석 바깥에서 자기장은 N극에서 나와 S극으로 들어가는 방향이에요."}, {"q": "자기력선에 대한 설명으로 옳은 것은?", "o": ["자기력선이 촘촘할수록 자기장이 세다", "자기력선은 서로 교차한다", "자기력선은 S극에서 나온다", "자기력선이 드문 곳이 더 세다"], "a": 0, "e": "자기력선이 촘촘한 곳일수록 자기장이 세고, 자기력선은 서로 교차하거나 끊어지지 않아요."}, {"q": "코일의 감은 수를 늘리면(전류는 같음) 코일 주위 자기장은?", "o": ["세진다", "약해진다", "방향이 반대가 된다", "사라진다"], "a": 0, "e": "같은 전류라도 코일을 많이 감을수록 자기장이 세져요."}, {"q": "전류가 흐르지 않는 코일 옆에 나침반을 두면 나침반은 어느 쪽을 가리킬까요?", "o": ["지구 자기장에 따라 북쪽을 가리킨다", "코일 쪽을 가리킨다", "제자리에서 계속 돈다", "아무 방향도 가리키지 않는다"], "a": 0, "e": "전류가 흐르지 않으면 코일 주위에 자기장이 생기지 않아 나침반은 지구 자기장에 따라 북쪽을 가리켜요."}, {"q": "전류와 자기장의 관계를 처음 발견한 실험(전류가 흐르는 도선 옆 나침반이 움직임)을 한 과학자는?", "o": ["외르스테드", "뉴턴", "멘델", "갈릴레이"], "a": 0, "e": "외르스테드는 전류가 흐르는 도선 근처에서 나침반 바늘이 움직이는 것을 보고 전류가 자기장을 만든다는 것을 알아냈어요."}, {"q": "모의실험에서 코일 근처의 나침반이 크게 돌아가게 하려면?", "o": ["전류를 세게 한다", "전류를 약하게 한다", "스위치를 끈다", "나침반을 코일에서 멀리 둔다"], "a": 0, "e": "전류가 셀수록, 코일에 가까울수록 자기장이 세서 나침반이 코일의 자기장 방향을 잘 따라요."}, {"q": "전류가 흐르는 코일을 실에 매달아 자유롭게 돌 수 있게 하면 어떻게 될까요?", "o": ["막대자석처럼 남북 방향을 가리키며 멈춘다", "계속 빙글빙글 돈다", "아래로 떨어진다", "아무 변화가 없다"], "a": 0, "e": "전류가 흐르는 코일은 막대자석처럼 행동하므로 지구 자기장에 따라 남북 방향을 가리키게 돼요."}, {"q": "코일에 흐르는 전류의 방향과 코일을 감은 방향을 둘 다 반대로 하면 코일의 극은?", "o": ["처음과 같다", "처음과 반대가 된다", "극이 사라진다", "N극만 남는다"], "a": 0, "e": "방향을 두 번 반대로 바꾼 셈이라 코일의 극은 처음과 같아요."}, {"q": "전류의 방향은 어떻게 약속할까요?", "o": ["전지의 (+)극에서 (−)극 쪽", "전지의 (−)극에서 (+)극 쪽", "자기장과 같은 방향", "나침반 N극 방향"], "a": 0, "e": "전류는 전지의 (+)극에서 나와 (−)극으로 들어가는 방향으로 흐른다고 약속해요."}, {"q": "초인종(전기 벨)에서 전자석이 하는 일은?", "o": ["전류가 흐를 때 쇠막대를 끌어당겨 망치가 종을 치게 한다", "빛을 낸다", "전기를 저장한다", "열을 내서 소리를 만든다"], "a": 0, "e": "전자석에 전류가 흐르면 쇠붙이를 끌어당겨 망치가 종을 치고, 전류가 끊기면 다시 돌아오는 것을 반복해요."}, {"q": "자기 부상 열차가 레일 위에 떠서 달릴 수 있는 것과 관계 깊은 것은?", "o": ["전자석의 자기력", "마찰 전기", "빛의 반사", "물의 부력"], "a": 0, "e": "자기 부상 열차는 전자석의 인력과 척력을 이용해 열차를 띄우고 움직여요."}, {"q": "같은 코일에서 N극이 오른쪽에 생겼어요. 왼쪽 끝에 생기는 극은?", "o": ["S극", "N극", "극이 없다", "오른쪽과 같은 N극"], "a": 0, "e": "코일은 막대자석처럼 한쪽 끝이 N극이면 반대쪽 끝은 S극이 돼요."}, {"q": "코일 내부에 놓인 나침반들의 N극은 어느 쪽을 가리킬까요?", "o": ["코일의 N극 쪽", "코일의 S극 쪽", "제각각 다른 방향", "항상 북쪽"], "a": 0, "e": "코일 내부에서 자기장은 S극에서 N극 쪽으로 향하므로 나침반 N극은 코일의 N극 쪽을 가리켜요."}, {"q": "코일의 N극 바로 바깥에 놓인 나침반의 N극은 어느 쪽을 가리킬까요?", "o": ["코일에서 멀어지는 쪽", "코일 쪽", "위쪽", "아래쪽"], "a": 0, "e": "코일 바깥에서 자기장은 N극에서 나오므로 N극 바로 앞 나침반의 N극은 코일 바깥쪽을 가리켜요."}, {"q": "코일의 S극 바로 바깥에 놓인 나침반의 N극은 어느 쪽을 가리킬까요?", "o": ["코일 쪽", "코일에서 멀어지는 쪽", "위쪽", "아래쪽"], "a": 0, "e": "자기장은 바깥에서 S극으로 들어가므로 S극 앞 나침반의 N극은 코일 쪽을 가리켜요."}, {"q": "전류에 의한 자기장을 이용한 장치가 아닌 것은?", "o": ["전자석 기중기", "전기 벨", "자기 부상 열차", "손전등의 건전지"], "a": 3, "e": "건전지는 화학 에너지를 전기 에너지로 바꾸는 장치로, 전류에 의한 자기장을 이용하지 않아요."}, {"q": "전류가 흐르는 코일과 막대자석의 공통점은?", "o": ["양 끝에 N극과 S극이 생긴다", "전류를 끊어도 자석의 성질이 유지된다", "극을 마음대로 바꿀 수 없다", "자기장이 한쪽에만 생긴다"], "a": 0, "e": "전류가 흐르는 코일도 막대자석처럼 양 끝에 N극과 S극이 생기고 주위에 비슷한 모양의 자기장이 생겨요."}, {"q": "코일에 흐르는 전류를 2배로 늘리면 코일의 N극 위치는?", "o": ["그대로이다", "반대쪽으로 바뀐다", "양쪽 모두 N극이 된다", "극이 사라진다"], "a": 0, "e": "전류의 세기는 자기장의 세기만 바꾸고 방향은 바꾸지 않아요."}, {"q": "자기장의 세기가 가장 센 곳은? (막대자석 주위)", "o": ["양 극 근처", "자석 가운데 바로 옆", "자석에서 아주 먼 곳", "모든 곳이 같다"], "a": 0, "e": "막대자석의 자기장은 양 극 근처에서 가장 세요. 그래서 자기력선이 양 극 근처에서 촘촘해요."}, {"q": "나침반이 북쪽을 가리키는 까닭은?", "o": ["지구가 큰 자석처럼 자기장을 가지고 있기 때문", "북쪽이 더 춥기 때문", "태양이 끌어당기기 때문", "공기가 북쪽으로 흐르기 때문"], "a": 0, "e": "지구는 커다란 자석처럼 자기장을 가지고 있어서 나침반 N극이 북쪽을 가리켜요."}, {"q": "전류가 흐르는 직선 도선 위에 나침반을 놓았을 때와 아래에 놓았을 때 바늘의 방향은?", "o": ["서로 반대 방향", "서로 같은 방향", "위에서만 움직인다", "둘 다 움직이지 않는다"], "a": 0, "e": "동심원 모양 자기장은 도선의 위와 아래에서 방향이 서로 반대예요."}, {"q": "전동기, 스피커, 전자석의 공통점은?", "o": ["전류가 흐를 때 생기는 자기장을 이용한다", "마찰 전기를 이용한다", "전기를 저장한다", "빛을 이용한다"], "a": 0, "e": "세 장치 모두 전류가 흐르는 코일 주위에 생기는 자기장을 이용해요."}, {"q": "코일을 감은 방향만 반대로 바꾸어 감으면 (전원 연결은 같음) 코일의 극은?", "o": ["반대가 된다", "그대로이다", "사라진다", "세기만 세진다"], "a": 0, "e": "코일을 반대로 감으면 코일을 도는 전류의 방향이 반대가 되어 극도 바뀌어요."}];
+const BANK=[{"q": "직선 도선에 전류가 흐를 때 도선 주위에 생기는 자기장의 모양은?", "o": ["도선을 중심으로 한 동심원 모양", "도선과 나란한 직선 모양", "막대자석 주위와 같은 모양", "자기장이 생기지 않는다"], "a": 0, "e": "직선 도선 주위에는 도선을 중심으로 동심원 모양의 자기장이 생겨요."},{"q": "직선 도선 주위의 자기장 방향을 찾을 때, 오른손 엄지손가락이 가리키는 것은?", "o": ["전류의 방향", "자기장의 방향", "지구의 북쪽", "도선에서 멀어지는 방향"], "a": 0, "e": "엄지손가락을 전류의 방향으로 하고 도선을 감아쥐면, 네 손가락이 감아쥐는 방향이 자기장 방향이에요."},{"q": "전류가 흐르는 직선 도선에서 멀어질수록 자기장의 세기는 어떻게 될까요?", "o": ["약해진다", "세진다", "변하지 않는다", "방향만 바뀐다"], "a": 0, "e": "직선 도선에 가까울수록 자기장이 세고, 멀어질수록 약해져요."},{"q": "원형 도선 중심에서의 자기장에 대한 설명으로 옳은 것은?", "o": ["직선 모양이고 방향이 한쪽으로 일정하다", "자기장이 생기지 않는다", "동심원 모양이다", "전류의 방향과 관계없이 항상 북쪽이다"], "a": 0, "e": "원형 도선 중심에서는 자기장이 직선 모양이에요. 네 손가락을 전류 방향으로 감아쥐면 엄지손가락이 중심의 자기장 방향이에요."},{"q": "남북 방향으로 놓인 도선의 위와 아래에 나침반을 하나씩 놓고 전류를 흘렸다. 두 나침반 바늘에 대한 설명으로 옳은 것은?", "o": ["서로 반대 방향으로 돌아간다", "같은 방향으로 돌아간다", "위의 나침반만 돌아간다", "둘 다 움직이지 않는다"], "a": 0, "e": "도선 위와 아래에서 자기장의 방향이 서로 반대라서 바늘도 서로 반대쪽으로 돌아가요."},{"q": "도선 위에 놓은 나침반의 N극이 동쪽으로 돌아갔다. 같은 도선 아래로 나침반을 옮기면 N극은 어느 쪽으로 돌아갈까요?", "o": ["서쪽", "동쪽", "남쪽", "움직이지 않는다"], "a": 0, "e": "도선 아래의 자기장 방향은 도선 위와 반대라서 N극이 서쪽으로 돌아가요."},{"q": "직선 도선 주위의 자기장 방향을 반대로 바꾸는 방법은?", "o": ["전류의 방향을 반대로 한다", "전류를 세게 한다", "나침반을 더 많이 놓는다", "도선을 더 길게 한다"], "a": 0, "e": "자기장의 방향은 전류의 방향에 따라 정해져요. 전류의 방향을 바꾸면 자기장 방향도 반대가 돼요."},{"q": "그림과 같이 전류가 흐르는 코일에서 N극이 되는 쪽은?", "o": ["A", "B", "양쪽 모두 N극", "극이 생기지 않는다"], "a": 0, "e": "오른손 네 손가락을 코일에 흐르는 전류 방향으로 감아쥐면 엄지손가락이 가리키는 쪽이 N극이에요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"179\" y1=\"140\" x2=\"172\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M172,92 L178.2,101.1 L168.7,102.5 Z\" fill=\"#E0475B\"/><line x1=\"260\" y1=\"140\" x2=\"253\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M253,92 L259.2,101.1 L249.7,102.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "그림과 같이 전류가 흐르는 코일에서 N극이 되는 쪽은?", "o": ["A", "B", "양쪽 모두 N극", "극이 생기지 않는다"], "a": 1, "e": "오른손 네 손가락을 코일에 흐르는 전류 방향으로 감아쥐면 엄지손가락이 가리키는 쪽이 N극이에요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"92\" x2=\"179\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M179,140 L172.8,130.9 L182.3,129.5 Z\" fill=\"#E0475B\"/><line x1=\"253\" y1=\"92\" x2=\"260\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M260,140 L253.8,130.9 L263.3,129.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "그림의 코일 A쪽 바깥에 나침반을 놓았어요. 나침반 바늘의 N극이 가리키는 방향은?", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 2, "e": "코일의 A쪽이 N극이에요. 코일 바깥에서 자기장은 N극에서 나와 S극으로 들어가므로, A쪽 바깥의 나침반 N극은 그 자기장 방향을 따라요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"179\" y1=\"140\" x2=\"172\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M172,92 L178.2,101.1 L168.7,102.5 Z\" fill=\"#E0475B\"/><line x1=\"260\" y1=\"140\" x2=\"253\" y2=\"92\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M253,92 L259.2,101.1 L249.7,102.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "그림의 코일 A쪽 바깥에 나침반을 놓았어요. 나침반 바늘의 N극이 가리키는 방향은?", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 3, "e": "코일의 B쪽이 N극이에요. 코일 바깥에서 자기장은 N극에서 나와 S극으로 들어가므로, A쪽 바깥의 나침반 N극은 그 자기장 방향을 따라요.", "f": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"90\" rx=\"12\" fill=\"#EDE7DA\" stroke=\"#C9BFA9\"/><line x1=\"132\" y1=\"64\" x2=\"144\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"159\" y1=\"64\" x2=\"171\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"64\" x2=\"198\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"213\" y1=\"64\" x2=\"225\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"64\" x2=\"252\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"267\" y1=\"64\" x2=\"279\" y2=\"166\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"92\" x2=\"179\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M179,140 L172.8,130.9 L182.3,129.5 Z\" fill=\"#E0475B\"/><line x1=\"253\" y1=\"92\" x2=\"260\" y2=\"140\" stroke=\"#E0475B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M260,140 L253.8,130.9 L263.3,129.5 Z\" fill=\"#E0475B\"/><text x=\"200\" y=\"200\" font-size=\"15\" fill=\"#6B6890\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">앞쪽 도선의 전류 방향: 빨간 화살표</text><text x=\"70\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">A</text><text x=\"330\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">B</text></svg>", "x": 1}, {"q": "직선 도선에 종이면에서 나오는 방향(⊙)으로 전류가 흘러요. 도선 오른쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 0, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊙일 때는 시계 반대 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><circle cx=\"200\" cy=\"115\" r=\"6\" fill=\"#D9843A\"/><circle cx=\"310\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"310\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면에서 나오는 방향(⊙)으로 전류가 흘러요. 도선 위쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 2, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊙일 때는 시계 반대 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><circle cx=\"200\" cy=\"115\" r=\"6\" fill=\"#D9843A\"/><circle cx=\"200\" cy=\"35\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"200\" y=\"35\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면으로 들어가는 방향(⊗)으로 전류가 흘러요. 도선 오른쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 1, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊗일 때는 시계 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><path d=\"M190,105 L210,125 M210,105 L190,125\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"310\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"310\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면으로 들어가는 방향(⊗)으로 전류가 흘러요. 도선 아래쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 2, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊗일 때는 시계 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><path d=\"M190,105 L210,125 M210,105 L190,125\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"195\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"200\" y=\"195\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면에서 나오는 방향(⊙)으로 전류가 흘러요. 도선 왼쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 1, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊙일 때는 시계 반대 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><circle cx=\"200\" cy=\"115\" r=\"6\" fill=\"#D9843A\"/><circle cx=\"90\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"90\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "직선 도선에 종이면으로 들어가는 방향(⊗)으로 전류가 흘러요. 도선 왼쪽에 놓은 나침반 N극이 가리키는 방향은? (지구 자기장은 생각하지 않아요)", "o": ["위쪽(↑)", "아래쪽(↓)", "왼쪽(←)", "오른쪽(→)"], "a": 0, "e": "오른손 엄지손가락을 전류 방향으로 하고 도선을 감아쥐면, 네 손가락이 감기는 방향이 자기장 방향이에요. ⊗일 때는 시계 방향으로 자기장이 생겨요.", "f": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"inherit\"><circle cx=\"200\" cy=\"115\" r=\"20\" fill=\"#fff\" stroke=\"#D9843A\" stroke-width=\"5\"/><path d=\"M190,105 L210,125 M210,105 L190,125\" stroke=\"#D9843A\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"115\" r=\"22\" fill=\"#fff\" stroke=\"#1F3A5F\" stroke-width=\"3\"/><text x=\"90\" y=\"115\" font-size=\"22\" fill=\"#1F3A5F\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\">?</text><text x=\"200\" y=\"155\" font-size=\"15\" fill=\"#9C5520\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"normal\">도선</text></svg>", "x": 1}, {"q": "전류가 흐르는 코일 주위에 놓인 나침반 바늘이 움직이는 까닭은?", "o": ["코일 주위에 자기장이 생기기 때문", "코일이 뜨거워지기 때문", "나침반에 전류가 흐르기 때문", "지구 자기장이 사라지기 때문"], "a": 0, "e": "전류가 흐르는 코일 주위에는 자기장이 생겨서 나침반 바늘이 그 방향으로 돌아가요."}, {"q": "전류가 흐르는 코일 주위의 자기장 모양과 가장 비슷한 것은?", "o": ["말굽자석 두 극 사이의 자기장", "막대자석 주위의 자기장", "직선 도선 주위의 동심원", "자기장이 생기지 않는다"], "a": 1, "e": "코일 주위의 자기장 모양은 막대자석 주위의 자기장 모양과 비슷해요. 코일 양 끝이 N극, S극처럼 행동해요."}, {"q": "코일에 흐르는 전류의 방향을 반대로 바꾸면 어떻게 될까요?", "o": ["자기장이 사라진다", "자기장의 세기만 세진다", "코일의 N극과 S극이 서로 바뀐다", "아무 변화가 없다"], "a": 2, "e": "전류의 방향을 바꾸면 자기장의 방향도 반대가 되어 코일의 N극과 S극이 바뀌어요."}, {"q": "코일에 흐르는 전류의 세기를 세게 하면 자기장은 어떻게 될까요?", "o": ["약해진다", "세진다", "방향이 바뀐다", "변하지 않는다"], "a": 1, "e": "전류의 세기가 셀수록 코일 주위의 자기장이 세져요."}, {"q": "코일에서 오른손 네 손가락을 전류의 방향으로 감아쥐었을 때 엄지손가락이 가리키는 것은?", "o": ["전류의 방향", "코일 내부 자기장의 방향(N극 쪽)", "지구의 북쪽", "힘의 방향"], "a": 1, "e": "엄지손가락이 가리키는 방향이 코일 내부의 자기장 방향이고, 그쪽 코일 끝이 N극이에요."}, {"q": "코일 내부의 자기장에 대한 설명으로 옳은 것은?", "o": ["자기장이 전혀 없다", "방향이 제멋대로 바뀐다", "방향이 한쪽으로 거의 일정하다", "코일 바깥보다 항상 약하다"], "a": 2, "e": "코일 내부에서는 자기장의 방향이 한쪽으로 거의 일정해서 안에 놓은 나침반들이 모두 같은 방향을 가리켜요."}, {"q": "직선 도선에 전류가 흐를 때 주위에 생기는 자기장의 모양은?", "o": ["도선을 중심으로 한 동심원", "도선과 나란한 직선", "도선 한쪽에만 생기는 반원", "자기장이 생기지 않는다"], "a": 0, "e": "직선 도선 주위에는 도선을 중심으로 동심원 모양의 자기장이 생겨요."}, {"q": "직선 도선 주위의 자기장 방향을 찾을 때 오른손 엄지손가락은 무엇을 가리키게 할까요?", "o": ["전류의 방향", "자기장의 방향", "힘의 방향", "지구의 북쪽"], "a": 0, "e": "엄지손가락을 전류 방향으로 하고 도선을 감아쥐면 네 손가락이 감기는 방향이 자기장 방향이에요."}, {"q": "직선 도선에서 멀어질수록 도선 주위 자기장의 세기는?", "o": ["약해진다", "세진다", "변하지 않는다", "방향만 바뀐다"], "a": 0, "e": "전류에 의한 자기장은 도선에 가까울수록 세고, 멀어질수록 약해져요."}, {"q": "직선 도선에 흐르는 전류의 방향을 반대로 바꾸면 주위 자기장은?", "o": ["방향이 반대로 바뀐다", "세기가 두 배가 된다", "모양이 직선으로 바뀐다", "변하지 않는다"], "a": 0, "e": "전류의 방향이 바뀌면 동심원 모양 자기장의 방향도 반대가 돼요."}, {"q": "코일 속에 철심을 넣고 전류를 흘려 자석처럼 만든 것을 무엇이라고 할까요?", "o": ["전자석", "영구 자석", "검전기", "전동기"], "a": 0, "e": "코일 속에 철심을 넣고 전류를 흘리면 강한 자석이 되는데, 이것을 전자석이라고 해요."}, {"q": "전자석의 세기를 세게 하는 방법으로 옳지 않은 것은?", "o": ["전류를 세게 한다", "코일을 더 많이 감는다", "코일 속에 철심을 넣는다", "전류의 방향을 바꾼다"], "a": 3, "e": "전류의 방향을 바꾸면 극만 바뀌고 세기는 그대로예요."}, {"q": "전자석이 영구 자석과 다른 점으로 옳은 것은?", "o": ["전류를 끊으면 자석의 성질이 거의 사라진다", "N극만 있다", "자기장이 생기지 않는다", "극을 바꿀 수 없다"], "a": 0, "e": "전자석은 전류가 흐를 때만 자석이 되고, 전류의 방향을 바꾸면 극도 바꿀 수 있어요."}, {"q": "전자석을 이용한 장치로 알맞은 것은?", "o": ["고철 운반용 기중기", "건전지", "전구의 필라멘트", "온도계"], "a": 0, "e": "전자석 기중기는 전류를 흘려 고철을 들어 올리고, 전류를 끊어 내려놓아요."}, {"q": "전류가 흐르는 코일의 N극 쪽에 막대자석의 N극을 가까이 하면?", "o": ["서로 밀어낸다", "서로 끌어당긴다", "아무 힘도 작용하지 않는다", "코일의 전류가 끊어진다"], "a": 0, "e": "같은 극끼리는 서로 밀어내요. 코일의 N극과 자석의 N극 사이에는 척력이 작용해요."}, {"q": "전류가 흐르는 코일의 S극 쪽에 막대자석의 N극을 가까이 하면?", "o": ["서로 끌어당긴다", "서로 밀어낸다", "아무 힘도 작용하지 않는다", "코일이 뜨거워진다"], "a": 0, "e": "다른 극끼리는 서로 끌어당겨요."}, {"q": "나침반 자침의 N극이 가리키는 방향은 무엇과 같을까요?", "o": ["그 지점의 자기장 방향", "전류의 방향", "전자의 이동 방향", "항상 동쪽"], "a": 0, "e": "자기장 속에 놓인 나침반 N극이 가리키는 방향이 그 지점의 자기장 방향이에요."}, {"q": "자석 바깥에서 자기장의 방향은?", "o": ["N극에서 나와 S극으로 들어간다", "S극에서 나와 N극으로 들어간다", "방향이 없다", "항상 아래쪽이다"], "a": 0, "e": "자석 바깥에서 자기장은 N극에서 나와 S극으로 들어가는 방향이에요."}, {"q": "자기력선에 대한 설명으로 옳은 것은?", "o": ["자기력선이 촘촘할수록 자기장이 세다", "자기력선은 서로 교차한다", "자기력선은 S극에서 나온다", "자기력선이 드문 곳이 더 세다"], "a": 0, "e": "자기력선이 촘촘한 곳일수록 자기장이 세고, 자기력선은 서로 교차하거나 끊어지지 않아요."}, {"q": "코일의 감은 수를 늘리면(전류는 같음) 코일 주위 자기장은?", "o": ["세진다", "약해진다", "방향이 반대가 된다", "사라진다"], "a": 0, "e": "같은 전류라도 코일을 많이 감을수록 자기장이 세져요."}, {"q": "전류가 흐르지 않는 코일 옆에 나침반을 두면 나침반은 어느 쪽을 가리킬까요?", "o": ["지구 자기장에 따라 북쪽을 가리킨다", "코일 쪽을 가리킨다", "제자리에서 계속 돈다", "아무 방향도 가리키지 않는다"], "a": 0, "e": "전류가 흐르지 않으면 코일 주위에 자기장이 생기지 않아 나침반은 지구 자기장에 따라 북쪽을 가리켜요."}, {"q": "전류와 자기장의 관계를 처음 발견한 실험(전류가 흐르는 도선 옆 나침반이 움직임)을 한 과학자는?", "o": ["외르스테드", "뉴턴", "멘델", "갈릴레이"], "a": 0, "e": "외르스테드는 전류가 흐르는 도선 근처에서 나침반 바늘이 움직이는 것을 보고 전류가 자기장을 만든다는 것을 알아냈어요."}, {"q": "모의실험에서 코일 근처의 나침반이 크게 돌아가게 하려면?", "o": ["전류를 세게 한다", "전류를 약하게 한다", "스위치를 끈다", "나침반을 코일에서 멀리 둔다"], "a": 0, "e": "전류가 셀수록, 코일에 가까울수록 자기장이 세서 나침반이 코일의 자기장 방향을 잘 따라요."}, {"q": "전류가 흐르는 코일을 실에 매달아 자유롭게 돌 수 있게 하면 어떻게 될까요?", "o": ["막대자석처럼 남북 방향을 가리키며 멈춘다", "계속 빙글빙글 돈다", "아래로 떨어진다", "아무 변화가 없다"], "a": 0, "e": "전류가 흐르는 코일은 막대자석처럼 행동하므로 지구 자기장에 따라 남북 방향을 가리키게 돼요."}, {"q": "코일에 흐르는 전류의 방향과 코일을 감은 방향을 둘 다 반대로 하면 코일의 극은?", "o": ["처음과 같다", "처음과 반대가 된다", "극이 사라진다", "N극만 남는다"], "a": 0, "e": "방향을 두 번 반대로 바꾼 셈이라 코일의 극은 처음과 같아요."}, {"q": "전류의 방향은 어떻게 약속할까요?", "o": ["전지의 (+)극에서 (−)극 쪽", "전지의 (−)극에서 (+)극 쪽", "자기장과 같은 방향", "나침반 N극 방향"], "a": 0, "e": "전류는 전지의 (+)극에서 나와 (−)극으로 들어가는 방향으로 흐른다고 약속해요."}, {"q": "초인종(전기 벨)에서 전자석이 하는 일은?", "o": ["전류가 흐를 때 쇠막대를 끌어당겨 망치가 종을 치게 한다", "빛을 낸다", "전기를 저장한다", "열을 내서 소리를 만든다"], "a": 0, "e": "전자석에 전류가 흐르면 쇠붙이를 끌어당겨 망치가 종을 치고, 전류가 끊기면 다시 돌아오는 것을 반복해요."}, {"q": "자기 부상 열차가 레일 위에 떠서 달릴 수 있는 것과 관계 깊은 것은?", "o": ["전자석의 자기력", "마찰 전기", "빛의 반사", "물의 부력"], "a": 0, "e": "자기 부상 열차는 전자석의 인력과 척력을 이용해 열차를 띄우고 움직여요."}, {"q": "같은 코일에서 N극이 오른쪽에 생겼어요. 왼쪽 끝에 생기는 극은?", "o": ["S극", "N극", "극이 없다", "오른쪽과 같은 N극"], "a": 0, "e": "코일은 막대자석처럼 한쪽 끝이 N극이면 반대쪽 끝은 S극이 돼요."}, {"q": "코일 내부에 놓인 나침반들의 N극은 어느 쪽을 가리킬까요?", "o": ["코일의 N극 쪽", "코일의 S극 쪽", "제각각 다른 방향", "항상 북쪽"], "a": 0, "e": "코일 내부에서 자기장은 S극에서 N극 쪽으로 향하므로 나침반 N극은 코일의 N극 쪽을 가리켜요."}, {"q": "코일의 N극 바로 바깥에 놓인 나침반의 N극은 어느 쪽을 가리킬까요?", "o": ["코일에서 멀어지는 쪽", "코일 쪽", "위쪽", "아래쪽"], "a": 0, "e": "코일 바깥에서 자기장은 N극에서 나오므로 N극 바로 앞 나침반의 N극은 코일 바깥쪽을 가리켜요."}, {"q": "코일의 S극 바로 바깥에 놓인 나침반의 N극은 어느 쪽을 가리킬까요?", "o": ["코일 쪽", "코일에서 멀어지는 쪽", "위쪽", "아래쪽"], "a": 0, "e": "자기장은 바깥에서 S극으로 들어가므로 S극 앞 나침반의 N극은 코일 쪽을 가리켜요."}, {"q": "전류에 의한 자기장을 이용한 장치가 아닌 것은?", "o": ["전자석 기중기", "전기 벨", "자기 부상 열차", "손전등의 건전지"], "a": 3, "e": "건전지는 화학 에너지를 전기 에너지로 바꾸는 장치로, 전류에 의한 자기장을 이용하지 않아요."}, {"q": "전류가 흐르는 코일과 막대자석의 공통점은?", "o": ["양 끝에 N극과 S극이 생긴다", "전류를 끊어도 자석의 성질이 유지된다", "극을 마음대로 바꿀 수 없다", "자기장이 한쪽에만 생긴다"], "a": 0, "e": "전류가 흐르는 코일도 막대자석처럼 양 끝에 N극과 S극이 생기고 주위에 비슷한 모양의 자기장이 생겨요."}, {"q": "코일에 흐르는 전류를 2배로 늘리면 코일의 N극 위치는?", "o": ["그대로이다", "반대쪽으로 바뀐다", "양쪽 모두 N극이 된다", "극이 사라진다"], "a": 0, "e": "전류의 세기는 자기장의 세기만 바꾸고 방향은 바꾸지 않아요."}, {"q": "자기장의 세기가 가장 센 곳은? (막대자석 주위)", "o": ["양 극 근처", "자석 가운데 바로 옆", "자석에서 아주 먼 곳", "모든 곳이 같다"], "a": 0, "e": "막대자석의 자기장은 양 극 근처에서 가장 세요. 그래서 자기력선이 양 극 근처에서 촘촘해요."}, {"q": "나침반이 북쪽을 가리키는 까닭은?", "o": ["지구가 큰 자석처럼 자기장을 가지고 있기 때문", "북쪽이 더 춥기 때문", "태양이 끌어당기기 때문", "공기가 북쪽으로 흐르기 때문"], "a": 0, "e": "지구는 커다란 자석처럼 자기장을 가지고 있어서 나침반 N극이 북쪽을 가리켜요."}, {"q": "전류가 흐르는 직선 도선 위에 나침반을 놓았을 때와 아래에 놓았을 때 바늘의 방향은?", "o": ["서로 반대 방향", "서로 같은 방향", "위에서만 움직인다", "둘 다 움직이지 않는다"], "a": 0, "e": "동심원 모양 자기장은 도선의 위와 아래에서 방향이 서로 반대예요."}, {"q": "전동기, 스피커, 전자석의 공통점은?", "o": ["전류가 흐를 때 생기는 자기장을 이용한다", "마찰 전기를 이용한다", "전기를 저장한다", "빛을 이용한다"], "a": 0, "e": "세 장치 모두 전류가 흐르는 코일 주위에 생기는 자기장을 이용해요."}, {"q": "코일을 감은 방향만 반대로 바꾸어 감으면 (전원 연결은 같음) 코일의 극은?", "o": ["반대가 된다", "그대로이다", "사라진다", "세기만 세진다"], "a": 0, "e": "코일을 반대로 감으면 코일을 도는 전류의 방향이 반대가 되어 극도 바뀌어요."}];
 const N=10, root=document.querySelector('#p2');
 if(!root) return;
 root.style.setProperty('--qb-main','#1F3A5F');root.style.setProperty('--qb-soft','#F6F4FB');root.style.setProperty('--qb-line','#E5E0F1');root.style.setProperty('--qb-title','#1F3A5F');
