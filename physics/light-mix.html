@@ -293,8 +293,8 @@ function draw2(){x2.fillStyle='#05060C';x2.fillRect(0,0,W2,H2);
  else if(o===3){ // 풍선
   shadow(55,175,.35);
   x2.strokeStyle=cl([1,1,1],.55);x2.lineWidth=1.5;x2.beginPath();x2.moveTo(0,100);x2.bezierCurveTo(-18,125,18,145,2,180);x2.stroke();
-  x2.fillStyle=rg(0,-15,125,rf,[[0,1],[.65,1],[1,.72]]);x2.beginPath();x2.moveTo(0,92);x2.bezierCurveTo(-60,80,-100,30,-100,-25);x2.bezierCurveTo(-100,-90,-55,-130,0,-130);x2.bezierCurveTo(55,-130,100,-90,100,-25);x2.bezierCurveTo(100,30,60,80,0,92);x2.closePath();x2.fill();x2.strokeStyle=OL;x2.lineWidth=2;x2.stroke();
-  x2.fillStyle=cl(rf,.6);x2.beginPath();x2.moveTo(-9,102);x2.lineTo(9,102);x2.lineTo(3,90);x2.lineTo(-3,90);x2.closePath();x2.fill();
+  const bl=k=>`rgb(${[60,115,255].map(c=>Math.min(255,Math.round(c*L2[2]*k)))})`,bg=x2.createRadialGradient(-44,-68,5,0,-15,125);[[0,1.35],[.55,1.05],[1,.8]].forEach(([p,k])=>bg.addColorStop(p,bl(k)));x2.fillStyle=bg;x2.beginPath();x2.moveTo(0,92);x2.bezierCurveTo(-60,80,-100,30,-100,-25);x2.bezierCurveTo(-100,-90,-55,-130,0,-130);x2.bezierCurveTo(55,-130,100,-90,100,-25);x2.bezierCurveTo(100,30,60,80,0,92);x2.closePath();x2.fill();x2.strokeStyle=OL;x2.lineWidth=2;x2.stroke();
+  x2.fillStyle=bl(.75);x2.beginPath();x2.moveTo(-9,102);x2.lineTo(9,102);x2.lineTo(3,90);x2.lineTo(-3,90);x2.closePath();x2.fill();
   spec(-42,-62,18,36,.7,.4);spec(-20,-100,7,9,.55);cute(0,-20,115)}
  else{ // 눈사람
   shadow(100,168);const sn=[[0,1],[.6,.9],[1,.55]];
