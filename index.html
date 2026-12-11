@@ -356,6 +356,11 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
   };
   var TIP = { '#F3E4D6': '#E8392E', '#E1EBD9': '#F4D624', '#F2DEE3': '#2FA84F', '#DCE5F0': '#1E88E5' };
   var GRADES = [['1', '#F3E4D6'], ['2', '#E1EBD9'], ['3', '#F2DEE3']];
+  /* 학습도우미 탭 (보라) — 주제별·학년별·고등학교 탭 맨 끝 */
+  TIP['#E6DEF3'] = '#8E6BC8';
+  var helpSec = document.querySelector('section.helpers');
+  var HELP = helpSec ? { id: 'helper', label: '학습도우미', color: '#E6DEF3', count: 1, icon: (helpSec.querySelector('h2 .badge') || {}).innerHTML || '' } : null;
+  function helpPane() { var s = document.createElement('section'); s.className = 'row helpers'; s.style.setProperty('--c', '#8E6BC8'); s.appendChild(helpSec.querySelector('.notes').cloneNode(true)); return s; }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var cards = [].slice.call(document.querySelectorAll('section.row[id] a.note'));
   var topicTabs = document.getElementById('topicTabs'), gradeTabs = document.getElementById('gradeTabs');
@@ -415,6 +420,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
     var bd = sec.querySelector('h2 .badge');
     return { id: t[0], label: t[1], color: t[2], count: sec.querySelectorAll('a.note').length, icon: bd ? bd.innerHTML : ICONS[t[0]] };
   });
+  if (HELP) { var hp = helpPane(); hp.classList.add('tabbed'); document.getElementById('earth-science').after(hp); topicPanes.push(hp); topicItems.push(HELP); }
   tabBar(topicTabs, topicItems, 'sc-topic', topicPanes);
 
   /* 학년별: 1·2·3학년 탭, 단원마다 로마자 번호 */
@@ -437,6 +443,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
     box.appendChild(sec); gradePanes.push(sec);
     return { id: g[0], label: g[0] + '학년', color: g[1], count: list.length, icon: ICONS.grade };
   });
+  if (HELP) { var gp = helpPane(); box.appendChild(gp); gradePanes.push(gp); gradeItems.push(HELP); }
   tabBar(gradeTabs, gradeItems, 'sc-grade', gradePanes);
 
   /* 고등학교: 카드의 data-hs = "과목|단원번호|단원명" (2022 개정 고등 과목) */
@@ -470,6 +477,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
     var bd = document.querySelector('#' + t[0] + ' h2 .badge');
     return { id: t[0], label: t[1], color: t[2], count: list.length, icon: bd ? bd.innerHTML : ICONS[t[0]] };
   });
+  if (HELP) { var sp = helpPane(); hsBox.appendChild(sp); hsPanes.push(sp); hsItems.push(HELP); helpSec.hidden = true; }
   tabBar(hsTabs, hsItems, 'sc-hs', hsPanes);
   var modesNav = document.querySelector('.modes');
   [].forEach.call(document.querySelectorAll('.level button'), function (b) {
@@ -479,7 +487,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
   var topicEls = [topicTabs].concat(topicPanes);
   function render() {
     var hs = store('sc-level') === 'hs';
-    var dict = document.querySelector('.helpers a[href^="helper/dictionary.html"]'); if(dict) dict.setAttribute('href','helper/dictionary.html'+(hs?'?lv=hs':''));
+    [].forEach.call(document.querySelectorAll('.helpers a[href^="helper/dictionary.html"]'), function (dict) { dict.setAttribute('href','helper/dictionary.html'+(hs?'?lv=hs':'')); });
     var grade = !hs && location.hash === '#grade';
     box.hidden = !grade; hsBox.hidden = !hs;
     gradeTabs.hidden = !grade; hsTabs.hidden = !hs;
