@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빛의 합성</title>
+<style>
+/* VOICE: 귀엽지만 세련된 수업용 실험실 / IDEA: 깜깜한 무대 위 귀여운 조명 삼총사 / PICTURE: 무대 캔버스·확대한 화소
+   COLOUR: 연한 회청색 단색 바탕, 밤하늘 남색 주제색, 빛은 순수한 빨강·초록·파랑, 금색 배지 / TYPE: 이서윤체 / LAYOUT: 왼쪽 위 제목, 오른쪽 위 알약 탭 */
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+:root{color-scheme:light;--bg:#EDF0F6;--ink:#2B3048;--sub:#646A86;--theme:#3E4C82;--soft:#E3E7F3;--line:#D6DBEA;--gold:#C9A24B;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun',system-ui,sans-serif;overflow-x:clip}
+button,input{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.tag{display:inline-block;background:var(--theme);color:#fff;border-radius:999px;padding:3px 14px;font-size:14px}
+h1{margin:8px 0 2px;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--theme)}
+.sub{margin:0;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:9px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.tab.on{background:var(--theme);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.grid2{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:19px}
+.badge{background:var(--gold);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.ch .seg+.badge{margin-left:auto}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#0E1124;touch-action:pan-y}
+.cvw{position:relative}
+.hint{font-size:14px;color:var(--sub);margin:10px 2px 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:rgba(40,40,70,.07);border-radius:15px;padding:4px}
+.seg button{border:0;background:transparent;color:#6F6A85;border-radius:12px;font-size:17px;padding:6px 14px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button i{width:12px;height:12px;border-radius:50%;display:inline-block;opacity:.35}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(40,40,70,.14),0 0 0 1.5px rgba(40,40,70,.08)}
+.seg button.on i{opacity:1}
+.pill{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:8px 18px;font-size:17px;cursor:pointer;min-height:44px}
+.pill.sm{font-size:15px;padding:5px 14px;min-height:38px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fm{background:var(--soft);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.pick{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sw{width:64px;height:64px;border-radius:18px;border:2px solid var(--line);flex:none;background:#000}
+.pick b{font-size:22px;font-weight:normal}.pick small{display:block;color:var(--sub);font-size:14px}
+.msg{font-size:15px;color:var(--theme);background:#FFF8E8;border:2px dashed #EBD7A4;border-radius:14px;padding:8px 12px;min-height:2.2em}
+.ctl{margin-bottom:10px}.ctl label{display:flex;justify-content:space-between}
+input[type=range]{width:100%;height:30px}
+#rR{accent-color:#E23B3B}#rG{accent-color:#21A84A}#rB{accent-color:#2F6BE0}
+.big{height:150px;border-radius:18px;border:2px solid var(--line);margin-bottom:10px;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px}
+.big span{background:#fff;border-radius:999px;padding:2px 12px;font-size:16px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:16px}td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td:first-child{white-space:nowrap}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.12)}
+.mi{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.mi summary{cursor:pointer;list-style:none}.mi summary::-webkit-details-marker{display:none}
+.mi summary span{color:var(--gold)}.mi p{margin:8px 0 0;color:var(--theme)}
+.q{margin-bottom:14px}.qh{display:flex;gap:8px;align-items:flex-start;font-size:18px;margin-bottom:10px}
+.opts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16px;cursor:pointer;min-height:44px;color:var(--ink)}
+.opt.right{border-color:#5BA57A;background:#EAF6EE}.opt.wrong{border-color:#E0607A;background:#FCEBF0}
+.exp{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--theme)}
+.score{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <span class="tag">중학교 과학 · 빛과 파동</span>
+    <h1>빛의 합성</h1>
+    <p class="sub">깜깜한 무대에서 빨강·초록·파랑 조명을 겹쳐 보고, 화면과 물체의 색이 어떻게 보이는지 알아봐요</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-t="0">① 빛의 삼원색</button>
+    <button class="tab" data-t="1">② 화소로 만드는 색</button>
+    <button class="tab" data-t="2">③ 물체의 색</button>
+    <button class="tab" data-t="3">④ 확인 퀴즈</button>
+  </nav>
+</header>
+
+<!-- ① 빛의 삼원색 -->
+<section class="panel on" id="p0">
+ <div class="grid">
+  <div class="card"><div class="ch"><div class="seg" id="lamps"><button class="on" data-c="0"><i style="background:#FF2B2B"></i>빨강</button><button class="on" data-c="1"><i style="background:#1FD14A"></i>초록</button><button class="on" data-c="2"><i style="background:#2F6BFF"></i>파랑</button></div><span class="badge">실험 ①</span>조명 무대</div>
+   <div class="cvw"><canvas id="c0"></canvas></div>
+   <p class="hint">👆 동그란 빛을 끌어서 옮겨 보세요. 무대를 톡 누르면 그곳의 색 이름을 알려 줘요.</p></div>
+  <div class="card">
+   <div class="fm">빛을 겹치면 <b>더 밝아지면서</b> 새로운 색이 보여요. 이것을 <b>빛의 합성</b>이라고 해요.</div>
+   <div class="pick"><div class="sw" id="sw0"></div><div><small>누른 곳의 색</small><b id="nm0">무대를 눌러 보세요</b><small id="mx0"></small></div></div>
+   <div class="msg" id="msg0"></div>
+   <div class="btns" style="margin:12px 0 0"><button class="pill sm" id="reset0">↺ 처음 자리로</button></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">정리</span>빛의 삼원색과 합성</div>
+   <table>
+    <tr><td><span class="dot" style="background:#f00"></span>빨강 + <span class="dot" style="background:#0f0"></span>초록</td><td>→ <span class="dot" style="background:#ff0"></span>노랑</td></tr>
+    <tr><td><span class="dot" style="background:#0f0"></span>초록 + <span class="dot" style="background:#00f"></span>파랑</td><td>→ <span class="dot" style="background:#0ff"></span>청록</td></tr>
+    <tr><td><span class="dot" style="background:#f00"></span>빨강 + <span class="dot" style="background:#00f"></span>파랑</td><td>→ <span class="dot" style="background:#f0f"></span>자홍</td></tr>
+    <tr><td><span class="dot" style="background:#f00"></span>빨강 + <span class="dot" style="background:#0f0"></span>초록 + <span class="dot" style="background:#00f"></span>파랑</td><td>→ <span class="dot" style="background:#fff"></span>흰색</td></tr>
+   </table>
+   <p class="hint">빨강·초록·파랑을 <b>빛의 삼원색</b>이라고 해요. 세 빛을 알맞게 합성하면 여러 가지 색을 만들 수 있어요.</p></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 무대를 노란색으로 만들려면 어떤 조명을 켜야 할까요?</summary><p>빨강과 초록 조명을 켜고 파랑은 꺼요. 빨간빛과 초록빛이 합성되면 노란색으로 보여요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 세 조명이 모두 겹친 가운데는 무슨 색일까요?</summary><p>흰색이에요. 빛의 삼원색을 모두 합성하면 흰색이 돼요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 조명을 모두 끄면 무대는 어떻게 될까요?</summary><p>빛이 없으니 검게(깜깜하게) 보여요. 빛은 합성할수록 밝아져요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ② 화소 -->
+<section class="panel" id="p1">
+ <div class="grid">
+  <div class="card"><div class="ch"><span class="badge">실험 ②</span>돋보기로 본 화면</div>
+   <div class="cvw"><canvas id="c1"></canvas></div>
+   <p class="hint">스마트폰·모니터 화면을 확대하면 빨강·초록·파랑의 작은 점(화소)이 보여요.</p></div>
+  <div class="card">
+   <div class="ctl"><label><span>빨강 화소 밝기</span><b id="vR" style="color:#D23434">100</b></label><input type="range" id="rR" min="0" max="100" step="5" value="100"></div>
+   <div class="ctl"><label><span>초록 화소 밝기</span><b id="vG" style="color:#1E9944">100</b></label><input type="range" id="rG" min="0" max="100" step="5" value="100"></div>
+   <div class="ctl"><label><span>파랑 화소 밝기</span><b id="vB" style="color:#2B62CF">0</b></label><input type="range" id="rB" min="0" max="100" step="5" value="0"></div>
+   <div class="big" id="big"><span>멀리서 보면 <b id="nm1"></b></span></div>
+   <div class="btns" id="pre"><button class="pill sm" data-v="100,100,0">노랑</button><button class="pill sm" data-v="0,100,100">청록</button><button class="pill sm" data-v="100,0,100">자홍</button><button class="pill sm" data-v="100,100,100">흰색</button><button class="pill sm" data-v="100,50,0">주황</button><button class="pill sm" data-v="0,0,0">검정</button></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">정리</span>영상 장치가 색을 만드는 방법</div>
+   <p style="margin:0">텔레비전·스마트폰·모니터 화면은 아주 작은 <b>화소</b>로 이루어져 있어요. 화소마다 빨강·초록·파랑 빛이 있고, 각 빛의 <b>밝기를 조절</b>하여 합성하면 여러 가지 색을 나타낼 수 있어요.</p>
+   <p class="hint">화소가 너무 작아서 멀리서는 각각의 점이 구별되지 않고 합성된 색으로 보여요.</p></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 화면에 노란색이 보일 때 실제로 켜진 화소는?</summary><p>빨강과 초록 화소가 켜져 있어요. 노란색 화소가 따로 있는 것이 아니에요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 빨강은 그대로, 초록만 절반으로 줄이면 어떤 색이 될까요?</summary><p>주황색에 가까워져요. 밝기를 조절하면 삼원색만으로도 아주 많은 색을 만들 수 있어요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 세 화소의 밝기를 똑같이 낮추면 흰색은 어떻게 변할까요?</summary><p>회색으로 보여요. 세 빛의 밝기가 같으면 흰색·회색·검정처럼 무채색이 돼요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ③ 물체의 색 -->
+<section class="panel" id="p2">
+ <div class="grid">
+  <div class="card"><div class="ch"><div class="seg" id="objs"><button class="on" data-o="0">🍎 사과</button><button data-o="1">🍌 바나나</button><button data-o="2">🌿 잎</button><button data-o="3">🎈 풍선</button><button data-o="4">⛄ 눈사람</button></div><span class="badge">실험 ③</span></div>
+   <div class="cvw"><canvas id="c2"></canvas></div>
+   <p class="hint">깜깜한 방에서 물체에 여러 가지 색의 빛을 비춰 보세요.</p></div>
+  <div class="card">
+   <div class="ch" style="font-size:17px">비추는 빛 <div class="seg" id="lights2" style="margin-left:auto"><button data-c="0"><i style="background:#FF2B2B"></i>빨강</button><button data-c="1"><i style="background:#1FD14A"></i>초록</button><button data-c="2"><i style="background:#2F6BFF"></i>파랑</button></div></div>
+   <div class="btns" id="pre2"><button class="pill sm" data-v="1,1,1">흰빛</button><button class="pill sm" data-v="1,1,0">노란빛</button><button class="pill sm" data-v="0,1,1">청록빛</button><button class="pill sm" data-v="1,0,1">자홍빛</button></div>
+   <div class="fm">물체의 색은 물체가 <b>반사하는 빛의 색</b>이에요. 물체는 반사하는 빛 말고 나머지 빛은 흡수해요.</div>
+   <div class="res2"><div class="pick"><div class="sw" id="sw2"></div><div><small>보이는 색</small><b id="nm2"></b><small id="rf2"></small></div></div></div>
+   <div class="msg" id="msg2"></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="ch"><span class="badge">정리</span>빛에 따라 달라 보이는 물체의 색</div>
+   <table>
+    <tr><td>흰빛을 비추면</td><td>물체가 원래 색으로 보여요</td></tr>
+    <tr><td>빨간 사과 + 초록빛</td><td>반사할 빛이 없어 <b>검게</b> 보여요</td></tr>
+    <tr><td>노란 바나나 + 빨간빛</td><td>빨간빛을 반사해 <b>빨갛게</b> 보여요</td></tr>
+    <tr><td>흰 물체 + 색깔 빛</td><td>모든 빛을 반사하므로 <b>비춘 빛의 색</b>으로 보여요</td></tr>
+   </table>
+   <p class="hint">노란 물체는 빨간빛과 초록빛을, 흰 물체는 모든 빛을 반사해요.</p></div>
+  <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
+   <details class="mi"><summary><span>미션 1</span> 빨간 사과에 파란빛만 비추면 무슨 색으로 보일까요?</summary><p>검은색으로 보여요. 빨간 사과는 빨간빛만 반사하는데, 파란빛은 흡수하기 때문이에요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 노란 바나나에 초록빛을 비추면 무슨 색으로 보일까요?</summary><p>초록색으로 보여요. 노란 바나나는 빨간빛과 초록빛을 반사하므로, 비춘 초록빛을 반사해요.</p></details>
+   <details class="mi"><summary><span>미션 3</span> 눈사람에 어떤 빛을 비춰도 그 빛의 색으로 보이는 까닭은?</summary><p>흰 물체는 모든 색의 빛을 반사하기 때문이에요. 그래서 비춘 빛의 색 그대로 보여요.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ④ 확인 퀴즈 -->
+<section class="panel" id="p3">
+ <div class="card score"><div class="ch" style="margin:0"><span class="badge">확인 퀴즈</span>맞힌 문제 <b id="sc" style="color:var(--theme)">0</b> / <span id="sn"></span></div><button class="pill" id="qr">↺ 새 문제 풀기</button></div>
+ <div id="quiz"></div>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+function cv(id,W,H){const c=$(id),d=Math.min(window.devicePixelRatio||1,2);c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+function nameOf(r,g,b){const m=Math.max(r,g,b);if(m<20)return'검정';
+ const q=v=>v/m>.75?2:v/m>.3?1:0,k=''+q(r)+q(g)+q(b);
+ const T={'200':'빨강','020':'초록','002':'파랑','220':'노랑','022':'청록','202':'자홍','222':m>200?'흰색':'회색','210':'주황','120':'연두','201':'분홍빛 자홍','102':'보라','021':'청록빛 초록','012':'하늘빛 파랑'};
+ return T[k]||'섞인 색'}
+
+/* ---------- ① 조명 무대 ---------- */
+const W0=900,H0=560,x0=cv('c0',W0,H0);
+const COL=['#FF0000','#00FF00','#0000FF'],NM=['빨강','초록','파랑'],R0=150;
+const HOME=[[370,230],[530,230],[450,370]];
+let P=HOME.map(p=>p.slice()),on=[1,1,1],tapPt=null;
+function lamp(x,cx,cy,c,lit){ // 귀여운 조명 얼굴
+ x.save();x.fillStyle=lit?c:'#3A3F5C';x.globalAlpha=1;x.beginPath();x.arc(cx,cy,22,0,7);x.fill();
+ x.fillStyle='#1A1D33';[-7,7].forEach(k=>{x.beginPath();x.arc(cx+k,cy-3,2.6,0,7);x.fill()});
+ x.strokeStyle='#1A1D33';x.lineWidth=2;x.beginPath();lit?x.arc(cx,cy+3,6,.15*Math.PI,.85*Math.PI):(x.moveTo(cx-5,cy+7),x.lineTo(cx+5,cy+7));x.stroke();
+ x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(cx+12,cy-12,4,0,7);x.fill();x.restore()}
+function draw0(){x0.globalCompositeOperation='source-over';x0.fillStyle='#000';x0.fillRect(0,0,W0,H0);
+ x0.globalCompositeOperation='lighter';
+ P.forEach((p,i)=>{if(!on[i])return;x0.fillStyle=COL[i];x0.beginPath();x0.arc(p[0],p[1],R0,0,7);x0.fill()});
+ x0.globalCompositeOperation='source-over';
+ // 위쪽 조명 삼총사
+ P.forEach((p,i)=>{const lx=W0/2+(i-1)*90;lamp(x0,lx,34,COL[i],on[i]);});
+ if(tapPt){x0.strokeStyle='#fff';x0.lineWidth=3;x0.beginPath();x0.arc(tapPt[0],tapPt[1],11,0,7);x0.stroke();x0.strokeStyle='#000';x0.lineWidth=1.5;x0.beginPath();x0.arc(tapPt[0],tapPt[1],14,0,7);x0.stroke()}
+ if(!on.some(v=>v)){x0.fillStyle='#8A90B5';x0.font='26px IsYun,sans-serif';x0.textAlign='center';x0.fillText('조명이 모두 꺼졌어요 · 깜깜해요',W0/2,H0/2)}
+}
+function mixAt(px,py){const r=[0,0,0];P.forEach((p,i)=>{if(on[i]&&Math.hypot(px-p[0],py-p[1])<=R0)r[i]=255});return r}
+function info0(){
+ if(tapPt){const m=mixAt(tapPt[0],tapPt[1]);$('sw0').style.background=`rgb(${m})`;$('nm0').textContent=nameOf(...m);
+  const used=NM.filter((n,i)=>m[i]);$('mx0').textContent=used.length?used.join(' + ')+(used.length>1?' 빛이 합성되었어요':' 빛만 비춰요'):'아무 빛도 닿지 않아요'}
+ const cnt=on.filter(v=>v).length;
+ $('msg0').textContent=cnt===3?'세 빛이 모두 겹친 가운데가 흰색이에요!':cnt===2?`${NM.filter((n,i)=>on[i]).join('과 ')} 빛이 겹친 곳의 색을 확인해 보세요.`:cnt===1?'빛이 하나뿐이면 그 빛의 색만 보여요.':'빛이 없으면 아무것도 보이지 않아요.';
+ draw0()}
+const c0=$('c0');let dragI=-1,moved=false,start=null;
+function pt(e){const r=c0.getBoundingClientRect();return[(e.clientX-r.left)*W0/r.width,(e.clientY-r.top)*H0/r.height]}
+c0.addEventListener('pointerdown',e=>{const p=pt(e);start=p;moved=false;dragI=-1;
+ for(let i=2;i>=0;i--)if(on[i]&&Math.hypot(p[0]-P[i][0],p[1]-P[i][1])<R0*.55){dragI=i;break}
+ c0.setPointerCapture(e.pointerId)});
+c0.addEventListener('pointermove',e=>{if(!start)return;const p=pt(e);if(Math.hypot(p[0]-start[0],p[1]-start[1])>6)moved=true;
+ if(dragI>=0&&moved){P[dragI]=[Math.max(60,Math.min(W0-60,p[0])),Math.max(90,Math.min(H0-30,p[1]))];info0()}});
+c0.addEventListener('pointerup',e=>{if(start&&!moved){tapPt=pt(e)}start=null;dragI=-1;info0()});
+c0.addEventListener('pointercancel',()=>{start=null;dragI=-1});
+document.querySelectorAll('#lamps button').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;on[i]=on[i]?0:1;b.classList.toggle('on',!!on[i]);info0()});
+$('reset0').onclick=()=>{P=HOME.map(p=>p.slice());on=[1,1,1];tapPt=null;document.querySelectorAll('#lamps button').forEach(b=>b.classList.add('on'));$('sw0').style.background='#000';$('nm0').textContent='무대를 눌러 보세요';$('mx0').textContent='';info0()};
+
+/* ---------- ② 화소 ---------- */
+const W1=900,H1=520,x1=cv('c1',W1,H1);
+function draw1(r,g,b){x1.fillStyle='#0B0D18';x1.fillRect(0,0,W1,H1);
+ const cols=6,rows=4,pw=W1/cols,ph=H1/rows,bw=pw/3;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  [[r,'255,40,40'],[g,'30,230,80'],[b,'50,110,255']].forEach(([v,c],k)=>{
+   const X=i*pw+k*bw+bw*.18,Y=j*ph+ph*.1,w=bw*.64,h=ph*.8,a=v/100;
+   x1.fillStyle='rgba(255,255,255,.04)';x1.beginPath();x1.roundRect(X,Y,w,h,w/2);x1.fill();
+   if(a>0){x1.fillStyle=`rgba(${c},${.15+.85*a})`;x1.shadowColor=`rgba(${c},${a})`;x1.shadowBlur=18*a;x1.beginPath();x1.roundRect(X,Y,w,h,w/2);x1.fill();x1.shadowBlur=0}
+  })}
+ // 돋보기 테두리 느낌
+ x1.strokeStyle='rgba(255,255,255,.18)';x1.lineWidth=2;for(let i=1;i<cols;i++){x1.beginPath();x1.moveTo(i*pw,0);x1.lineTo(i*pw,H1);x1.stroke()}for(let j=1;j<rows;j++){x1.beginPath();x1.moveTo(0,j*ph);x1.lineTo(W1,j*ph);x1.stroke()}
+}
+function info1(){const r=+$('rR').value,g=+$('rG').value,b=+$('rB').value;
+ $('vR').textContent=r;$('vG').textContent=g;$('vB').textContent=b;
+ const R=Math.round(r*2.55),G=Math.round(g*2.55),B=Math.round(b*2.55);
+ $('big').style.background=`rgb(${R},${G},${B})`;$('nm1').textContent=nameOf(R,G,B);draw1(r,g,b)}
+['rR','rG','rB'].forEach(id=>$(id).oninput=info1);
+document.querySelectorAll('#pre button').forEach(b=>b.onclick=()=>{const v=b.dataset.v.split(',');['rR','rG','rB'].forEach((id,i)=>$(id).value=v[i]);info1()});
+
+/* ---------- ③ 물체의 색 ---------- */
+const W2=900,H2=520,x2=cv('c2',W2,H2);
+const OB=[{n:'빨간 사과',rf:[1,0,0]},{n:'노란 바나나',rf:[1,1,0]},{n:'초록 잎',rf:[0,1,0]},{n:'파란 풍선',rf:[0,0,1]},{n:'흰 눈사람',rf:[1,1,1]}];
+let ob=0,L2=[1,1,1];
+const seen=rf=>rf.map((v,i)=>v*L2[i]);
+const css=(c,k=1)=>`rgb(${c.map(v=>Math.round(v*255*k))})`;
+function face(cx,cy,s){x2.fillStyle='#22263A';[-1,1].forEach(k=>{x2.beginPath();x2.arc(cx+k*s*.32,cy,s*.08,0,7);x2.fill()});
+ x2.strokeStyle='#22263A';x2.lineWidth=Math.max(2,s*.05);x2.beginPath();x2.arc(cx,cy+s*.08,s*.16,.2*Math.PI,.8*Math.PI);x2.stroke()}
+function draw2(){x2.fillStyle='#05060C';x2.fillRect(0,0,W2,H2);
+ const lit=L2.some(v=>v);
+ if(lit){x2.fillStyle=css(L2,.16);x2.beginPath();x2.moveTo(370,0);x2.lineTo(530,0);x2.lineTo(760,H2);x2.lineTo(140,H2);x2.closePath();x2.fill();
+  x2.fillStyle=css(L2,.22);x2.beginPath();x2.ellipse(450,450,240,40,0,0,7);x2.fill()}
+ // 조명
+ x2.fillStyle='#3A3F5C';x2.beginPath();x2.roundRect(400,-10,100,40,12);x2.fill();x2.fillStyle=lit?css(L2):'#22263A';x2.beginPath();x2.ellipse(450,30,46,9,0,0,7);x2.fill();
+ const s=seen(OB[ob].rf),c=css(s),o=ob;x2.lineWidth=2;x2.strokeStyle='rgba(255,255,255,.18)';
+ x2.save();x2.translate(450,290);
+ if(o===0){x2.fillStyle='#3B2A1C';x2.fillRect(-4,-128,8,30);x2.fillStyle=c;x2.beginPath();x2.moveTo(0,-95);x2.bezierCurveTo(60,-135,140,-60,100,40);x2.bezierCurveTo(80,110,30,130,0,110);x2.bezierCurveTo(-30,130,-80,110,-100,40);x2.bezierCurveTo(-140,-60,-60,-135,0,-95);x2.fill();x2.stroke();face(0,0,110)}
+ else if(o===1){x2.fillStyle=c;x2.beginPath();x2.moveTo(-170,-40);x2.quadraticCurveTo(0,150,170,-60);x2.quadraticCurveTo(180,-80,165,-80);x2.quadraticCurveTo(0,60,-160,-60);x2.closePath();x2.fill();x2.stroke();x2.fillStyle='#2E2418';x2.beginPath();x2.arc(-166,-50,8,0,7);x2.fill();face(0,20,60)}
+ else if(o===2){x2.rotate(-.35);x2.fillStyle=c;x2.beginPath();x2.moveTo(-160,0);x2.quadraticCurveTo(0,-120,160,0);x2.quadraticCurveTo(0,120,-160,0);x2.fill();x2.stroke();x2.strokeStyle='rgba(0,0,0,.25)';x2.lineWidth=4;x2.beginPath();x2.moveTo(-200,0);x2.lineTo(150,0);x2.stroke();x2.rotate(.35);face(10,-20,90)}
+ else if(o===3){x2.strokeStyle='rgba(255,255,255,.35)';x2.lineWidth=2;x2.beginPath();x2.moveTo(0,90);x2.quadraticCurveTo(-20,130,5,170);x2.stroke();x2.fillStyle=c;x2.beginPath();x2.ellipse(0,-20,95,112,0,0,7);x2.fill();x2.strokeStyle='rgba(255,255,255,.18)';x2.stroke();x2.beginPath();x2.moveTo(-10,92);x2.lineTo(10,92);x2.lineTo(0,80);x2.closePath();x2.fill();face(0,-20,110)}
+ else{x2.fillStyle=c;x2.beginPath();x2.arc(0,70,95,0,7);x2.fill();x2.stroke();x2.beginPath();x2.arc(0,-75,68,0,7);x2.fill();x2.stroke();face(0,-78,80);x2.fillStyle='#22263A';[20,60].forEach(y=>{x2.beginPath();x2.arc(0,y,6,0,7);x2.fill()})}
+ x2.restore();
+ x2.fillStyle='#9AA0C4';x2.font='24px IsYun,sans-serif';x2.textAlign='center';x2.fillText(OB[ob].n,450,H2-14);
+}
+function jo(w,a,b,ro){const c=w.charCodeAt(w.length-1)-0xAC00;const k=c>=0&&c<11172?c%28:0;return w+(k===0||(ro&&k===8)?b:a)}
+function info2(){const o=OB[ob],s=seen(o.rf),c=s.map(v=>v*255);
+ $('sw2').style.background=css(s);$('nm2').textContent=nameOf(...c);
+ $('rf2').textContent=jo(o.n,'은','는')+' '+(o.rf.every(v=>v)?'모든 빛을':NM.filter((n,i)=>o.rf[i]).join('·')+' 빛을')+' 반사해요';
+ const inL=NM.filter((n,i)=>L2[i]),got=NM.filter((n,i)=>s[i]);
+ $('msg2').textContent=!inL.length?'빛이 없으면 물체가 보이지 않아요.'
+  :!got.length?`${jo(o.n,'은','는')} 반사할 수 있는 빛이 없어요. 비춘 빛(${inL.join('·')})을 모두 흡수해서 검게 보여요.`
+  :`비춘 빛(${inL.join('·')}) 중에서 ${got.join('·')} 빛을 반사해서 ${jo(nameOf(...c),'으로','로',1)} 보여요.`;
+ document.querySelectorAll('#lights2 button').forEach(b=>b.classList.toggle('on',!!L2[+b.dataset.c]));
+ draw2()}
+document.querySelectorAll('#objs button').forEach(b=>b.onclick=()=>{ob=+b.dataset.o;document.querySelectorAll('#objs button').forEach(x=>x.classList.toggle('on',x===b));info2()});
+document.querySelectorAll('#lights2 button').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;L2[i]=L2[i]?0:1;info2()});
+document.querySelectorAll('#pre2 button').forEach(b=>b.onclick=()=>{L2=b.dataset.v.split(',').map(Number);info2()});
+
+/* ---------- ④ 확인 퀴즈 (문제은행) ---------- */
+const Q=[
+ ['빛의 삼원색으로 옳은 것은?',['빨강, 노랑, 파랑','빨강, 초록, 파랑','노랑, 청록, 자홍','빨강, 초록, 노랑'],1,'빛의 삼원색은 빨강, 초록, 파랑이에요.'],
+ ['빨간빛과 초록빛을 합성하면 무슨 색으로 보일까요?',['노랑','청록','자홍','흰색'],0,'빨강 + 초록 = 노랑이에요.'],
+ ['초록빛과 파란빛을 합성하면 무슨 색으로 보일까요?',['노랑','청록','자홍','검정'],1,'초록 + 파랑 = 청록이에요.'],
+ ['빨간빛과 파란빛을 합성하면 무슨 색으로 보일까요?',['노랑','청록','자홍','초록'],2,'빨강 + 파랑 = 자홍이에요.'],
+ ['빛의 삼원색을 모두 합성하면 무슨 색이 될까요?',['검정','회색','흰색','갈색'],2,'빨강, 초록, 파랑 빛을 모두 합성하면 흰색이 돼요.'],
+ ['깜깜한 방에서 노란색을 만들려면 어떤 조명을 켜야 할까요?',['빨강, 파랑','초록, 파랑','빨강, 초록','빨강, 초록, 파랑'],2,'노랑은 빨간빛과 초록빛을 합성해서 만들 수 있어요.'],
+ ['청록색 빛에 어떤 색 빛을 합성하면 흰색이 될까요?',['빨강','초록','파랑','노랑'],0,'청록은 초록 + 파랑이므로 빨간빛을 더하면 세 빛이 모두 합성되어 흰색이 돼요.'],
+ ['빛을 합성할수록 나타나는 특징으로 옳은 것은?',['점점 어두워진다','점점 밝아진다','항상 검게 된다','밝기는 변하지 않는다'],1,'빛을 합성하면 빛이 더해지므로 점점 밝아져요.'],
+ ['스마트폰 화면을 확대했을 때 볼 수 있는 화소의 색은?',['빨강, 초록, 파랑','노랑, 청록, 자홍','빨강, 노랑, 파랑','흰색, 검정'],0,'화면의 화소는 빨강, 초록, 파랑 빛으로 이루어져 있어요.'],
+ ['모니터에 노란색 글자가 보일 때 켜져 있는 화소는?',['노랑 화소','빨강, 초록 화소','초록, 파랑 화소','빨강, 파랑 화소'],1,'노란색 화소는 따로 없어요. 빨강과 초록 화소가 켜져 노랗게 보여요.'],
+ ['영상 장치가 여러 가지 색을 나타낼 수 있는 까닭은?',['화소마다 수천 가지 색의 전구가 있어서','세 가지 색 빛의 밝기를 조절하여 합성하기 때문에','빛을 반사하는 물감을 칠해서','화면이 빛을 흡수해서'],1,'빨강, 초록, 파랑 빛의 밝기를 조절하여 합성하면 여러 가지 색을 만들 수 있어요.'],
+ ['화소의 빨강은 100, 초록은 50, 파랑은 0으로 켰을 때 가까운 색은?',['보라','주황','청록','흰색'],1,'빨강이 강하고 초록이 약하게 섞이면 주황색에 가까워요.'],
+ ['빨강, 초록, 파랑 화소를 모두 같은 밝기로 낮게 켜면 어떤 색으로 보일까요?',['회색','노랑','자홍','청록'],0,'세 빛의 밝기가 같으면 무채색으로 보이고, 밝기가 낮으면 회색으로 보여요.'],
+ ['무대에서 빨강, 초록, 파랑 조명이 겹쳐 비출 때 세 빛이 모두 겹친 곳의 색은?',['검정','흰색','노랑','자홍'],1,'세 빛이 모두 겹친 곳은 흰색으로 보여요.'],
+ ['빛의 합성을 이용하는 예가 아닌 것은?',['텔레비전 화면','스마트폰 화면','무대 조명','돋보기로 글씨를 크게 보기'],3,'돋보기는 볼록렌즈로 빛을 굴절시켜 크게 보는 것이고, 빛의 합성과는 관계가 없어요.'],
+ ['자홍색 빛을 만들기 위해 필요한 빛의 조합은?',['빨강 + 초록','초록 + 파랑','빨강 + 파랑','빨강 + 초록 + 파랑'],2,'빨강 + 파랑 = 자홍이에요.'],
+ ['빨간 사과가 빨갛게 보이는 까닭은?',['빨간빛을 흡수하기 때문에','빨간빛을 반사하기 때문에','모든 빛을 반사하기 때문에','스스로 빨간빛을 내기 때문에'],1,'물체의 색은 물체가 반사하는 빛의 색이에요. 사과는 빨간빛을 반사하고 나머지 빛은 흡수해요.'],
+ ['깜깜한 방에서 빨간 사과에 초록빛만 비추면 무슨 색으로 보일까요?',['빨강','초록','노랑','검정'],3,'빨간 사과는 초록빛을 흡수하고 반사할 빛이 없어서 검게 보여요.'],
+ ['노란 바나나에 빨간빛만 비추면 무슨 색으로 보일까요?',['노랑','빨강','초록','검정'],1,'노란 물체는 빨간빛과 초록빛을 반사해요. 빨간빛만 비추면 빨간빛을 반사해서 빨갛게 보여요.'],
+ ['흰 종이에 파란빛을 비추면 무슨 색으로 보일까요?',['흰색','검정','파랑','노랑'],2,'흰 물체는 모든 빛을 반사하므로 비춘 파란빛을 반사해 파랗게 보여요.'],
+ ['노란 물체가 반사하는 빛을 모두 고른 것은?',['빨강','초록','빨강, 초록','초록, 파랑'],2,'노랑은 빨강 + 초록이에요. 노란 물체는 빨간빛과 초록빛을 반사해요.'],
+ ['초록 잎에 흰빛을 비추었을 때 잎이 흡수하는 빛은?',['초록','빨강, 파랑','빨강, 초록, 파랑','없다'],1,'초록 잎은 초록빛을 반사하고 빨간빛과 파란빛은 흡수해요.']
+];
+const QN=8;let sc=0;$('sn').textContent=QN;
+function renderQ(){sc=0;$('sc').textContent=0;const pick=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,QN);$('quiz').innerHTML=pick.map((i,n)=>[Q[i],i,n]).map(([q,i,n])=>`<div class="card q" data-i="${i}"><div class="qh"><span class="badge">Q${n+1}</span><span>${q[0]}</span></div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div><div class="exp" hidden></div></div>`).join('')}
+$('quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;c.dataset.done=1;
+ const q=Q[+c.dataset.i],j=+b.dataset.j,ok=j===q[2];c.querySelectorAll('.opt').forEach((o,k)=>{if(k===q[2])o.classList.add('right')});if(!ok)b.classList.add('wrong');
+ const ex=c.querySelector('.exp');ex.hidden=false;ex.textContent=(ok?'정답이에요! ':'아쉬워요. ')+q[3];if(ok)$('sc').textContent=++sc};
+$('qr').onclick=renderQ;
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{const n=+t.dataset.t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i===n))});
+info0();info1();info2();renderQ();
+if(document.fonts)document.fonts.ready.then(()=>{info0();draw2()});
+}
+</script>
+<!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--qslide--><script src="../qslide.js"></script><!--/qslide-->
+<a href="../#physics" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>

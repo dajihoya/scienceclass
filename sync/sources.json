@@ -134,5 +134,11 @@
     "artifact": "https://claude.ai/artifact/6aD4uN488epgAtPZMfokXK",
     "file": "chemistry/state-change.html",
     "back": "../"
+  },
+  {
+    "id": "light-mix",
+    "artifact": "https://claude.ai/artifact/ELi12sXLQW7juALvsgae8k",
+    "file": "physics/light-mix.html",
+    "back": "../#physics"
   }
 ]
