@@ -43,6 +43,7 @@ button:active{transform:scale(.95)}
 .legend{display:flex;gap:12px;justify-content:center;font-size:15px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
 .rule{background:#F5F1FF;border-radius:12px;padding:8px 11px;color:#5B4B8A;font-size:15px;line-height:1.6}
+.hand{display:block;width:100%;max-width:300px;margin:2px auto 6px;font-family:'Jua',sans-serif;font-size:14px}
 .k{display:inline-block;border-radius:6px;padding:0 6px;color:#fff;font-size:13px}
 .box{background:#F5F6FD;border-radius:12px;padding:9px 11px;font-size:15.5px}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}}
@@ -60,10 +61,31 @@ button:active{transform:scale(.95)}
       <div class="legend"><span><i style="background:#2FA36B"></i>자기장 (N극→S극)</span><span><i style="background:#F2822F"></i>전류</span><span><i style="background:#8B5CF6"></i>힘</span></div>
       <div class="box" style="margin-top:8px">코일이 반 바퀴 돌 때마다 <b style="font-weight:400;color:#B07A10">정류자</b>와 브러시가 코일에 흐르는 전류의 방향을 바꿔 줘요. 그래서 N극 쪽 변은 늘 위로, S극 쪽 변은 늘 아래로 힘을 받아 코일이 한 방향으로 계속 회전해요.</div>
     </div>
-    <div class="card"><h2>✋ 오른손 법칙</h2><div class="rule">
+    <div class="card"><h2>✋ 오른손 법칙</h2><svg class="hand" viewBox="0 0 240 150" aria-label="오른손 법칙 그림"><defs><marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2FA36B"/></marker></defs><defs><marker id="aho" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F2822F"/></marker></defs>
+<rect x="104" y="52" width="74" height="15" rx="7.5" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/><rect x="104" y="68" width="80" height="15" rx="7.5" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/><rect x="104" y="84" width="76" height="15" rx="7.5" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/><rect x="104" y="100" width="66" height="14" rx="7" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="58" y="50" width="62" height="66" rx="20" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="62" y="12" width="17" height="50" rx="8.5" transform="rotate(-8 70 40)" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="88" cy="84" r="12" fill="#fff" stroke="#8B5CF6" stroke-width="3"/><circle cx="88" cy="84" r="4" fill="#8B5CF6"/>
+<path d="M112 132H206" stroke="#2FA36B" stroke-width="5" stroke-linecap="round" marker-end="url(#ahg)"/>
+<path d="M40 70V14" stroke="#F2822F" stroke-width="5" stroke-linecap="round" marker-end="url(#aho)"/>
+<text x="150" y="147" text-anchor="middle" fill="#23845A">네 손가락: 자기장</text>
+<text x="40" y="90" text-anchor="middle" fill="#E0701F">엄지:</text><text x="40" y="106" text-anchor="middle" fill="#E0701F">전류</text>
+<text x="150" y="38" text-anchor="middle" fill="#7243E0">손바닥: 힘</text><text x="150" y="22" text-anchor="middle" fill="#7243E0" font-size="11">(손바닥이 향하는 쪽 ⊙)</text>
+</svg><div class="rule">
       오른손의 <span class="k" style="background:#2FA36B">네 손가락</span>을 자기장 방향(N극→S극)으로, <span class="k" style="background:#F2822F">엄지손가락</span>을 전류 방향으로 향하게 하면 <span class="k" style="background:#8B5CF6">손바닥</span>이 향하는 방향이 힘의 방향이에요.</div>
     </div>
-    <div class="card"><h2>🤚 플레밍의 왼손 법칙</h2><div class="rule">
+    <div class="card"><h2>🤚 플레밍의 왼손 법칙</h2><svg class="hand" viewBox="0 0 240 160" aria-label="플레밍의 왼손 법칙 그림"><defs><marker id="ahp" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8B5CF6"/></marker></defs><defs><marker id="ahg2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2FA36B"/></marker></defs><defs><marker id="aho2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F2822F"/></marker></defs>
+<rect x="74" y="62" width="66" height="60" rx="20" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="82" y="18" width="17" height="56" rx="8.5" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="130" y="64" width="62" height="16" rx="8" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="112" y="82" width="56" height="16" rx="8" transform="rotate(35 120 90)" fill="#FFDCC2" stroke="#C98E6A" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M54 76V20" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" marker-end="url(#ahp)"/>
+<path d="M150 52H218" stroke="#2FA36B" stroke-width="5" stroke-linecap="round" marker-end="url(#ahg2)"/>
+<path d="M176 130L206 150" stroke="#F2822F" stroke-width="5" stroke-linecap="round" marker-end="url(#aho2)"/>
+<text x="40" y="100" text-anchor="middle" fill="#7243E0">엄지:</text><text x="40" y="116" text-anchor="middle" fill="#7243E0">힘</text>
+<text x="188" y="40" text-anchor="middle" fill="#23845A">검지: 자기장</text>
+<text x="150" y="152" text-anchor="middle" fill="#E0701F">중지: 전류</text>
+</svg><div class="rule">
       왼손의 세 손가락을 서로 직각으로 펴요.<br><span class="k" style="background:#8B5CF6">엄지</span> = 힘 · <span class="k" style="background:#2FA36B">검지</span> = 자기장 · <span class="k" style="background:#F2822F">중지</span> = 전류</div>
       <div style="color:#6A6FA8;font-size:13px;margin-top:6px">두 법칙 모두 같은 힘의 방향을 알려 줘요.</div>
     </div>
