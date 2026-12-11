@@ -239,16 +239,25 @@ const btn = document.getElementById('play'), st = document.getElementById('st');
 btn.onclick = () => { run = !run; btn.classList.toggle('on', run); btn.textContent = run ? '⏹ 스위치 끄기' : '⚡ 스위치 켜기'; st.textContent = run ? '전류가 흐르면 코일이 계속 한 방향으로 돌아요' : '스위치를 켜 보세요'; };
 btn.classList.add('on'); btn.textContent = '⏹ 스위치 끄기'; st.textContent = '전류가 흐르면 코일이 계속 한 방향으로 돌아요';
 document.getElementById('rs').onclick = () => { th = 0; place(); };
+// 변마다 화살표를 따로 달아 코일과 함께 끊김 없이 움직이게 함 (정류자가 전류를 바꾸는 순간에만 방향이 바뀜)
+const aIN2 = arrow('I_side_N2', [-0.07, 0, 0], [0.07, 0, 0], M.I), aIS2 = arrow('I_side_S2', [0.07, 0, 0], [-0.07, 0, 0], M.I);
+const aFU2 = arrow('F_up2', [0, 0, 0], [0, 0.15, 0], M.F, 0.008), aFD2 = arrow('F_down2', [0, 0, 0], [0, -0.14, 0], M.F, 0.008);
+const sides = [{ IN: aIN, IS: aIS, FU: aFU, FD: aFD, k: 1 }, { IN: aIN2, IS: aIS2, FU: aFU2, FD: aFD2, k: -1 }];
 function place() {
   rotor.rotation.x = -th;
-  const yA = CY + Z1 * Math.sin(th), zA = Z1 * Math.cos(th);
-  const n = zA >= 0 ? [yA, zA] : [2 * CY - yA, -zA], s = [2 * CY - n[0], -n[1]];   // n: N극 쪽 변, s: S극 쪽 변
-  const on = run;
-  aIN.position.set(-0.07, n[0] + 0.03, n[1]); aIS.position.set(0.07, s[0] + 0.03, s[1]);
-  aFU.position.set(0, n[0] + 0.01, n[1]); aFD.position.set(0, s[0] - 0.01, s[1]);
-  lI.position.set(0, n[0] + 0.07, n[1] + 0.02); lFU.position.set(0.06, n[0] + 0.17, n[1]); lFD.position.set(0.06, s[0] - 0.15, s[1] - 0.02);
-  lC.position.set(-X1 - 0.05, n[0] - 0.03, n[1]);
-  [aIN, aIS, lI].forEach(o => o.visible = on); [aFU, aFD, lFU, lFD].forEach(o => o.visible = on);
+  const c = Math.cos(th), sn = Math.sin(th), on = run;
+  sides.forEach(S => {
+    const y = CY + S.k * Z1 * sn, z = S.k * Z1 * c, nside = S.k * c >= 0;   // nside: 지금 N극 쪽에 있는 변
+    const vis = on && Math.abs(c) > 0.12;                                     // 코일이 세워진 순간(정류자가 바꾸는 때)은 잠깐 숨김
+    S.IN.position.set(-0.07, y + 0.03, z); S.IS.position.set(0.07, y + 0.03, z);
+    S.FU.position.set(0, y + 0.01, z); S.FD.position.set(0, y - 0.01, z);
+    S.IN.visible = vis && nside; S.IS.visible = vis && !nside; S.FU.visible = vis && nside; S.FD.visible = vis && !nside;
+  });
+  const yN = CY + Z1 * sn * Math.sign(c || 1), zN = Z1 * Math.abs(c);
+  const lv = on && Math.abs(c) > 0.35;
+  lI.position.set(0, yN + 0.07, zN + 0.02); lFU.position.set(0.06, yN + 0.17, zN); lFD.position.set(0.06, 2 * CY - yN - 0.15, -zN - 0.02);
+  lC.position.set(-X1 - 0.05, yN - 0.03, zN);
+  [lI, lFU, lFD].forEach(o => o.visible = lv); lC.visible = Math.abs(c) > 0.35;
 }
 (function loop(t) { const dt = Math.min(.05, (t - last) / 1000); last = t; if (run) th += dt * 1.2; place(); requestAnimationFrame(loop); })(performance.now());
 place();
