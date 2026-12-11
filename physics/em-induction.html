@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전자기 유도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-weight:normal;font-display:swap}
+:root{--main:#2B5D7A;--line:#D6E2EA;--soft:#F3F7FA;--sh:#C9D8E2;--cu:#C77B3A;--n:#E05D5D;--s:#4A7BD0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#EDF2F5;color:#2E3445;font-family:'IsYun',sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding:4px 2px}
+.hl{display:flex;flex-direction:column;gap:8px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#E3EDF3;color:#2B5D7A;border:2px solid #CADBE6;border-radius:999px;padding:3px 14px;font-size:15px}
+.tag.gold{background:#FFF4D6;color:#A87C00;border-color:#F1D98A}
+header h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.15;color:#2E3445;margin:0}
+.topic-mascot{display:inline-flex;width:1.05em;height:1.05em;vertical-align:-.13em;margin-right:.24em}
+.topic-mascot svg{display:block;width:100%;height:100%;overflow:visible}
+header .sub{color:#5F6B7A;font-size:17px;line-height:1.5}
+.toprow{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:inline-flex;flex-wrap:wrap;background:#DFE8EE;border-radius:18px;padding:4px;gap:4px;box-shadow:inset 0 2px 0 #CFDCE5}
+.tab{font-family:'Jua',sans-serif;border:0;background:transparent;color:#5F6B7A;border-radius:14px;font-size:17px;padding:6px 13px;min-height:36px;cursor:pointer}
+.tab.on{background:#fff;color:#2E3445;box-shadow:0 3px 0 #C9D8E2,0 0 0 2px var(--line)}
+.maintabs{margin-left:auto;display:flex;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 4px 0 var(--sh)}
+.mt{font-family:'Jua',sans-serif;font-size:17px;border:0;background:transparent;color:#5F6B7A;border-radius:999px;padding:6px 18px;min-height:36px;white-space:nowrap;cursor:pointer}
+.mt.on{background:var(--main);color:#fff;box-shadow:0 3px 0 #1C4258}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start}
+.stage{background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:0 6px 0 var(--sh);overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:1000/600;touch-action:none}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.btn{font-family:'Jua',sans-serif;font-size:17px;border:2px solid var(--line);background:#fff;color:#2E3445;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 #D3DEE6;transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.go{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 0 #1C4258}
+.btn.pole{background:#FFF1F1;border-color:#F3C3C3}
+.seg{display:inline-flex;align-items:center;background:#E9F0F4;border-radius:999px;padding:3px;gap:3px}
+.seg span{font-size:15px;color:#5F6B7A;padding:0 6px 0 10px}
+.seg button{font-family:'Jua',sans-serif;font-size:16px;border:0;background:transparent;color:#5F6B7A;border-radius:999px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+.seg button.on{background:var(--main);color:#fff}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:2px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--sh);padding:14px 16px}
+.card h2{font-family:'Jua',sans-serif;font-weight:400;font-size:21px;color:var(--main);margin-bottom:8px}
+.status{font-size:18px;line-height:1.55;background:var(--soft);border-radius:14px;padding:10px 12px;min-height:58px;word-break:keep-all}
+.status b{color:var(--main)}
+.mission ul{list-style:none}
+.mission li{padding:9px 11px;border-radius:12px;margin-bottom:7px;background:var(--soft);font-size:16.5px;line-height:1.45;word-break:keep-all}
+.mission li.done{background:#EAF7EF}
+.mission li .res{display:none;font-size:15px;color:#24724A;margin-top:4px}
+.mission li.done .res{display:block}
+.final{display:none;background:#FFF6DA;color:#8A6400;border-radius:12px;padding:9px 11px;font-size:15.5px;line-height:1.45}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14.5px;color:#5F6B7A;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{font-family:'Jua',sans-serif;font-size:16px;border-radius:999px;padding:7px 13px;background:#EEF2F5;color:#8C97A3;border:2px solid #E1E8ED;transition:all .2s}
+.chip.on{background:#FFF4D6;color:#8A6400;border-color:#F1D98A}
+.arw{color:#9AA8B5;font-size:18px}
+.life li{font-size:15.5px;line-height:1.5;margin:0 0 6px 18px}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-90px);background:var(--main);color:#fff;padding:10px 18px;border-radius:999px;font-size:17px;transition:transform .3s;z-index:99;pointer-events:none;white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.maintabs{margin-left:0}.tab,.mt{font-size:15px;padding:6px 10px}}
+/* 확인 퀴즈(문제은행) */
+.qb{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.qb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qb-head h2{font-family:'Jua',sans-serif;font-weight:400;margin:0;font-size:24px;color:var(--qb-title)}
+.qb-badge{background:#CBA258;color:#fff;border-radius:999px;padding:5px 13px;font-size:15px}
+.qb-tip{margin:0;color:var(--qb-title);opacity:.8;font-size:16px}
+.qb-card{background:#fff;color:#2E3445;border:2px solid var(--qb-line);border-radius:20px;padding:16px 18px}
+.qb-q{display:flex;gap:10px;font-size:19px;line-height:1.55;margin-bottom:10px;word-break:keep-all}
+.qb-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--qb-main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px}
+.qb-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.qb-opts button{font-family:inherit;background:var(--qb-soft);color:#2E3445;border:2px solid var(--qb-line);border-radius:14px;text-align:left;font-size:17px;padding:11px 13px;line-height:1.4;cursor:pointer;min-height:48px;word-break:keep-all}
+.qb-opts button:disabled{cursor:default}
+.qb-opts button.ok{background:#EAF7EF;border-color:#2FA36B;color:#1F6E46}
+.qb-opts button.no{background:#FDECEC;border-color:#E25555;color:#A33}
+.qb-fb{display:none;margin-top:10px;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.55;word-break:keep-all}
+.qb-fb.ok{display:block;background:#EAF7EF;color:#1F6E46}
+.qb-fb.no{display:block;background:#FFF1F1;color:#A33}
+.qb-foot{background:#fff;border:2px solid var(--qb-line);border-radius:20px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.qb-score{font-size:19px;color:var(--qb-main)}
+.qb-btn{font-family:'Jua',sans-serif;border:none;border-radius:999px;background:var(--qb-main);color:#fff;font-size:18px;padding:11px 22px;cursor:pointer}
+@media(max-width:620px){.qb-opts{grid-template-columns:1fr}.qb-q{font-size:17.5px}}
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hl">
+      <div class="tags"><span class="tag">중3 과학 · 운동과 에너지</span><span class="tag gold">탐구 실험</span></div>
+      <h1><span class="topic-mascot" aria-hidden="true"><svg viewBox="0 0 58 58"><rect x="5" y="21" width="24" height="16" rx="3" fill="#E05D5D" stroke="#38415d" stroke-width="2.2"/><rect x="29" y="21" width="24" height="16" rx="3" fill="#4A7BD0" stroke="#38415d" stroke-width="2.2"/><path d="M33 6l-6 9h6l-5 8" fill="none" stroke="#E9B949" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44c5 6 29 6 34 0" fill="none" stroke="#C77B3A" stroke-width="3" stroke-linecap="round"/></svg></span>전자기 유도</h1>
+      <p class="sub">코일 근처에서 자석을 움직이면 코일에 전류가 흐를까? 검류계 바늘을 보며 관찰해 보자.</p>
+    </div>
+  </header>
+  <div class="toprow">
+    <div class="tabs" id="modeTabs">
+      <button class="tab on" data-m="coil">① 자석과 코일</button>
+      <button class="tab" data-m="gen">② 발전기</button>
+    </div>
+    <div class="maintabs"><button class="mt on" data-p="exp">① 모의실험</button><button class="mt" data-p="quiz">② 확인 퀴즈</button></div>
+  </div>
+
+  <section id="p-exp">
+  <!-- ① 자석과 코일 -->
+  <div id="s-coil" class="grid">
+    <div>
+      <div class="stage"><canvas id="cv1"></canvas></div>
+      <div class="ctrl">
+        <button class="btn go" id="bIn">자석 넣기 ▶</button>
+        <button class="btn go" id="bOut">◀ 자석 빼기</button>
+        <div class="seg" id="segSp"><span>속도</span><button data-v="320">천천히</button><button data-v="1100" class="on">빠르게</button></div>
+        <div class="seg" id="segN"><span>감은 수</span><button data-n="10">10회</button><button data-n="20" class="on">20회</button><button data-n="40">40회</button></div>
+        <button class="btn pole" id="bPole">🧲 자석 극 바꾸기</button>
+        <button class="btn" id="bReset1">↺ 처음으로</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>🔍 관찰해 보기</h2>
+        <div class="status" id="st1"></div>
+        <div class="legend"><span><i style="background:#F2A93B"></i>유도 전류</span><span><i style="background:#E05D5D"></i>N극</span><span><i style="background:#4A7BD0"></i>S극</span></div>
+      </div>
+      <div class="card mission">
+        <h2>📝 탐구 미션</h2>
+        <ul>
+          <li id="m1">① 자석을 코일 속으로 넣어 보기<div class="res">✔ 자석이 코일에 가까워지면 검류계 바늘이 움직여요. 코일에 전류가 흘러요.</div></li>
+          <li id="m2">② 자석을 코일에서 빼 보기<div class="res">✔ 자석이 멀어질 때는 바늘이 반대쪽으로 움직여요. 전류의 방향이 반대예요.</div></li>
+          <li id="m3">③ 자석을 코일 속에 넣고 가만히 두기<div class="res">✔ 자석이 멈춰 있으면 바늘이 0을 가리켜요. 자석이 움직일 때만 전류가 흘러요.</div></li>
+          <li id="m4">④ 자석을 빠르게 움직여 보기<div class="res">✔ 자석을 빠르게 움직일수록 바늘이 크게 움직여요. 유도 전류가 세져요.</div></li>
+          <li id="m5">⑤ 감은 수를 40회로 바꾸고 움직여 보기<div class="res">✔ 코일의 감은 수가 많을수록 유도 전류가 세져요.</div></li>
+          <li id="m6">⑥ 자석의 극을 바꿔 넣어 보기<div class="res">✔ S극을 넣으면 N극을 넣을 때와 바늘이 반대쪽으로 움직여요.</div></li>
+        </ul>
+        <div class="final" id="fin1">🎉 모든 미션 성공! 코일 근처에서 자석을 움직여 코일에 전류가 흐르는 현상을 <b>전자기 유도</b>, 이때 흐르는 전류를 <b>유도 전류</b>라고 해요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 발전기 -->
+  <div id="s-gen" class="grid" hidden>
+    <div>
+      <div class="stage"><canvas id="cv2"></canvas></div>
+      <div class="ctrl">
+        <div class="seg" id="segW"><span>손잡이 돌리기</span><button data-w="0" class="on">멈춤</button><button data-w="2.2">천천히</button><button data-w="6">빠르게</button></div>
+        <button class="btn" id="bReset2">↺ 처음으로</button>
+      </div>
+      <div class="flow">
+        <span class="chip" id="e1">🤚 역학적 에너지</span><span class="arw">→</span>
+        <span class="chip" id="e2">⚡ 전기 에너지</span><span class="arw">→</span>
+        <span class="chip" id="e3">💡 빛에너지</span>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>🔍 관찰해 보기</h2>
+        <div class="status" id="st2"></div>
+      </div>
+      <div class="card mission">
+        <h2>📝 탐구 미션</h2>
+        <ul>
+          <li id="g1">① 손잡이를 돌려 전구 켜기<div class="res">✔ 자석이 돌면서 코일 속 자기장이 계속 변해 유도 전류가 흘러요.</div></li>
+          <li id="g2">② 손잡이를 더 빠르게 돌려 보기<div class="res">✔ 빠르게 돌릴수록 유도 전류가 세져서 전구가 더 밝아져요.</div></li>
+          <li id="g3">③ 돌리다가 멈춰 보기<div class="res">✔ 자석이 멈추면 자기장이 변하지 않아 전류가 흐르지 않고 전구가 꺼져요.</div></li>
+        </ul>
+        <div class="final" id="fin2">🎉 미션 성공! <b>발전기</b>는 전자기 유도를 이용해 <b>역학적 에너지를 전기 에너지로</b> 전환하는 장치예요. 손잡이는 직접 끌어서 돌려도 돼요.</div>
+      </div>
+      <div class="card">
+        <h2>🏠 생활 속 전자기 유도</h2>
+        <ul class="life">
+          <li>발전소의 발전기 · 자가 발전 손전등</li>
+          <li>교통카드와 단말기</li>
+          <li>무선 충전기 · 인덕션 레인지</li>
+          <li>전기 기타의 픽업 · 금속 탐지기</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section id="p-quiz" hidden></section>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const W=1000,H=600;
+function setup(cv){const c=cv.getContext('2d');function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.width*0.6*d);c.setTransform(cv.width/W,0,0,cv.height/H,0,0);}return {c,fit};}
+const A=setup($('cv1')),B=setup($('cv2'));
+const g=A.c,h=B.c;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800);}
+function pt(cv,e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+function rr(c,x,y,w,hh,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+hh,r);c.arcTo(x+w,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function done(id,finId,ids){const li=$(id);if(li.classList.contains('done'))return;li.classList.add('done');toast('미션 성공! '+li.firstChild.textContent.trim());if(ids.every(k=>$(k).classList.contains('done')))$(finId).style.display='block';}
+
+/* 검류계 그리기 */
+function galv(c,x,y,val,label){
+  rr(c,x-120,y-75,240,140,22);c.fillStyle='#FBFCFD';c.fill();c.lineWidth=3;c.strokeStyle='#2E3445';c.stroke();
+  const cx=x,cy=y+40,R=92;
+  c.lineWidth=2;c.strokeStyle='#9AA8B5';c.beginPath();c.arc(cx,cy,R,Math.PI*1.18,Math.PI*1.82);c.stroke();
+  for(let i=-5;i<=5;i++){const a=-Math.PI/2+i*0.11;const r1=i===0?R-16:(i%5===0?R-13:R-8);c.beginPath();c.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);c.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);c.lineWidth=i===0?3:2;c.strokeStyle=i===0?'#2E3445':'#9AA8B5';c.stroke();}
+  c.fillStyle='#5F6B7A';c.font='20px Jua';c.textAlign='center';c.textBaseline='middle';
+  c.fillText('0',cx,cy-R-14);c.fillText('−',cx-R*0.88,cy-R*0.62);c.fillText('+',cx+R*0.88,cy-R*0.62);
+  const a=-Math.PI/2+val*0.55;
+  c.strokeStyle='#E05D5D';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*(R-6),cy+Math.sin(a)*(R-6));c.stroke();c.lineCap='butt';
+  c.fillStyle='#2E3445';c.beginPath();c.arc(cx,cy,8,0,7);c.fill();
+  c.font='18px Jua';c.fillStyle='#2E3445';c.fillText(label,cx,y-92);
+}
+/* 철사 위 전류 점 */
+function wire(c,P){c.strokeStyle='#8A6A4F';c.lineWidth=5;c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();}
+function dots(c,P,ph,amp){
+  if(Math.abs(amp)<0.04)return;let L=0;const seg=[];for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(l);L+=l;}
+  c.fillStyle='#F2A93B';c.globalAlpha=Math.min(1,0.35+Math.abs(amp));
+  for(let s=((ph%34)+34)%34;s<L;s+=34){let d=s,i=0;while(i<seg.length&&d>seg[i]){d-=seg[i];i++;}if(i>=seg.length)break;const t=d/seg[i];
+    c.beginPath();c.arc(P[i][0]+(P[i+1][0]-P[i][0])*t,P[i][1]+(P[i+1][1]-P[i][1])*t,6,0,7);c.fill();}
+  c.globalAlpha=1;
+}
+function graph(c,x,y,w,hh,hist,title){
+  rr(c,x,y,w,hh,14);c.fillStyle='#F3F7FA';c.fill();
+  c.strokeStyle='#D6E2EA';c.lineWidth=2;c.beginPath();c.moveTo(x+10,y+hh/2);c.lineTo(x+w-10,y+hh/2);c.stroke();
+  c.fillStyle='#5F6B7A';c.font='15px Jua';c.textAlign='left';c.textBaseline='top';c.fillText(title,x+12,y+6);
+  c.strokeStyle='#F2A93B';c.lineWidth=3;c.beginPath();
+  hist.forEach((v,i)=>{const px=x+10+(w-20)*i/(hist.length-1),py=y+hh/2-v*(hh/2-10);i?c.lineTo(px,py):c.moveTo(px,py);});c.stroke();
+}
+
+/* ========== ① 자석과 코일 ========== */
+const CX=620,CL=480,CR=760,CY=370,ML=220,MH=56,K=0.0135;
+const S1={mx:300,pole:1,n:20,sp:1100,target:null,drag:null,needle:0,ph:0,hist:new Array(240).fill(0),still:0,pv:300,chN:false,v:0};
+function f(u){return Math.pow(1+(u/130)*(u/130),-1.5);}
+function fp(u){return -3*u/16900*Math.pow(1+(u/130)*(u/130),-2.5);}
+function drawCoil(back){
+  const loops=S1.n/2,step=(CR-CL)/(loops-1);
+  for(let i=0;i<loops;i++){const x=CL+i*step;g.beginPath();
+    if(back)g.ellipse(x,CY,13,74,0,Math.PI/2,Math.PI*1.5);else g.ellipse(x,CY,13,74,0,-Math.PI/2,Math.PI/2);
+    g.strokeStyle=back?'#9C5A26':'#D9884A';g.lineWidth=back?4:5;g.stroke();}
+}
+function drawMagnet(){
+  const x1=S1.mx-ML,y1=CY-MH/2,front=S1.pole===1?'N':'S',back=front==='N'?'S':'N';
+  const col=p=>p==='N'?'#E05D5D':'#4A7BD0';
+  g.fillStyle=col(back);rr(g,x1,y1,ML/2,MH,8);g.fill();
+  g.fillStyle=col(front);rr(g,x1+ML/2,y1,ML/2,MH,8);g.fill();
+  g.fillRect(x1+ML/2,y1,10,MH);g.fillStyle=col(back);g.fillRect(x1+ML/2-10,y1,10,MH);
+  g.strokeStyle='#2E3445';g.lineWidth=3;rr(g,x1,y1,ML,MH,8);g.stroke();
+  g.fillStyle='#fff';g.font='34px Jua';g.textAlign='center';g.textBaseline='middle';
+  g.fillText(back,x1+ML/4,CY+1);g.fillText(front,x1+ML*3/4,CY+1);
+}
+const PATH=[[CL,CY-74],[CL,250],[560,250],[560,200]],PATH2=[[680,200],[680,250],[CR,250],[CR,CY-74]];
+function draw1(){
+  g.clearRect(0,0,W,H);
+    const full=PATH.concat(PATH2);wire(g,full);
+  dots(g,full,S1.ph,S1.needle);
+  drawCoil(true);drawMagnet();drawCoil(false);
+  g.fillStyle='#8A6A4F';g.font='18px Jua';g.textAlign='center';g.textBaseline='top';g.fillText('코일 ('+S1.n+'회 감음)',CX,CY+84);
+  galv(g,620,120,S1.needle,'검류계');
+  if(!S1.touched){g.fillStyle='#2B5D7A';g.font='19px Jua';g.textAlign='center';g.fillText('👆 자석을 끌어서 움직여 보세요',S1.mx-ML/2,CY-MH/2-34);}
+  graph(g,40,492,920,96,S1.hist,'유도 전류 ( + / − ) — 시간에 따른 변화');
+}
+let msg1='';
+function status1(){
+  const u=S1.mx-ML/2-CX,v=S1.v,moving=Math.abs(v)>25,a=Math.abs(S1.needle);
+  const pole=S1.pole===1?'N극':'S극';let t;
+  if(!moving){t=a<0.04?(Math.abs(u)<150?'자석이 코일 속에 <b>멈춰 있어요</b>. 코일 속 자기장이 변하지 않아서 <b>전류가 흐르지 않아요</b>.':'자석이 멈춰 있어요. 검류계 바늘이 <b>0</b>을 가리켜요.'):'바늘이 0으로 돌아가고 있어요.';}
+  else{const near=(u<0&&v>0)||(u>0&&v<0);
+    t=pole+'이 코일에 <b>'+(near?'가까워지고':'멀어지고')+' 있어요</b> → 코일 속 자기장이 변해서 <b>유도 전류</b>가 흘러요. 바늘: <b>'+(S1.needle>0?'+ 쪽':'− 쪽')+'</b>'+(a>0.7?' (아주 세게!)':a<0.25?' (약하게)':'');}
+  if(t!==msg1){msg1=t;$('st1').innerHTML=t;}
+}
+function step1(dt){
+  if(S1.target!=null&&!S1.drag){const d=S1.target-S1.mx,mv=S1.sp*dt;if(Math.abs(d)<=mv){S1.mx=S1.target;S1.target=null;}else S1.mx+=Math.sign(d)*mv;}
+  const v=(S1.mx-S1.pv)/Math.max(dt,1e-3);S1.pv=S1.mx;S1.v=S1.v*0.5+v*0.5;
+  const u=S1.mx-ML/2-CX;
+  const emf=S1.pole*S1.n*fp(u)*S1.v;
+  let tgt=Math.max(-1,Math.min(1,K*emf));
+  S1.needle+=(tgt-S1.needle)*Math.min(1,dt*10);
+  S1.ph+=S1.needle*dt*260;
+  S1.hist.push(S1.needle);S1.hist.shift();
+  const a=Math.abs(S1.needle),mov=Math.abs(S1.v)>25,near=(u<0&&S1.v>0)||(u>0&&S1.v<0);
+  if(mov&&a>0.15){
+    if(u<0&&S1.v>0)done('m1','fin1',M1);
+    if(u<0&&S1.v<0)done('m2','fin1',M1);
+    if(a>0.6&&Math.abs(S1.v)>700)done('m4','fin1',M1);
+    if(S1.n===40&&S1.chN)done('m5','fin1',M1);
+    if(S1.pole===-1)done('m6','fin1',M1);
+  }
+  if(!mov&&Math.abs(u)<60&&a<0.03){S1.still+=dt;if(S1.still>0.8)done('m3','fin1',M1);}else S1.still=0;
+}
+const M1=['m1','m2','m3','m4','m5','m6'];
+const cv1=$('cv1');
+cv1.addEventListener('pointerdown',e=>{const p=pt(cv1,e);if(p.x>S1.mx-ML-20&&p.x<S1.mx+20&&Math.abs(p.y-CY)<MH){S1.drag={dx:S1.mx-p.x};S1.target=null;S1.touched=true;cv1.setPointerCapture(e.pointerId);}});
+cv1.addEventListener('pointermove',e=>{if(!S1.drag)return;const p=pt(cv1,e);S1.mx=Math.max(250,Math.min(950,p.x+S1.drag.dx));});
+['pointerup','pointercancel'].forEach(k=>cv1.addEventListener(k,()=>{S1.drag=null;}));
+$('bIn').onclick=()=>{S1.target=CX+ML/2;S1.touched=true;};
+$('bOut').onclick=()=>{S1.target=290;S1.touched=true;};
+$('bPole').onclick=()=>{S1.pole*=-1;toast((S1.pole===1?'N극':'S극')+'이 코일 쪽을 향해요');};
+document.querySelectorAll('#segSp button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segSp button').forEach(x=>x.classList.toggle('on',x===b));S1.sp=+b.dataset.v;});
+document.querySelectorAll('#segN button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segN button').forEach(x=>x.classList.toggle('on',x===b));S1.n=+b.dataset.n;S1.chN=true;});
+$('bReset1').onclick=()=>{Object.assign(S1,{mx:300,pv:300,pole:1,target:null,needle:0,v:0});S1.hist.fill(0);};
+
+/* ========== ② 발전기 ========== */
+const S2={th:0,w:0,tw:0,drag:null,emf:0,bright:0,hist:new Array(240).fill(0),pk:0,lit:false};
+const KX=220,KY=330,KR=86,MX=540,MY=330,GL=700,GR=840,GY=330;
+function draw2(){
+  h.clearRect(0,0,W,H);
+  const phi=S2.th*2;
+  // 벨트
+  h.strokeStyle='#B7C3CD';h.lineWidth=6;h.beginPath();h.moveTo(KX,KY-KR+6);h.lineTo(MX,MY-30);h.moveTo(KX,KY+KR-6);h.lineTo(MX,MY+30);h.stroke();
+  // 손잡이 바퀴
+  h.fillStyle='#E9EEF2';h.strokeStyle='#2E3445';h.lineWidth=3;h.beginPath();h.arc(KX,KY,KR,0,7);h.fill();h.stroke();
+  for(let i=0;i<6;i++){const a=S2.th+i*Math.PI/3;h.strokeStyle='#9AA8B5';h.lineWidth=4;h.beginPath();h.moveTo(KX,KY);h.lineTo(KX+Math.cos(a)*(KR-8),KY+Math.sin(a)*(KR-8));h.stroke();}
+  const hx=KX+Math.cos(S2.th)*(KR-14),hy=KY+Math.sin(S2.th)*(KR-14);
+  h.fillStyle='#E9B949';h.strokeStyle='#2E3445';h.lineWidth=3;h.beginPath();h.arc(hx,hy,17,0,7);h.fill();h.stroke();
+  h.fillStyle='#5F6B7A';h.font='18px Jua';h.textAlign='center';h.textBaseline='top';h.fillText('손잡이',KX,KY+KR+12);
+  // 코일 (뒤)
+  const loops=8,st=(GR-GL)/(loops-1);
+  for(let i=0;i<loops;i++){h.beginPath();h.ellipse(GL+i*st,GY,11,56,0,Math.PI/2,Math.PI*1.5);h.strokeStyle='#9C5A26';h.lineWidth=4;h.stroke();}
+  h.fillStyle='#C9CFD6';rr(h,GL-10,GY-22,GR-GL+20,44,6);h.fill();
+  for(let i=0;i<loops;i++){h.beginPath();h.ellipse(GL+i*st,GY,11,56,0,-Math.PI/2,Math.PI/2);h.strokeStyle='#D9884A';h.lineWidth=5;h.stroke();}
+  h.fillStyle='#8A6A4F';h.font='18px Jua';h.fillText('코일',(GL+GR)/2,GY+66);
+  // 회전하는 자석
+  h.save();h.translate(MX,MY);h.rotate(phi);
+  h.fillStyle='#4A7BD0';rr(h,-100,-26,100,52,8);h.fill();h.fillStyle='#E05D5D';rr(h,0,-26,100,52,8);h.fill();
+  h.fillRect(0,-26,10,52);h.fillStyle='#4A7BD0';h.fillRect(-10,-26,10,52);
+  h.strokeStyle='#2E3445';h.lineWidth=3;rr(h,-100,-26,200,52,8);h.stroke();
+  h.fillStyle='#fff';h.font='28px Jua';h.textAlign='center';h.textBaseline='middle';h.fillText('S',-55,1);h.fillText('N',55,1);
+  h.restore();
+  h.fillStyle='#E9EEF2';h.strokeStyle='#2E3445';h.lineWidth=3;h.beginPath();h.arc(MX,MY,30,0,7);h.fill();h.stroke();
+  h.fillStyle='#5F6B7A';h.font='18px Jua';h.textAlign='center';h.textBaseline='top';h.fillText('회전하는 자석',MX,MY+120);
+  // 전구 회로
+  const P1=[[GL,GY-56],[GL,150],[840,150]],P2=[[880,150],[930,150],[930,GY],[GR+14,GY]];
+  wire(h,P1);wire(h,P2);dots(h,P1,S2.ph||0,S2.emf);dots(h,P2,S2.ph||0,S2.emf);
+  const b=S2.bright;
+  if(b>0.02){const gr=h.createRadialGradient(860,120,10,860,120,40+90*b);gr.addColorStop(0,'rgba(255,214,90,'+(0.75*b)+')');gr.addColorStop(1,'rgba(255,214,90,0)');h.fillStyle=gr;h.beginPath();h.arc(860,120,40+90*b,0,7);h.fill();}
+  h.fillStyle=b>0.02?'rgb(255,'+Math.round(240-20*b)+','+Math.round(200-150*b)+')':'#F4F6F8';h.strokeStyle='#2E3445';h.lineWidth=3;
+  h.beginPath();h.arc(860,112,30,0,7);h.fill();h.stroke();
+  h.fillStyle='#9AA8B5';h.fillRect(846,140,28,18);h.strokeRect(846,140,28,18);
+  h.fillStyle='#5F6B7A';h.font='18px Jua';h.textAlign='center';h.textBaseline='bottom';h.fillText('전구',860,74);
+  graph(h,40,492,920,96,S2.hist,'유도 전류 — 방향이 계속 바뀌어요');
+}
+let msg2='';
+function status2(){
+  const w=Math.abs(S2.w);let t;
+  if(w<0.15)t=S2.pk>0.3?'자석이 멈췄어요 → 코일 속 자기장이 변하지 않아 <b>전류가 흐르지 않고 전구가 꺼져요</b>.':'손잡이를 돌려 보세요. 자석이 돌면 코일 속 자기장이 변해요.';
+  else t='자석이 돌면서 코일 속 자기장이 계속 변해 <b>유도 전류</b>가 흘러요. 전구 밝기: <b>'+(S2.bright>0.75?'아주 밝음':S2.bright>0.35?'밝음':'어두움')+'</b>';
+  if(t!==msg2){msg2=t;$('st2').innerHTML=t;}
+  $('e1').classList.toggle('on',w>0.15);$('e2').classList.toggle('on',S2.bright>0.05);$('e3').classList.toggle('on',S2.bright>0.05);
+}
+function step2(dt){
+  if(!S2.drag){S2.w+=(S2.tw-S2.w)*Math.min(1,dt*(S2.tw?2.5:1.5));S2.th+=S2.w*dt;}
+  const phi=S2.th*2,wm=S2.w*2;
+  S2.emf=Math.max(-1,Math.min(1,0.085*wm*Math.sin(phi)));
+  const tb=Math.min(1,Math.abs(wm)*0.085*0.75);S2.bright+=(tb-S2.bright)*Math.min(1,dt*4);
+  S2.ph=(S2.ph||0)+S2.emf*dt*260;
+  S2.hist.push(S2.emf);S2.hist.shift();
+  const w=Math.abs(S2.w);S2.pk=Math.max(S2.pk*0.999,w);
+  if(S2.bright>0.25){S2.lit=true;done('g1','fin2',M2);}
+  if(S2.bright>0.6)done('g2','fin2',M2);
+  if(S2.lit&&w<0.1&&S2.bright<0.05)done('g3','fin2',M2);
+}
+const M2=['g1','g2','g3'];
+const cv2=$('cv2');
+cv2.addEventListener('pointerdown',e=>{const p=pt(cv2,e);if(Math.hypot(p.x-KX,p.y-KY)<KR+30){S2.drag={a:Math.atan2(p.y-KY,p.x-KX),t:performance.now()};S2.tw=0;segW(0);cv2.setPointerCapture(e.pointerId);}});
+cv2.addEventListener('pointermove',e=>{if(!S2.drag)return;const p=pt(cv2,e),a=Math.atan2(p.y-KY,p.x-KX),now=performance.now();let d=a-S2.drag.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
+  const dt=Math.max(0.008,(now-S2.drag.t)/1000);S2.th+=d;S2.w=S2.w*0.6+Math.max(-9,Math.min(9,d/dt))*0.4;S2.drag.a=a;S2.drag.t=now;});
+['pointerup','pointercancel'].forEach(k=>cv2.addEventListener(k,()=>{S2.drag=null;}));
+function segW(v){document.querySelectorAll('#segW button').forEach(x=>x.classList.toggle('on',+x.dataset.w===v));}
+document.querySelectorAll('#segW button').forEach(b=>b.onclick=()=>{S2.tw=+b.dataset.w;segW(S2.tw);});
+$('bReset2').onclick=()=>{Object.assign(S2,{th:0,w:0,tw:0,bright:0,emf:0,pk:0});S2.hist.fill(0);segW(0);};
+
+/* ========== 탭 ========== */
+let mode='coil';
+document.querySelectorAll('#modeTabs .tab').forEach(b=>b.onclick=()=>{mode=b.dataset.m;
+  document.querySelectorAll('#modeTabs .tab').forEach(x=>x.classList.toggle('on',x===b));
+  $('s-coil').hidden=mode!=='coil';$('s-gen').hidden=mode!=='gen';A.fit();B.fit();});
+document.querySelectorAll('.mt').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.mt').forEach(x=>x.classList.toggle('on',x===b));
+  const ex=b.dataset.p==='exp';$('p-exp').hidden=!ex;$('modeTabs').style.visibility=ex?'visible':'hidden';$('p-quiz').hidden=ex;
+  if(ex){A.fit();B.fit();}window.scrollTo(0,0);});
+window.addEventListener('resize',()=>{A.fit();B.fit();});
+A.fit();B.fit();
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!$('p-exp').hidden){
+    if(mode==='coil'){step1(dt);draw1();status1();}
+    else{step2(dt);draw2();status2();}
+  }
+  requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+})();
+</script>
+
+<script id="qbank-script">
+(function(){
+'use strict';
+const BANK=[{"q": "코일 근처에서 자석을 움직일 때 코일에 전류가 흐르는 현상을 무엇이라고 할까요?", "o": ["전자기 유도", "정전기 유도", "마찰 전기", "전기 저항"], "a": 0, "e": "코일 근처에서 자석을 움직여 코일 속 자기장이 변할 때 코일에 전류가 흐르는 현상을 전자기 유도라고 해요."}, {"q": "전자기 유도에 의해 코일에 흐르는 전류를 무엇이라고 할까요?", "o": ["유도 전류", "정전기", "마찰 전류", "저항 전류"], "a": 0, "e": "전자기 유도로 코일에 흐르는 전류를 유도 전류라고 해요."}, {"q": "자석을 코일 속에 넣은 채 가만히 두면 검류계 바늘은 어떻게 될까요?", "o": ["0을 가리킨다", "+ 쪽으로 계속 기울어 있다", "− 쪽으로 계속 기울어 있다", "좌우로 계속 흔들린다"], "a": 0, "e": "자석이 멈춰 있으면 코일 속 자기장이 변하지 않아 유도 전류가 흐르지 않아요. 바늘은 0을 가리켜요."}, {"q": "자석의 N극을 코일에 가까이 할 때 검류계 바늘이 오른쪽으로 움직였어요. N극을 코일에서 멀리 하면 바늘은?", "o": ["왼쪽으로 움직인다", "오른쪽으로 움직인다", "움직이지 않는다", "오른쪽 끝까지 움직인다"], "a": 0, "e": "자석을 가까이 할 때와 멀리 할 때 유도 전류의 방향은 서로 반대예요."}, {"q": "자석의 N극을 코일에 가까이 할 때 검류계 바늘이 오른쪽으로 움직였어요. S극을 코일에 가까이 하면 바늘은?", "o": ["왼쪽으로 움직인다", "오른쪽으로 움직인다", "움직이지 않는다", "가운데에서 멈춰 있다"], "a": 0, "e": "자석의 극을 바꾸면 유도 전류의 방향이 반대가 돼요."}, {"q": "자석의 N극을 코일에 가까이 할 때 검류계 바늘이 오른쪽으로 움직였어요. S극을 코일에서 멀리 하면 바늘은?", "o": ["오른쪽으로 움직인다", "왼쪽으로 움직인다", "움직이지 않는다", "알 수 없다"], "a": 0, "e": "극을 바꾸면 방향이 반대(왼쪽), 멀리 하면 또 반대가 되므로 결국 오른쪽으로 움직여요."}, {"q": "유도 전류의 세기를 크게 하는 방법이 <b>아닌</b> 것은?", "o": ["자석을 코일 속에 넣고 가만히 둔다", "자석을 더 빠르게 움직인다", "감은 수가 더 많은 코일을 쓴다", "자기장이 더 센 자석을 쓴다"], "a": 0, "e": "자석이 멈춰 있으면 유도 전류가 흐르지 않아요. 자석을 빠르게 움직일수록, 감은 수가 많을수록, 센 자석일수록 유도 전류가 세져요."}, {"q": "같은 자석을 같은 빠르기로 넣을 때 검류계 바늘이 가장 크게 움직이는 코일은?", "o": ["40회 감은 코일", "20회 감은 코일", "10회 감은 코일", "모두 같다"], "a": 0, "e": "코일의 감은 수가 많을수록 유도 전류가 세져요."}, {"q": "자석을 코일에 빠르게 넣을 때와 천천히 넣을 때를 비교한 것으로 옳은 것은?", "o": ["전류 방향은 같고, 빠르게 넣을 때 바늘이 더 크게 움직인다", "전류 방향이 반대이고, 바늘이 움직이는 정도는 같다", "전류 방향과 바늘이 움직이는 정도가 모두 같다", "천천히 넣을 때 바늘이 더 크게 움직인다"], "a": 0, "e": "같은 극을 넣으면 방향은 같아요. 빠르게 움직일수록 코일 속 자기장이 빨리 변해 유도 전류가 세져요."}, {"q": "다음 중 코일에 유도 전류가 흐르는 경우는?", "o": ["자석은 가만히 두고 코일을 자석 쪽으로 움직인다", "자석을 코일 속에 넣고 가만히 둔다", "자석과 코일을 붙여서 함께 같은 방향으로 움직인다", "자석 없이 코일만 가만히 둔다"], "a": 0, "e": "자석과 코일 중 어느 것을 움직여도 서로 가까워지거나 멀어지면 코일 속 자기장이 변해 유도 전류가 흘러요."}, {"q": "전자기 유도를 이용한 것이 <b>아닌</b> 것은?", "o": ["전기 다리미", "발전기", "교통카드와 단말기", "무선 충전기"], "a": 0, "e": "전기 다리미는 전류가 흐를 때 발생하는 열을 이용해요. 발전기, 교통카드, 무선 충전기는 전자기 유도를 이용해요."}, {"q": "발전기에서 일어나는 에너지 전환으로 옳은 것은?", "o": ["역학적 에너지 → 전기 에너지", "전기 에너지 → 역학적 에너지", "빛에너지 → 전기 에너지", "화학 에너지 → 전기 에너지"], "a": 0, "e": "발전기는 자석이나 코일을 회전시켜(역학적 에너지) 전자기 유도로 전기 에너지를 얻어요. 전기 에너지 → 역학적 에너지는 전동기예요."}, {"q": "손발전기의 손잡이를 더 빠르게 돌리면 연결된 전구는 어떻게 될까요?", "o": ["더 밝아진다", "더 어두워진다", "밝기가 변하지 않는다", "바로 꺼진다"], "a": 0, "e": "빠르게 돌릴수록 코일 속 자기장이 빨리 변해 유도 전류가 세지므로 전구가 더 밝아져요."}, {"q": "손발전기의 손잡이를 돌리다가 멈추면 전구는 어떻게 될까요?", "o": ["꺼진다", "더 밝아진다", "같은 밝기로 계속 켜져 있다", "깜빡이며 점점 밝아진다"], "a": 0, "e": "자석이 멈추면 코일 속 자기장이 변하지 않아 유도 전류가 흐르지 않아요."}, {"q": "자가 발전 손전등을 흔들면 불이 켜지는 까닭은?", "o": ["손전등 속 자석이 코일 속을 오가며 유도 전류가 생기기 때문", "손전등 속 전지가 충전되어 있기 때문", "흔들 때 마찰 전기가 생기기 때문", "빛이 전기로 바뀌기 때문"], "a": 0, "e": "손전등을 흔들면 속에 든 자석이 코일 속을 움직이며 전자기 유도가 일어나 전류가 흘러요."}, {"q": "수력 발전소에서 높은 곳의 물이 떨어지며 발전기를 돌릴 때 주로 일어나는 에너지 전환은?", "o": ["역학적 에너지 → 전기 에너지", "전기 에너지 → 열에너지", "전기 에너지 → 역학적 에너지", "빛에너지 → 화학 에너지"], "a": 0, "e": "떨어지는 물의 역학적 에너지로 발전기를 돌려 전자기 유도로 전기 에너지를 만들어요."}, {"q": "전동기와 발전기를 비교한 것으로 옳은 것은?", "o": ["발전기는 전자기 유도를 이용해 전기 에너지를 만든다", "발전기는 전기 에너지를 역학적 에너지로 바꾼다", "전동기는 전자기 유도로 전기 에너지를 만든다", "전동기와 발전기의 에너지 전환은 같다"], "a": 0, "e": "전동기: 전기 에너지 → 역학적 에너지(자기장 속 전류가 받는 힘), 발전기: 역학적 에너지 → 전기 에너지(전자기 유도)."}];
+const N=10, root=document.querySelector('#p-quiz');
+root.style.setProperty('--qb-main','#2B5D7A');root.style.setProperty('--qb-soft','#F3F7FA');root.style.setProperty('--qb-line','#D6E2EA');root.style.setProperty('--qb-title','#2B5D7A');
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
+const L=['①','②','③','④','⑤'];
+let qs=[],done=0,score=0;
+function build(){
+  qs=sh(BANK.slice()).slice(0,N).map(d=>{const idx=sh(d.o.map((_,i)=>i));return {q:d.q,e:d.e,o:idx.map(i=>d.o[i]),a:idx.indexOf(d.a)};});
+  done=0;score=0;
+  let h='<div class="qb-wrap"><div class="qb"><div class="qb-head"><h2>🎯 확인 퀴즈</h2><span class="qb-badge">문제은행 '+BANK.length+'문제 중 '+N+'문제</span></div><p class="qb-tip">풀 때마다 새로운 문제가 나와요. 답을 고르면 바로 해설이 나와요.</p>';
+  qs.forEach((d,k)=>{h+='<div class="qb-card" data-k="'+k+'"><div class="qb-q"><span class="qb-n">'+(k+1)+'</span><div>'+d.q+'</div></div><div class="qb-opts">'+d.o.map((t,j)=>'<button type="button" data-j="'+j+'">'+L[j]+' '+t+'</button>').join('')+'</div><div class="qb-fb"></div></div>';});
+  h+='<div class="qb-foot"><div class="qb-score"></div><button type="button" class="qb-btn">🔄 새 문제 '+N+'개 풀기</button></div></div></div>';
+  root.innerHTML=h;upd();
+}
+function upd(){
+  const s=root.querySelector('.qb-score');if(!s)return;
+  if(done<qs.length){s.textContent='푼 문제 '+done+' / '+qs.length+' · 맞힌 문제 '+score+'개';return;}
+  const r=score/qs.length;
+  s.textContent=(r===1?'🏆 ':r>=0.7?'🌟 ':r>=0.4?'🙂 ':'💪 ')+qs.length+'문제 중 '+score+'문제 맞혔어요!'+(r===1?' 완벽해요!':r>=0.7?' 아주 잘했어요!':' 모의실험으로 다시 확인해 봐요!');
+}
+root.addEventListener('click',e=>{
+  if(e.target.closest('.qb-btn')){build();const t=root.querySelector('.qb');if(t)t.scrollIntoView({block:'start'});return;}
+  const b=e.target.closest('.qb-opts button');if(!b)return;
+  const c=b.closest('.qb-card');if(c.dataset.done)return;c.dataset.done='1';
+  const d=qs[+c.dataset.k],j=+b.dataset.j,bs=c.querySelectorAll('.qb-opts button');
+  bs.forEach(x=>x.disabled=true);bs[d.a].classList.add('ok');
+  const fb=c.querySelector('.qb-fb');
+  if(j===d.a){score++;fb.className='qb-fb ok';fb.innerHTML='⭕ 정답이에요! '+d.e;}
+  else{b.classList.add('no');fb.className='qb-fb no';fb.innerHTML='❌ 아쉬워요. 정답은 '+L[d.a]+'번이에요. '+d.e;}
+  done++;upd();
+});
+build();
+})();
+</script>
+<a href="../#physics" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'NanumSquareRound',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--qslide--><script src="../qslide.js"></script><!--/qslide-->
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'NanumSquareRound',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>
