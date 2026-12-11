@@ -74,7 +74,7 @@ button:active{transform:scale(.95)}
 <script>document.querySelectorAll('#rt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rt button').forEach(x=>x.classList.toggle('sel',x===b));document.querySelectorAll('.rp').forEach(p=>p.hidden=p.id!==b.dataset.p)});</script>
   </div>
 </div>
-<script src="three-d-stage.js"></script>
+<script src="three-d-stage.js?v=2"></script>
 <script>try{new ResizeObserver(()=>parent.postMessage({motorH:document.documentElement.scrollHeight},'*')).observe(document.body)}catch(e){}</script>
 <script type="module">
 const stage = document.querySelector('three-d-stage');
