@@ -245,7 +245,7 @@ function place() {
   lC.position.set(-X1 - 0.05, n[0] - 0.03, n[1]);
   [aIN, aIS, lI].forEach(o => o.visible = on); [aFU, aFD, lFU, lFD].forEach(o => o.visible = on);
 }
-(function loop(t) { const dt = Math.min(.05, (t - last) / 1000); last = t; if (run) th += dt * 2.2; place(); requestAnimationFrame(loop); })(performance.now());
+(function loop(t) { const dt = Math.min(.05, (t - last) / 1000); last = t; if (run) th += dt * 1.2; place(); requestAnimationFrame(loop); })(performance.now());
 place();
 
 </script>
