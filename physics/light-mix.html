@@ -288,8 +288,6 @@ function draw2(){x2.fillStyle='#05060C';x2.fillRect(0,0,W2,H2);
   shadow(150,150,.4);x2.rotate(-.3);
   const lp=()=>{x2.beginPath();x2.moveTo(-150,0);x2.bezierCurveTo(-90,-110,80,-120,170,0);x2.bezierCurveTo(80,110,-90,105,-150,0);x2.closePath()};
   lp();x2.fillStyle=lg(0,-100,0,100,rf,[[0,1.15],[.45,.9],[.55,.8],[1,.45]]);x2.fill();x2.strokeStyle=OL;x2.lineWidth=2;x2.stroke();
-  x2.save();lp();x2.clip();x2.strokeStyle=cl([.6,1,.45],.75);x2.lineWidth=1.6;x2.globalAlpha=.8;
-  for(let i=-4;i<=4;i++){const bx=i*30;[-1,1].forEach(sg=>{x2.beginPath();x2.moveTo(bx,0);x2.quadraticCurveTo(bx+25,sg*40,bx+55,sg*85);x2.stroke()})}x2.restore();
   x2.strokeStyle=cl([.6,1,.45],.9);x2.lineWidth=4;x2.beginPath();x2.moveTo(-205,6);x2.lineTo(-150,0);x2.quadraticCurveTo(10,-6,165,0);x2.stroke();
   spec(-40,-45,40,12,.18,-.15);x2.rotate(.3);cute(10,-35,90)}
  else if(o===3){ // 풍선
