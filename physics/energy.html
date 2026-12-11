@@ -41,6 +41,9 @@ input[type=range]{width:100%;accent-color:var(--theme);height:30px}
 .bar{display:grid;grid-template-columns:6.2em minmax(0,1fr) 5.4em;align-items:center;gap:8px;margin:6px 0;font-size:15px}
 .trk{height:16px;background:#EEF2F1;border-radius:999px;overflow:hidden}.trk i{display:block;height:100%;width:0;border-radius:999px}
 .bar em{font-style:normal;text-align:right;white-space:nowrap}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:rgba(40,40,70,.07);border-radius:15px;padding:4px}
+.seg button{border:0;background:transparent;color:#5E706D;border-radius:12px;font-size:16px;padding:5px 12px;min-height:36px;cursor:pointer;font-family:inherit}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(40,40,70,.14),0 0 0 1.5px rgba(40,40,70,.08)}
 .ro{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--sub);font-size:15px;margin-bottom:6px}.ro b{color:var(--ink)}
 .msg{font-size:15px;color:var(--theme);min-height:1.5em}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--sub);font-weight:normal}
@@ -127,9 +130,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;b
 <!-- ③ 에너지 전환 -->
 <section class="panel" id="p2">
  <div class="grid">
-  <div class="card"><div class="ch"><span class="badge">실험 ③</span>롤러코스터 레일 위의 공</div><canvas id="c2"></canvas></div>
+  <div class="card"><div class="ch"><span class="badge">실험 ③</span><span id="lab2">롤러코스터 레일 위의 공</span><div class="seg" id="mode2" style="margin-left:auto"><button class="on" data-m="c">🎢 롤러코스터</button><button data-m="p">🕰 진자</button><button data-m="v">🚢 바이킹</button></div></div><canvas id="c2"></canvas></div>
   <div class="card">
-   <div class="ctl"><label>공의 질량 <span><b id="m2v">1</b> kg</span></label><input type="range" id="m2" min="1" max="3" step="1" value="1"></div>
+   <div class="ctl"><label><span id="m2l">공의 질량</span> <span><b id="m2v">1</b> kg</span></label><input type="range" id="m2" min="1" max="3" step="1" value="1"></div>
    <div class="ctl"><label>출발 높이 <span><b id="h2v">6</b> m</span></label><input type="range" id="h2" min="2" max="8" step="1" value="6"></div>
    <div class="fm">역학적 에너지 = 위치에너지 + 운동에너지<div class="calc" id="calc2"></div></div>
    <div class="btns"><button class="pill main" id="go2">▶ 출발</button><button class="pill" id="rs2">↺ 처음으로</button><button class="pill" id="rec2">✎ 기록하기</button></div>
@@ -142,8 +145,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;b
   <div class="card"><div class="ch"><span class="badge">기록</span>여러 지점의 에너지 <button class="pill" style="margin-left:auto;padding:4px 14px;min-height:36px;font-size:15px" data-clr="t2">지우기</button></div>
    <div class="scroll"><table><thead><tr><th>높이</th><th>속력</th><th>위치에너지</th><th>운동에너지</th><th>합</th></tr></thead><tbody id="t2"></tbody></table></div></div>
   <div class="card"><div class="ch"><span class="badge">탐구 미션</span>직접 확인해 봐요</div>
-   <details class="mi"><summary><span>미션 1</span> 공의 속력이 가장 빠른 곳은 어디일까요?</summary><p>가장 낮은 곳(B)이에요. 위치에너지가 가장 작고, 그만큼 운동에너지가 가장 커요.</p></details>
-   <details class="mi"><summary><span>미션 2</span> 공은 반대쪽에서 어느 높이까지 올라갈까요?</summary><p>처음 높이까지 올라가요. 역학적 에너지가 보존되기 때문이에요.</p></details>
+   <details class="mi"><summary><span>미션 1</span> 물체의 속력이 가장 빠른 곳은 어디일까요?</summary><p>가장 낮은 곳(B)이에요. 위치에너지가 가장 작고, 그만큼 운동에너지가 가장 커요.</p></details>
+   <details class="mi"><summary><span>미션 2</span> 물체는 반대쪽에서 어느 높이까지 올라갈까요?</summary><p>처음 높이까지 올라가요. 역학적 에너지가 보존되기 때문이에요.</p></details>
    <details class="mi"><summary><span>미션 3</span> 움직이는 동안 '기록하기'를 여러 번 눌러 합을 비교해 보세요.</summary><p>어느 지점에서든 위치에너지 + 운동에너지의 합이 같아요. 이것이 역학적 에너지 보존이에요.</p></details>
   </div>
  </div>
@@ -235,9 +238,9 @@ $('go1').onclick=()=>{if(s1.ph!=='ready')reset1();s1.ph='run';$('go1').disabled=
 const x2=cv('c2',H),S=36,CX=360,GB=385;const hx=x=>x*x/9;
 const s2={m:1,h0:6,x:0,u:0,run:false};
 bars($('b2'),[['위치에너지','var(--ep)'],['운동에너지','var(--ek)'],['역학적 에너지','var(--tot)']]);
-function reset2(){s2.m=+$('m2').value;s2.h0=+$('h2').value;$('m2v').textContent=s2.m;$('h2v').textContent=s2.h0;s2.x=-3*Math.sqrt(s2.h0);s2.u=0;s2.run=false;$('go2').textContent='▶ 출발';
+function resetC(){s2.m=+$('m2').value;s2.h0=+$('h2').value;$('m2v').textContent=s2.m;$('h2v').textContent=s2.h0;s2.x=-3*Math.sqrt(s2.h0);s2.u=0;s2.run=false;$('go2').textContent='▶ 출발';
  $('calc2').textContent=`9.8 × ${s2.m} × ${s2.h0} = ${f1(g*s2.m*s2.h0)} J (일정)`}
-function draw2(){const x=x2;x.clearRect(0,0,W,H);
+function drawC(){const x=x2;x.clearRect(0,0,W,H);
  x.fillStyle='#EADFC8';x.fillRect(0,GB+6,W,H);
  // 기둥
  x.strokeStyle='#D3DEDA';x.lineWidth=6;for(let k=-8;k<=8;k+=2){if(!k)continue;const px=CX+k*S,py=GB-hx(k)*S;x.beginPath();x.moveTo(px,py+6);x.lineTo(px,GB+6);x.stroke()}
@@ -257,11 +260,56 @@ function draw2(){const x=x2;x.clearRect(0,0,W,H);
  x.fillStyle='#E9C46A';x.beginPath();x.arc(ox,oy,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(ox-r*.35,oy-r*.4,r*.25,0,7);x.fill();face(x,ox,oy,r*.8);
  const y=hx(s2.x),Ep=g*s2.m*Math.min(y,s2.h0),tot=g*s2.m*s2.h0,Ek=Math.max(0,tot-Ep),v=Math.sqrt(2*Ek/s2.m);
  $('r2h').textContent=f1(y)+' m';$('r2v').textContent=f1(v)+' m/s';setB($('b2'),[Ep,Ek,tot],tot);s2.cur=[y,v,Ep,Ek,tot]}
-function up2(dt){if(!s2.run)return;const st=dt*.7/8;for(let i=0;i<8;i++){const k=2*s2.x/9,n=Math.sqrt(1+k*k);s2.x+=s2.u*st/n;s2.u+=-g*k/n*st;
+function upC(dt){if(!s2.run)return;const st=dt*.7/8;for(let i=0;i<8;i++){const k=2*s2.x/9,n=Math.sqrt(1+k*k);s2.x+=s2.u*st/n;s2.u+=-g*k/n*st;
  const lim=3*Math.sqrt(s2.h0);if(Math.abs(s2.x)>lim){s2.x=Math.sign(s2.x)*lim;s2.u=-Math.sign(s2.x)*1e-4}
  const mag=Math.sqrt(Math.max(0,2*g*(s2.h0-hx(s2.x))));if(mag>.05)s2.u=Math.sign(s2.u||-s2.x)*mag}}
 $('go2').onclick=()=>{s2.run=!s2.run;$('go2').textContent=s2.run?'⏸ 멈춤':'▶ 출발'};$('rs2').onclick=reset2;
-$('rec2').onclick=()=>{const c=s2.cur;if(c)addRow('t2',[f1(c[0])+' m',f1(c[1])+' m/s',f1(c[2])+' J',f1(c[3])+' J',f1(c[4])+' J'])};
+$('rec2').onclick=()=>{const c=s2.cur;if(c)addRow('t2',[fx(c[0])+' m',f1(c[1])+' m/s',fx(c[2])+' J',fx(c[3])+' J',fx(c[4])+' J'])};
+/* 진자 · 바이킹 (같은 레일 패널에서 바꿔 보기) */
+const MD={c:{lab:'롤러코스터 레일 위의 공',ml:'공의 질량',h:[2,8,1,6]},p:{lab:'실에 매달린 진자',ml:'추의 질량',L:1,h:[.1,.5,.1,.3]},v:{lab:'바이킹',ml:'바이킹의 질량',L:10,h:[2,10,2,8]}};
+let mode='c';const sw={th:0,w:0,th0:0};
+function fx(v){return mode==='p'?(Math.round(v*100)/100).toFixed(2):f1(v)}
+function reset2(){if(mode==='c'){resetC();return}
+ const L=MD[mode].L;s2.m=+$('m2').value;s2.h0=+$('h2').value;$('m2v').textContent=s2.m;$('h2v').textContent=s2.h0;
+ sw.th0=Math.acos(1-s2.h0/L);sw.th=-sw.th0;sw.w=0;s2.run=false;$('go2').textContent='▶ 출발';
+ $('calc2').textContent=`9.8 × ${s2.m} × ${s2.h0} = ${fx(g*s2.m*s2.h0)} J (일정)`}
+function up2(dt){if(mode==='c'){upC(dt);return}if(!s2.run)return;const L=MD[mode].L,st=Math.min(dt,.05)/8;
+ for(let i=0;i<8;i++){sw.w+=-(g/L)*Math.sin(sw.th)*st;sw.th+=sw.w*st;
+  if(Math.abs(sw.th)>sw.th0){sw.th=Math.sign(sw.th)*sw.th0;sw.w=-Math.sign(sw.th)*1e-4}
+  const mag=Math.sqrt(Math.max(0,2*g*(s2.h0-L*(1-Math.cos(sw.th)))))/L;if(mag>.01)sw.w=Math.sign(sw.w||-sw.th)*mag}}
+function draw2(){if(mode==='c'){drawC();return}
+ const x=x2,L=MD[mode].L,R=280,PX=W/2,PY=48,LOW=PY+R,s=R/L,th=sw.th;x.clearRect(0,0,W,H);
+ const GY=mode==='v'?LOW+62:H-14;x.fillStyle='#EADFC8';x.fillRect(0,GY,W,H);
+ // 높이 눈금 (가장 낮은 곳 기준)
+ x.fillStyle='#5E706D';x.font='14px IsYun, sans-serif';x.textAlign='left';x.textBaseline='middle';
+ const hs=MD[mode].h;for(let v=0;v<=hs[1]+1e-9;v+=hs[2]){x.fillText((mode==='p'?v.toFixed(1):v)+' m',8,LOW-v*s)}
+ x.strokeStyle='#D3DEDA';x.lineWidth=1.5;x.beginPath();x.moveTo(60,LOW);x.lineTo(W-20,LOW);x.stroke();
+ // 처음 높이
+ const sy=LOW-s2.h0*s;x.setLineDash([6,6]);x.strokeStyle='#C9A24B';x.lineWidth=2;x.beginPath();x.moveTo(60,sy);x.lineTo(W-20,sy);x.stroke();x.setLineDash([]);
+ x.fillStyle='#A98530';x.textAlign='center';x.fillText('처음 높이',W-80,sy-12);
+ // 지나가는 길
+ x.strokeStyle='rgba(47,111,104,.25)';x.lineWidth=2;x.setLineDash([3,6]);x.beginPath();x.arc(PX,PY,R,Math.PI/2-sw.th0,Math.PI/2+sw.th0);x.stroke();x.setLineDash([]);
+ // 지점 A B C
+ [['A',-sw.th0],['B',0],['C',sw.th0]].forEach(([t,a])=>{const rr=R+(t==='B'?(mode==='v'?70:46):40),px=PX+Math.sin(a)*rr,py=PY+Math.cos(a)*rr+(t==='B'?0:-10);
+  x.fillStyle='#fff';x.strokeStyle='#C9A24B';x.lineWidth=2;x.beginPath();x.arc(px,py,12,0,7);x.fill();x.stroke();x.fillStyle='#A98530';x.fillText(t,px,py+1)});
+ if(mode==='p'){ // 받침대
+  x.strokeStyle='#8AA7A2';x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(PX-150,GY);x.lineTo(PX-150,PY-12);x.lineTo(PX+40,PY-12);x.stroke();
+  x.fillStyle='#8AA7A2';x.fillRect(PX-200,GY-8,100,10);
+  const bx=PX+Math.sin(th)*R,by=PY+Math.cos(th)*R,r=14+s2.m*4;
+  x.strokeStyle='#33403f';x.lineWidth=2;x.beginPath();x.moveTo(PX,PY-12);x.lineTo(bx,by);x.stroke();
+  x.fillStyle='#E9C46A';x.beginPath();x.arc(bx,by,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(bx-r*.35,by-r*.4,r*.25,0,7);x.fill();face(x,bx,by+2,r*.8);
+ }else{ // 바이킹
+  x.strokeStyle='#8AA7A2';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(PX-170,GY);x.lineTo(PX,PY);x.lineTo(PX+170,GY);x.stroke();
+  x.save();x.translate(PX,PY);x.rotate(-th);
+  x.strokeStyle='#5E706D';x.lineWidth=6;[-40,40].forEach(o=>{x.beginPath();x.moveTo(0,0);x.lineTo(o,R-14);x.stroke()});
+  const bw=110+s2.m*10;x.fillStyle='#E27D60';x.beginPath();x.moveTo(-bw,R-30);x.quadraticCurveTo(0,R+70,bw,R-30);x.lineTo(bw-18,R-14);x.lineTo(-bw+18,R-14);x.closePath();x.fill();
+  x.fillStyle='#C9A24B';x.fillRect(-bw*.7,R+4,bw*1.4,6);
+  [-50,0,50].forEach(o=>{x.fillStyle='#F6D9B8';x.beginPath();x.arc(o,R-24,13,0,7);x.fill();face(x,o,R-24,11)});
+  x.restore();x.fillStyle='#33403f';x.beginPath();x.arc(PX,PY,7,0,7);x.fill();}
+ const y=L*(1-Math.cos(th)),Ep=g*s2.m*Math.min(y,s2.h0),tot=g*s2.m*s2.h0,Ek=Math.max(0,tot-Ep),v=Math.sqrt(2*Ek/s2.m);
+ $('r2h').textContent=fx(y)+' m';$('r2v').textContent=f1(v)+' m/s';setB($('b2'),[Ep,Ek,tot],tot);s2.cur=[y,v,Ep,Ek,tot]}
+document.querySelectorAll('#mode2 button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode2 button').forEach(o=>o.classList.toggle('on',o===b));
+ const d=MD[mode],h=$('h2');$('lab2').textContent=d.lab;$('m2l').textContent=d.ml;h.min=d.h[0];h.max=d.h[1];h.step=d.h[2];h.value=d.h[3];reset2();draw2()});
 ['m2','h2'].forEach(i=>$(i).oninput=reset2);
 
 /* ---------- ④ 확인 퀴즈 ---------- */
