@@ -38,6 +38,8 @@ input[type=range]{width:100%;accent-color:var(--theme);height:30px}
 .pill{border:2px solid var(--theme);background:#fff;color:var(--theme);border-radius:999px;padding:8px 18px;font-size:17px;cursor:pointer;min-height:44px}
 .pill.main{background:var(--theme);color:#fff}
 .pill:disabled{opacity:.45}
+.cvw{position:relative}.btns.ov{position:absolute;right:10px;bottom:10px;margin:0;gap:6px}.btns.ov .pill{font-size:15px;padding:5px 12px;min-height:38px}
+@media(max-width:600px){.btns.ov{position:static;margin-top:8px}}
 .bar{display:grid;grid-template-columns:6.2em minmax(0,1fr) 5.4em;align-items:center;gap:8px;margin:6px 0;font-size:15px}
 .trk{height:16px;background:#EEF2F1;border-radius:999px;overflow:hidden}.trk i{display:block;height:100%;width:0;border-radius:999px}
 .bar em{font-style:normal;text-align:right;white-space:nowrap}
@@ -130,12 +132,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;b
 <!-- ③ 에너지 전환 -->
 <section class="panel" id="p2">
  <div class="grid">
-  <div class="card"><div class="ch"><span class="badge">실험 ③</span><span id="lab2">롤러코스터 레일 위의 공</span><div class="seg" id="mode2" style="margin-left:auto"><button class="on" data-m="c">🎢 롤러코스터</button><button data-m="p">🕰 진자</button><button data-m="v">🚢 바이킹</button></div></div><canvas id="c2"></canvas></div>
+  <div class="card"><div class="ch"><span class="badge">실험 ③</span><span id="lab2">롤러코스터 레일 위의 공</span><div class="seg" id="mode2" style="margin-left:auto"><button class="on" data-m="c">🎢 롤러코스터</button><button data-m="p">🕰 진자</button><button data-m="v">🚢 바이킹</button></div></div><div class="cvw"><canvas id="c2"></canvas><div class="btns ov"><button class="pill main" id="go2">▶ 출발</button><button class="pill" id="rs2">↺ 처음으로</button><button class="pill" id="rec2">✎ 기록하기</button></div></div></div>
   <div class="card">
    <div class="ctl"><label><span id="m2l">공의 질량</span> <span><b id="m2v">1</b> kg</span></label><input type="range" id="m2" min="1" max="3" step="1" value="1"></div>
    <div class="ctl"><label>출발 높이 <span><b id="h2v">6</b> m</span></label><input type="range" id="h2" min="2" max="8" step="1" value="6"></div>
    <div class="fm">역학적 에너지 = 위치에너지 + 운동에너지<div class="calc" id="calc2"></div></div>
-   <div class="btns"><button class="pill main" id="go2">▶ 출발</button><button class="pill" id="rs2">↺ 처음으로</button><button class="pill" id="rec2">✎ 기록하기</button></div>
    <div class="ro"><span>현재 높이 <b id="r2h">6.0 m</b></span><span>속력 <b id="r2v">0.0 m/s</b></span></div>
    <div id="b2"></div>
    <div class="msg">공기 저항과 마찰은 무시해요.</div>
