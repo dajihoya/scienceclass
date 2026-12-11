@@ -177,7 +177,6 @@ const gap = 0.25;
 for (const [start, nm] of [[-Math.PI / 2 + gap, 'commutator_A'], [Math.PI / 2 + gap, 'commutator_B']])
   add(nm, new THREE.CylinderGeometry(CR, CR, 0.05, 32, 1, false, start, Math.PI - 2 * gap).rotateZ(Math.PI / 2), M.brass, CX, CY, 0, coil);
 add('commutator_core', cylX(CR - 0.004, 0.05), M.plastic, CX, CY, 0, coil);
-label('정류자', [CX, CY + 0.075, 0], '#7a5a10', 0.04);
 
 // 브러시
 for (const s of [1, -1]) {
@@ -187,7 +186,6 @@ for (const s of [1, -1]) {
   add('brush_post', new THREE.CylinderGeometry(0.005, 0.005, CY - T), M.steel, CX, T + (CY - T) / 2, bz + s * 0.04);
   add('brush_terminal', new THREE.CylinderGeometry(0.012, 0.012, 0.012), M.steel, CX, T + 0.006, bz + s * 0.04);
 }
-label('브러시', [CX + 0.06, CY + 0.03, 0.09], '#333', 0.035);
 
 // 전지 (+ : −z 쪽, − : +z 쪽)
 const BX = 0.46, BY = T + 0.035;
@@ -225,10 +223,17 @@ const lC = label('코일', [-X1 - 0.05, CY - 0.03, Z1], '#a0522d', 0.035);
 
 stage.setObject(root);
 // ---- 회전 애니메이션 (정류자 덕분에 N극 쪽 변은 늘 위로, S극 쪽 변은 늘 아래로 힘을 받음) ----
-let th = 0, run = false, last = performance.now();
+// 회전 방향 표시 (축 끝의 둥근 화살표)
+{ const xA = -0.25, r = 0.07, pts = [];
+  for (let i = 0; i <= 40; i++) { const f = -1.5 * Math.PI * i / 40; pts.push([xA, CY + r * Math.cos(f), r * Math.sin(f)]); }
+  add('spin_arc', tube(pts, 0.006), M.brass);
+  const e = pts[pts.length - 1]; arrow('spin_head', e, [e[0], e[1] + 0.035, e[2]], M.brass, 0.006);
+  label('회전 방향', [xA - 0.02, CY + r + 0.05, 0], '#B07A10', 0.035); }
+let th = 0, run = true, last = performance.now();
 const btn = document.getElementById('play'), st = document.getElementById('st');
 btn.onclick = () => { run = !run; btn.classList.toggle('on', run); btn.textContent = run ? '⏹ 스위치 끄기' : '⚡ 스위치 켜기'; st.textContent = run ? '전류가 흐르면 코일이 계속 한 방향으로 돌아요' : '스위치를 켜 보세요'; };
-document.getElementById('rs').onclick = () => { th = 0; run = false; btn.classList.remove('on'); btn.textContent = '⚡ 스위치 켜기'; st.textContent = '스위치를 켜 보세요'; place(); };
+btn.classList.add('on'); btn.textContent = '⏹ 스위치 끄기'; st.textContent = '전류가 흐르면 코일이 계속 한 방향으로 돌아요';
+document.getElementById('rs').onclick = () => { th = 0; place(); };
 function place() {
   rotor.rotation.x = -th;
   const yA = CY + Z1 * Math.sin(th), zA = Z1 * Math.cos(th);
