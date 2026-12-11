@@ -33,6 +33,8 @@ h1 .dot{color:var(--gold);}
 .card h2 .badge{background:var(--gold);color:var(--white);font-size:14px;padding:3px 10px;border-radius:999px;}
 canvas{display:block;width:100%;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;}
 .col{display:flex;flex-direction:column;gap:16px;}
+.swPair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-bottom:16px;}.swPair>*{min-width:0}.swPow{margin-bottom:16px;}
+@media (max-width:700px){.swPair{grid-template-columns:1fr;}}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
 .btn{font-family:inherit;font-size:17px;border:2px solid var(--green);background:var(--white);color:var(--green);padding:9px 16px;border-radius:999px;cursor:pointer;min-height:46px;}
 .btn.on{background:var(--green);color:var(--white);}
@@ -245,8 +247,7 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
 </section>
 
 <section class="panel" id="p3">
-  <div class="grid">
-    <div class="col">
+  <div class="swPair">
     <div class="card">
       <h2>위에서 내려다본 모습 <span class="badge">나침반을 끌어서 옮겨 보세요</span></h2>
       <canvas id="swCv"></canvas>
@@ -254,14 +255,12 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
       <div class="hint">도선이 판을 수직으로 뚫고 지나가요. ⊙ 판 위로 나오는 전류 · ⊗ 판 아래로 들어가는 전류</div>
     </div>
     <div class="card">
-      <h2>앞에서 본 모습 <span class="badge">위의 실험과 함께 바뀌어요</span></h2>
+      <h2>앞에서 본 모습 <span class="badge">왼쪽 실험과 함께 바뀌어요</span></h2>
       <canvas id="swFv"></canvas>
       <div class="hint">판을 앞에서 비스듬히 본 모습이에요. 도선을 따라 흐르는 전류와, 도선을 둘러싼 동심원 모양의 자기장을 함께 볼 수 있어요.</div>
     </div>
-    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>도선을 중심으로 한 <b>동심원</b> 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 전류 방향 → 네 손가락: 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
-    <div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="sw"></div></div>
-    </div>
-    <div class="col">
+  </div>
+  <div class="swPow">
       <div class="card">
         <h2>전원 장치</h2>
         <div class="ctrl" style="margin-top:0">
@@ -274,6 +273,13 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
         </div>
         <div class="stats" id="swStats"></div>
       </div>
+  </div>
+  <div class="grid">
+    <div class="col">
+    <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>도선을 중심으로 한 <b>동심원</b> 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 전류 방향 → 네 손가락: 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
+    <div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="sw"></div></div>
+    </div>
+    <div class="col">
       <div class="card note">
         <h2>오른손으로 자기장 방향 찾기</h2>
         <svg class="hand" id="swHand" viewBox="0 0 300 260"></svg>
