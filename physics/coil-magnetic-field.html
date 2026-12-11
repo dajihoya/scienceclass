@@ -253,6 +253,11 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
       <div class="ctrl"><button class="btn" id="swLine">자기력선 보기</button><button class="btn" id="swAdd">나침반 추가</button><button class="btn" id="swReset">처음 배치로</button></div>
       <div class="hint">도선이 판을 수직으로 뚫고 지나가요. ⊙ 판 위로 나오는 전류 · ⊗ 판 아래로 들어가는 전류</div>
     </div>
+    <div class="card">
+      <h2>앞에서 본 모습 <span class="badge">위의 실험과 함께 바뀌어요</span></h2>
+      <canvas id="swFv"></canvas>
+      <div class="hint">판을 앞에서 비스듬히 본 모습이에요. 도선을 따라 흐르는 전류와, 도선을 둘러싼 동심원 모양의 자기장을 함께 볼 수 있어요.</div>
+    </div>
     <div class="card"><h2>이 도선의 자기장 정리</h2><div class="sumx"><div class="sm"><span>모양</span><div>도선을 중심으로 한 <b>동심원</b> 모양</div></div><div class="sm"><span>방향</span><div>엄지손가락: 전류 방향 → 네 손가락: 자기장 방향</div></div><div class="sm"><span>세기</span><div>전류가 셀수록, 도선에 가까울수록 세다</div></div></div></div>
     <div class="card"><h2>한눈에 보는 비교 정리 <span class="badge">지금 보는 도선은 색칠돼 있어요</span></h2><div class="cmpBox" data-col="sw"></div></div>
     </div>
@@ -930,7 +935,7 @@ function Sim(o){
   $('Reset').onclick=reset;
   $('CB').onclick=function(){var c=$('Cc');c.classList.toggle('show');this.textContent=c.classList.contains('show')?'결과 숨기기':'결과 보기';};
   fit();reset();ui();
-  sims.push({cv:cv,frame:frame,fit:fit});}
+  sims.push({cv:cv,frame:frame,fit:fit,S:S,p:p});}
 function sym(ctx,x,y,s){ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fillStyle=CU;ctx.fill();ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#fff';ctx.fill();
   ctx.fillStyle=ctx.strokeStyle='#1F3A5F';if(s>0){ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fill();}else if(s<0){ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();}}
 function circ(r){var a=[];for(var i=0;i<=96;i++){var t=i/96*Math.PI*2;a.push([r*Math.cos(t),r*Math.sin(t)]);}return a;}
@@ -984,8 +989,45 @@ function coil(){var st=window.__coilSt;if(!st||!coH)return;var r=st.dir>0,k=Stri
   var t='';for(var x=62;x<=238;x+=22)t+='<path d="M'+x+' 102 A9 36 0 0 0 '+x+' 174" fill="none" stroke="'+CU+'" stroke-width="4" opacity=".45"/><path d="M'+x+' 102 A9 36 0 0 1 '+x+' 174" fill="none" stroke="'+CU+'" stroke-width="4"/>';
   coH.innerHTML=cap('옆에서 본 모습')+t+hand(r?90:-90,150,138,FLD,CUR)+
    '<text x="'+(r?286:14)+'" y="146" text-anchor="middle" font-size="24" fill="#D9534F">N</text><text x="'+(r?14:286)+'" y="146" text-anchor="middle" font-size="24" fill="#2F5D8C">S</text>';}
-function loop(){coil();sims.forEach(function(s){if(s.cv.offsetParent!==null)s.frame();});requestAnimationFrame(loop);}
-window.addEventListener('resize',function(){sims.forEach(function(s){s.fit();});});
+
+// 직선 도선: 앞에서 본 모습 (위에서 본 실험과 같은 상태를 보여 줌)
+var FV=(function(){var cv=document.getElementById('swFv');if(!cv)return null;var ctx=cv.getContext('2d'),W=640,H=380,CX=320,CY=250,K=0.3;
+  function fit(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}fit();
+  function sim(){for(var i=0;i<sims.length;i++)if(sims[i].p==='sw')return sims[i].S;return null;}
+  function ell(r,a0,a1){ctx.beginPath();ctx.ellipse(CX,CY,r,r*K,0,a0,a1);}
+  function tri(x,y,ang,col,s){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.75);ctx.lineTo(-s*.7,s*.75);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.restore();}
+  function compass(a,r,S){var x=CX+r*Math.cos(a),y=CY+r*K*Math.sin(a),dx,dy;
+    if(S.on){dx=Math.sin(a)*S.dir;dy=-Math.cos(a)*K*S.dir;}else{dx=0;dy=-K;}   // 켜지면 동심원을 따라, 꺼지면 북쪽(뒤쪽)
+    var L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;var len=13+5*Math.abs(dx);
+    ctx.beginPath();ctx.ellipse(x,y,20,20*K+5,0,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#1F3A5F';ctx.stroke();
+    ctx.lineCap='round';ctx.lineWidth=4;ctx.strokeStyle='#A9B3C2';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-dx*len,y-dy*len);ctx.stroke();
+    ctx.strokeStyle='#D9534F';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx*len,y+dy*len);ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,2.5,0,7);ctx.fillStyle='#CBA258';ctx.fill();}
+  function draw(){var S=sim();if(!S)return;var on=S.on,d=S.dir,a=on?Math.min(1,.35+.22*S.lv):0;
+    ctx.fillStyle='#FFFDF8';ctx.fillRect(0,0,W,H);
+    // 판
+    ctx.beginPath();ctx.moveTo(CX-270,CY);ctx.lineTo(CX-140,CY-82);ctx.lineTo(CX+270,CY-82);ctx.lineTo(CX+140,CY+82);ctx.closePath();
+    ctx.beginPath();ctx.ellipse(CX,CY,285,95,0,0,7);ctx.fillStyle='#F3E9D6';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#E2D3B6';ctx.stroke();
+    ctx.font='15px IsYun,sans-serif';ctx.fillStyle='#8A7A5C';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('판 (뒤쪽이 북쪽)',CX+150,CY-78);
+    var R=[70,135,200];
+    // 뒤쪽 반원 (도선 뒤)
+    if(on)R.forEach(function(r){ell(r,Math.PI,2*Math.PI);ctx.strokeStyle='rgba(47,93,140,'+a+')';ctx.lineWidth=3;ctx.stroke();tri(CX,CY-r*K,d>0?Math.PI:0,'rgba(47,93,140,'+a+')',8);});
+    compass(-Math.PI/2,135,S);
+    // 도선 아래쪽(판 밑) 부분
+    ctx.fillStyle=CU;ctx.fillRect(CX-6,CY,12,H-CY);
+    // 앞쪽 반원
+    if(on)R.forEach(function(r){ell(r,0,Math.PI);ctx.strokeStyle='rgba(47,93,140,'+a+')';ctx.lineWidth=3;ctx.stroke();tri(CX,CY+r*K,d>0?0:Math.PI,'rgba(47,93,140,'+a+')',9);});
+    [0,Math.PI].forEach(function(q){compass(q,135,S);});
+    // 도선 위쪽 부분
+    ctx.fillStyle=CU;ctx.fillRect(CX-6,14,12,CY-14);ctx.beginPath();ctx.ellipse(CX,CY,8,3,0,0,7);ctx.fill();
+    compass(Math.PI/2,135,S);
+    if(on){[60,150].forEach(function(y){tri(CX,y,d>0?-Math.PI/2:Math.PI/2,CUR,11);});
+      ctx.font='17px IsYun,sans-serif';ctx.fillStyle=CUR;ctx.textAlign='left';ctx.fillText('전류 '+(d>0?'↑ 위로':'↓ 아래로'),CX+18,40);
+      ctx.fillStyle=FLD;ctx.textAlign='left';ctx.fillText(d>0?'자기장: 위에서 볼 때 시계 반대 방향':'자기장: 위에서 볼 때 시계 방향',16,H-22);}
+    else{ctx.font='17px IsYun,sans-serif';ctx.fillStyle='#8A93A6';ctx.textAlign='left';ctx.fillText('스위치를 켜 보세요',16,H-22);}}
+  return {draw:draw,fit:fit,cv:cv};})();
+function loop(){coil();sims.forEach(function(s){if(s.cv.offsetParent!==null)s.frame();});if(FV&&FV.cv.offsetParent!==null)FV.draw();requestAnimationFrame(loop);}
+window.addEventListener('resize',function(){sims.forEach(function(s){s.fit();});if(FV)FV.fit();});
 requestAnimationFrame(loop);
 })();
 </script>
