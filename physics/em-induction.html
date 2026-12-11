@@ -121,7 +121,7 @@ canvas{display:block;width:100%;aspect-ratio:1000/600;touch-action:none}
       <div class="card">
         <h2>🔍 관찰해 보기</h2>
         <div class="status" id="st1"></div>
-        <div class="legend"><span><i style="background:#F2A93B"></i>유도 전류</span><span><i style="background:#E05D5D"></i>N극</span><span><i style="background:#4A7BD0"></i>S극</span></div>
+        <div class="legend"><span><i style="background:#2FA36B"></i>자기력선</span><span><i style="background:#F2A93B"></i>유도 전류</span><span><i style="background:#E05D5D"></i>N극</span><span><i style="background:#4A7BD0"></i>S극</span></div>
       </div>
       <div class="card mission">
         <h2>📝 탐구 미션</h2>
@@ -141,7 +141,7 @@ canvas{display:block;width:100%;aspect-ratio:1000/600;touch-action:none}
   <!-- ② 발전기 -->
   <div id="s-gen" class="grid" hidden>
     <div>
-      <div class="stage"><canvas id="cv2"></canvas></div>
+      <div class="stage"><iframe id="gen3d" src="generator-3d.html" title="발전기 3D 모형" style="display:block;width:100%;aspect-ratio:4/3;border:0"></iframe><canvas id="cv2" style="aspect-ratio:1000/130;border-top:2px solid #E5EDF2"></canvas></div>
       <div class="ctrl">
         <div class="seg" id="segW"><span>손잡이 돌리기</span><button data-w="0" class="on">멈춤</button><button data-w="2.2">천천히</button><button data-w="6">빠르게</button></div>
         <button class="btn" id="bReset2">↺ 처음으로</button>
@@ -164,7 +164,7 @@ canvas{display:block;width:100%;aspect-ratio:1000/600;touch-action:none}
           <li id="g2">② 손잡이를 더 빠르게 돌려 보기<div class="res">✔ 빠르게 돌릴수록 유도 전류가 세져서 전구가 더 밝아져요.</div></li>
           <li id="g3">③ 돌리다가 멈춰 보기<div class="res">✔ 코일이 멈추면 코일 속 자기장이 변하지 않아 전류가 흐르지 않고 전구가 꺼져요.</div></li>
         </ul>
-        <div class="final" id="fin2">🎉 미션 성공! <b>발전기</b>는 전동기와 구조가 같아요. 전자기 유도를 이용해 <b>역학적 에너지를 전기 에너지로</b> 전환하는 장치예요. 손잡이는 직접 끌어서 돌려도 돼요.</div>
+        <div class="final" id="fin2">🎉 미션 성공! <b>발전기</b>는 전동기와 구조가 같아요. 전자기 유도를 이용해 <b>역학적 에너지를 전기 에너지로</b> 전환하는 장치예요. 3D 모형은 손가락으로 끌어서 여러 방향에서 볼 수 있어요.</div>
       </div>
       <div class="card">
         <h2>🏠 생활 속 전자기 유도</h2>
@@ -189,7 +189,8 @@ canvas{display:block;width:100%;aspect-ratio:1000/600;touch-action:none}
 const $=id=>document.getElementById(id);
 const W=1000,H=600;
 function setup(cv){const c=cv.getContext('2d');function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.width*0.6*d);c.setTransform(cv.width/W,0,0,cv.height/H,0,0);}return {c,fit};}
-const A=setup($('cv1')),B=setup($('cv2'));
+const A=setup($('cv1'));
+const B=(function(){const cv=$('cv2'),c=cv.getContext('2d');return {c,fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.width*0.13*d);c.setTransform(cv.width/1000,0,0,cv.height/130,0,0);}};})();
 const g=A.c,h=B.c;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800);}
 function pt(cv,e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
@@ -237,6 +238,40 @@ function drawCoil(back){
     if(back)g.ellipse(x,CY,13,74,0,Math.PI/2,Math.PI*1.5);else g.ellipse(x,CY,13,74,0,-Math.PI/2,Math.PI/2);
     g.strokeStyle=back?'#9C5A26':'#D9884A';g.lineWidth=back?4:5;g.stroke();}
 }
+/* 자기력선 (막대자석 주위) — 자석 기준 좌표로 한 번만 계산 */
+const FL=(function(){
+  const a=[-14,0],b=[-ML+14,0],out=[];
+  function fld(x,y){let dx=x-a[0],dy=y-a[1],r=Math.pow(dx*dx+dy*dy,1.5)+1e-6,fx=dx/r,fy=dy/r;
+    dx=x-b[0];dy=y-b[1];r=Math.pow(dx*dx+dy*dy,1.5)+1e-6;fx-=dx/r;fy-=dy/r;const m=Math.hypot(fx,fy);return [fx/m,fy/m];}
+  [0,7,14,22,31,42,56,74,98,128].forEach(d=>[1,-1].forEach(sg=>{if(d===0&&sg<0)return;
+    const t=sg*d*Math.PI/180;let x=a[0]+10*Math.cos(t),y=a[1]+10*Math.sin(t);const P=[[x,y]];
+    for(let i=0;i<900;i++){const f=fld(x,y);x+=f[0]*4;y+=f[1]*4;P.push([x,y]);
+      if(Math.hypot(x-b[0],y-b[1])<10||x>900||x<-1200||Math.abs(y)>420)break;}
+    out.push(P);}));
+  return out;
+})();
+function fieldCount(){
+  const x1=S1.mx-ML,inside=x1<CX&&S1.mx>CX;let n=0;const hit=[];
+  FL.forEach((P,k)=>{let c=0;for(let i=1;i<P.length;i++){const xa=S1.mx+P[i-1][0],xb=S1.mx+P[i][0];
+    if((xa-CX)*(xb-CX)<=0&&xa!==xb){const y=P[i-1][1]+(P[i][1]-P[i-1][1])*(CX-xa)/(xb-xa);if(Math.abs(y)<70)c++;}}
+    hit[k]=c>0||inside;n+=c;});
+  return {n:inside?Math.max(0,FL.length-n):n,hit};
+}
+function drawField(fc){
+  g.save();g.beginPath();g.rect(0,0,W,486);g.clip();g.lineCap='round';g.lineJoin='round';
+  FL.forEach((P,k)=>{const on=fc.hit[k];g.strokeStyle=on?'rgba(47,163,107,.85)':'rgba(47,163,107,.28)';g.lineWidth=on?3:2;
+    g.beginPath();P.forEach((p,i)=>{const x=S1.mx+p[0],y=CY+p[1];i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
+    // 귀여운 화살표 (N극 → S극)
+    let i=Math.min(P.length-2,Math.floor(P.length*0.5));let px=S1.mx+P[i][0],py=CY+P[i][1];
+    if(px<20||px>980||py<10||py>480){i=Math.min(P.length-2,28);px=S1.mx+P[i][0];py=CY+P[i][1];}
+    let dx=P[i+1][0]-P[i][0],dy=P[i+1][1]-P[i][1];const m=Math.hypot(dx,dy)||1;dx=dx/m*S1.pole;dy=dy/m*S1.pole;
+    g.fillStyle=on?'#2FA36B':'rgba(47,163,107,.45)';g.beginPath();g.moveTo(px+dx*9,py+dy*9);g.lineTo(px-dx*6-dy*6,py-dy*6+dx*6);g.lineTo(px-dx*6+dy*6,py-dy*6-dx*6);g.closePath();g.fill();});
+  g.restore();
+}
+function magFace(){const x=S1.mx-ML/2,y=CY;g.fillStyle='#fff';
+  [[-14],[14]].forEach(([k])=>{g.fillStyle='#2E3445';g.beginPath();g.ellipse(x+k,y-4,3.6,4.6,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+k+1.2,y-5.6,1.3,0,7);g.fill();});
+  g.fillStyle='rgba(255,190,200,.9)';[[-24],[24]].forEach(([k])=>{g.beginPath();g.ellipse(x+k,y+5,5,3,0,0,7);g.fill();});
+  g.strokeStyle='#2E3445';g.lineWidth=2;g.lineCap='round';g.beginPath();g.arc(x,y+2,4.5,0.15*Math.PI,0.85*Math.PI);g.stroke();g.lineCap='butt';}
 function drawMagnet(){
   const x1=S1.mx-ML,y1=CY-MH/2,front=S1.pole===1?'N':'S',back=front==='N'?'S':'N';
   const col=p=>p==='N'?'#E05D5D':'#4A7BD0';
@@ -252,8 +287,9 @@ function draw1(){
   g.clearRect(0,0,W,H);
     const full=PATH.concat(PATH2);wire(g,full);
   dots(g,full,S1.ph,S1.needle);
-  drawCoil(true);drawMagnet();drawCoil(false);
-  g.fillStyle='#8A6A4F';g.font='18px Jua';g.textAlign='center';g.textBaseline='top';g.fillText('코일 ('+S1.n+'회 감음)',CX,CY+84);
+  const fc=fieldCount();S1.fc=fc.n;drawField(fc);
+  drawCoil(true);drawMagnet();magFace();drawCoil(false);
+  {const t='코일 '+S1.n+'회 · 지나는 자기력선 '+fc.n+'개';g.font='18px Jua';const w=g.measureText(t).width+28;g.fillStyle='#fff';rr(g,CX-w/2,CY+82,w,32,16);g.fill();g.strokeStyle='#9ED6AE';g.lineWidth=2;g.stroke();g.fillStyle='#24724A';g.textAlign='center';g.textBaseline='middle';g.fillText(t,CX,CY+99);}
   galv(g,620,120,S1.needle,'검류계');
   if(!S1.touched){g.fillStyle='#2B5D7A';g.font='19px Jua';g.textAlign='center';g.fillText('👆 자석을 끌어서 움직여 보세요',S1.mx-ML/2,CY-MH/2-34);}
   graph(g,40,492,920,96,S1.hist,'유도 전류 ( + / − ) — 시간에 따른 변화');
@@ -264,7 +300,7 @@ function status1(){
   const pole=S1.pole===1?'N극':'S극';let t;
   if(!moving){t=a<0.04?(Math.abs(u)<150?'자석이 코일 속에 <b>멈춰 있어요</b>. 코일 속 자기장이 변하지 않아서 <b>전류가 흐르지 않아요</b>.':'자석이 멈춰 있어요. 검류계 바늘이 <b>0</b>을 가리켜요.'):'바늘이 0으로 돌아가고 있어요.';}
   else{const near=(u<0&&v>0)||(u>0&&v<0);
-    t=pole+'이 코일에 <b>'+(near?'가까워지고':'멀어지고')+' 있어요</b> → 코일 속 자기장이 변해서 <b>유도 전류</b>가 흘러요. 바늘: <b>'+(S1.needle>0?'+ 쪽':'− 쪽')+'</b>'+(a>0.7?' (아주 세게!)':a<0.25?' (약하게)':'');}
+    t=pole+'이 코일에 <b>'+(near?'가까워지고':'멀어지고')+' 있어요</b> → 코일 속을 지나는 <b>자기력선 수가 '+(near?'늘어나요':'줄어들어요')+'</b>. 자기장이 변해서 <b>유도 전류</b>가 흘러요. 바늘: <b>'+(S1.needle>0?'+ 쪽':'− 쪽')+'</b>'+(a>0.7?' (아주 세게!)':a<0.25?' (약하게)':'');}
   if(t!==msg1){msg1=t;$('st1').innerHTML=t;}
 }
 function step1(dt){
@@ -298,64 +334,11 @@ document.querySelectorAll('#segSp button').forEach(b=>b.onclick=()=>{document.qu
 document.querySelectorAll('#segN button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segN button').forEach(x=>x.classList.toggle('on',x===b));S1.n=+b.dataset.n;S1.chN=true;});
 $('bReset1').onclick=()=>{Object.assign(S1,{mx:300,pv:300,pole:1,target:null,needle:0,v:0});S1.hist.fill(0);};
 
-/* ========== ② 발전기 (전동기와 같은 구조: 자석 사이에서 코일이 회전) ========== */
-const S2={th:0,w:0,tw:0,drag:null,emf:0,bright:0,hist:new Array(240).fill(0),pk:0,lit:false};
-const GX=440,GY=265,CA=92,CZ=100,KR=54;
-function Q(x,y,z){return [GX+x-0.45*z,GY-y+0.3*z];}
-const KP=Q(0,0,265),KX=KP[0],KY=KP[1];
-function pl(c,pts,fill,stroke,lw){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||2.5;c.lineJoin='round';c.stroke();}}
-function mbox(x0,x1,col,top,side,lab){
-  const y0=-110,y1=110,z0=-120,z1=120,L='#2E3445';
-  pl(h,[Q(x0,y1,z1),Q(x1,y1,z1),Q(x1,y1,z0),Q(x0,y1,z0)],top,L);
-  pl(h,[Q(x1,y0,z1),Q(x1,y0,z0),Q(x1,y1,z0),Q(x1,y1,z1)],side,L);
-  pl(h,[Q(x0,y0,z1),Q(x1,y0,z1),Q(x1,y1,z1),Q(x0,y1,z1)],col,L);
-  const p=Q((x0+x1)/2,0,z1);h.fillStyle='#fff';h.font='44px Jua';h.textAlign='center';h.textBaseline='middle';h.fillText(lab,p[0],p[1]);
-}
-function seg3(a,b,col,lw){const p=Q(...a),q=Q(...b);h.strokeStyle=col;h.lineWidth=lw;h.lineCap='round';h.beginPath();h.moveTo(p[0],p[1]);h.lineTo(q[0],q[1]);h.stroke();h.lineCap='butt';}
-function ring(z,r,col){const p=Q(0,0,z);h.fillStyle=col;h.strokeStyle='#2E3445';h.lineWidth=2.5;h.beginPath();h.arc(p[0],p[1],r,0,7);h.fill();h.stroke();}
-function draw2(){
-  h.clearRect(0,0,W,H);
-  const th=S2.th,c=Math.cos(th),s=Math.sin(th);
-  mbox(175,255,'#4A7BD0','#6F94E6','#3A62BA','S');
-  // 자기장 (N → S)
-  h.globalAlpha=0.55;
-  for(const yy of [-70,0,70]){const p=Q(-170,yy,0),q=Q(170,yy,0);h.strokeStyle='#2FA36B';h.lineWidth=2;h.setLineDash([8,7]);h.beginPath();h.moveTo(p[0],p[1]);h.lineTo(q[0],q[1]);h.stroke();h.setLineDash([]);
-    h.fillStyle='#2FA36B';h.beginPath();h.moveTo(q[0],q[1]);h.lineTo(q[0]-12,q[1]-6);h.lineTo(q[0]-12,q[1]+6);h.fill();}
-  h.globalAlpha=1;
-  // 회전축
-  seg3([0,0,-150],[0,0,200],'#8C97A3',9);
-  // 코일 (여러 번 감은 사각형 고리)
-  for(let k=0;k<4;k++){const a=CA-k*4,zz=CZ-k*4;
-    const A=[a*c,a*s,-zz],B=[a*c,a*s,zz],C=[-a*c,-a*s,zz],D=[-a*c,-a*s,-zz];
-    const col=k%2?'#D9884A':'#C77B3A';
-    seg3(A,D,col,4);seg3(A,B,col,4);seg3(D,C,col,4);seg3(B,C,col,4);}
-  // 코일 → 고리
-  seg3([CA*c*0.25,CA*s*0.25,CZ],[0,0,170],'#C77B3A',3);seg3([-CA*c*0.25,-CA*s*0.25,CZ],[0,0,200],'#C77B3A',3);
-  mbox(-255,-175,'#E05D5D','#F17C7C','#C94646','N');
-  // 고리와 브러시
-  ring(170,17,'#E3B04B');ring(200,17,'#E3B04B');
-  const r1=Q(0,0,170),r2=Q(0,0,200);
-  h.fillStyle='#5F6B7A';[r1,r2].forEach(p=>{h.fillRect(p[0]-6,p[1]+15,12,22);});
-  // 손잡이 바퀴
-  seg3([0,0,200],[0,0,265],'#8C97A3',9);
-  h.fillStyle='#E9EEF2';h.strokeStyle='#2E3445';h.lineWidth=3;h.beginPath();h.arc(KX,KY,KR,0,7);h.fill();h.stroke();
-  for(let i=0;i<4;i++){const a=th+i*Math.PI/2;h.strokeStyle='#9AA8B5';h.lineWidth=4;h.beginPath();h.moveTo(KX,KY);h.lineTo(KX+Math.cos(a)*(KR-6),KY-Math.sin(a)*(KR-6));h.stroke();}
-  const hx=KX+Math.cos(th)*(KR-12),hy=KY-Math.sin(th)*(KR-12);
-  h.fillStyle='#E9B949';h.beginPath();h.arc(hx,hy,15,0,7);h.fill();h.stroke();
-  h.fillStyle='#5F6B7A';h.font='17px Jua';h.textAlign='center';h.textBaseline='top';
-  h.fillText('손잡이',KX,KY+KR+6);h.fillText('브러시',r1[0]+52,r1[1]+22);
-  h.fillStyle='#8A6A4F';h.fillText('코일',GX+40,GY-CA-62);
-  // 전구 회로
-  const P1=[[r1[0],r1[1]+37],[r1[0],470],[930,470],[930,150],[880,150]],P2=[[r2[0],r2[1]+37],[r2[0],452],[900,452],[900,170],[860,170],[860,158]];
-  wire(h,P1);wire(h,P2);dots(h,P1,S2.ph||0,S2.emf);dots(h,P2,-(S2.ph||0),S2.emf);
-  const b=S2.bright;
-  if(b>0.02){const gr=h.createRadialGradient(860,112,10,860,112,40+90*b);gr.addColorStop(0,'rgba(255,214,90,'+(0.75*b)+')');gr.addColorStop(1,'rgba(255,214,90,0)');h.fillStyle=gr;h.beginPath();h.arc(860,112,40+90*b,0,7);h.fill();}
-  h.fillStyle=b>0.02?'rgb(255,'+Math.round(240-20*b)+','+Math.round(200-150*b)+')':'#F4F6F8';h.strokeStyle='#2E3445';h.lineWidth=3;
-  h.beginPath();h.arc(860,112,30,0,7);h.fill();h.stroke();
-  h.fillStyle='#9AA8B5';h.fillRect(846,140,28,18);h.strokeRect(846,140,28,18);
-  h.fillStyle='#5F6B7A';h.font='18px Jua';h.textAlign='center';h.textBaseline='bottom';h.fillText('전구',860,74);
-  graph(h,40,492,920,96,S2.hist,'유도 전류 — 코일이 반 바퀴 돌 때마다 방향이 바뀌어요');
-}
+/* ========== ② 발전기 (3D 모형은 generator-3d.html) ========== */
+const S2={w:0,emf:0,bright:0,hist:new Array(240).fill(0),pk:0,lit:false};
+const gen=$('gen3d');
+addEventListener('message',e=>{const d=e.data&&e.data.gen;if(!d)return;S2.w=d.w;S2.emf=d.emf;S2.bright=d.br;});
+function draw2(){h.clearRect(0,0,1000,130);graph(h,10,8,980,114,S2.hist,'유도 전류 — 코일이 반 바퀴 돌 때마다 방향이 바뀌어요');}
 let msg2='';
 function status2(){
   const w=Math.abs(S2.w);let t;
@@ -365,10 +348,6 @@ function status2(){
   $('e1').classList.toggle('on',w>0.15);$('e2').classList.toggle('on',S2.bright>0.05);$('e3').classList.toggle('on',S2.bright>0.05);
 }
 function step2(dt){
-  if(!S2.drag){S2.w+=(S2.tw-S2.w)*Math.min(1,dt*(S2.tw?2.5:1.5));S2.th+=S2.w*dt;}
-  S2.emf=Math.max(-1,Math.min(1,0.17*S2.w*Math.cos(S2.th)));
-  const tb=Math.min(1,Math.abs(S2.w)*0.17*0.75);S2.bright+=(tb-S2.bright)*Math.min(1,dt*4);
-  S2.ph=(S2.ph||0)+S2.emf*dt*260;
   S2.hist.push(S2.emf);S2.hist.shift();
   const w=Math.abs(S2.w);S2.pk=Math.max(S2.pk*0.999,w);
   if(S2.bright>0.25){S2.lit=true;done('g1','fin2',M2);}
@@ -376,14 +355,9 @@ function step2(dt){
   if(S2.lit&&w<0.1&&S2.bright<0.05)done('g3','fin2',M2);
 }
 const M2=['g1','g2','g3'];
-const cv2=$('cv2');
-cv2.addEventListener('pointerdown',e=>{const p=pt(cv2,e);if(Math.hypot(p.x-KX,p.y-KY)<KR+40){S2.drag={a:Math.atan2(KY-p.y,p.x-KX),t:performance.now()};S2.tw=0;segW(0);cv2.setPointerCapture(e.pointerId);}});
-cv2.addEventListener('pointermove',e=>{if(!S2.drag)return;const p=pt(cv2,e),a=Math.atan2(KY-p.y,p.x-KX),now=performance.now();let d=a-S2.drag.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
-  const dt=Math.max(0.008,(now-S2.drag.t)/1000);S2.th+=d;S2.w=S2.w*0.6+Math.max(-9,Math.min(9,d/dt))*0.4;S2.drag.a=a;S2.drag.t=now;});
-['pointerup','pointercancel'].forEach(k=>cv2.addEventListener(k,()=>{S2.drag=null;}));
 function segW(v){document.querySelectorAll('#segW button').forEach(x=>x.classList.toggle('on',+x.dataset.w===v));}
-document.querySelectorAll('#segW button').forEach(b=>b.onclick=()=>{S2.tw=+b.dataset.w;segW(S2.tw);});
-$('bReset2').onclick=()=>{Object.assign(S2,{th:0,w:0,tw:0,bright:0,emf:0,pk:0});S2.hist.fill(0);segW(0);};
+document.querySelectorAll('#segW button').forEach(b=>b.onclick=()=>{const v=+b.dataset.w;segW(v);gen.contentWindow.postMessage({genW:v},'*');});
+$('bReset2').onclick=()=>{Object.assign(S2,{w:0,bright:0,emf:0,pk:0});S2.hist.fill(0);segW(0);gen.contentWindow.postMessage({genReset:1},'*');};
 
 /* ========== 탭 ========== */
 let mode='coil';
