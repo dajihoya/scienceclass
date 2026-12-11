@@ -33,7 +33,7 @@ h1 .dot{color:var(--gold);}
 .card h2 .badge{background:var(--gold);color:var(--white);font-size:14px;padding:3px 10px;border-radius:999px;}
 canvas{display:block;width:100%;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;}
 .col{display:flex;flex-direction:column;gap:16px;}
-.swPair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-bottom:16px;}.swPair>*{min-width:0}.swPow{margin-bottom:16px;}
+.swPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px;}.swPair>*{min-width:0}.swPair .swSide{display:flex;flex-direction:column;gap:16px;min-width:0;}.swPair .swSide>*{min-width:0;}.swPow{margin:0;}
 @media (max-width:700px){.swPair{grid-template-columns:1fr;}}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
 .btn{font-family:inherit;font-size:17px;border:2px solid var(--green);background:var(--white);color:var(--green);padding:9px 16px;border-radius:999px;cursor:pointer;min-height:46px;}
@@ -241,13 +241,13 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
       <div class="ctrl"><button class="btn" id="swLine">자기력선 보기</button><button class="btn" id="swAdd">나침반 추가</button><button class="btn" id="swReset">처음 배치로</button></div>
       <div class="hint">도선이 판을 수직으로 뚫고 지나가요. ⊙ 판 위로 나오는 전류 · ⊗ 판 아래로 들어가는 전류</div>
     </div>
+    <div class="swSide">
     <div class="card">
       <h2>앞에서 본 모습 <span class="badge">왼쪽 실험과 함께 바뀌어요</span></h2>
       <canvas id="swFv"></canvas>
       <div class="hint">판을 앞에서 비스듬히 본 모습이에요. 도선을 따라 흐르는 전류와, 도선을 둘러싼 동심원 모양의 자기장을 함께 볼 수 있어요.</div>
     </div>
-  </div>
-  <div class="swPow">
+    <div class="swPow">
       <div class="card">
         <h2>전원 장치</h2>
         <div class="ctrl" style="margin-top:0">
@@ -260,6 +260,8 @@ body .sub,body .hint,body .foot,body .note,body .desc,body .description,body .ex
         </div>
         <div class="stats" id="swStats"></div>
       </div>
+    </div>
+    </div>
   </div>
   <div class="grid">
     <div class="col">
