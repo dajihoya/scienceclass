@@ -220,7 +220,7 @@
         alpha: true,
         preserveDrawingBuffer: true,
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       this._renderer = renderer;
@@ -240,7 +240,7 @@
 
       // Neutral studio: soft sky/ground wash, a shadow-casting key light,
       // and a dim fill from behind so silhouettes never go black.
-      scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c4, 1.0));
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xe6e8f5, 1.35));
       const key = new THREE.DirectionalLight(0xffffff, 2.2);
       key.position.set(4, 7, 5);
       key.castShadow = true;

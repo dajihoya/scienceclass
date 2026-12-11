@@ -20,14 +20,17 @@
   }
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
 html,body{margin:0;height:100%;background:#EEF0FA;font-family:'IsYun',sans-serif;color:#33365C}
 three-d-stage{position:absolute;inset:0}
 three-d-stage:not(:defined){visibility:hidden}
 .ui{position:absolute;left:12px;top:12px;z-index:10;display:flex;flex-direction:column;gap:8px;max-width:310px}
-.card{background:#fff;border:2px solid #DDE1F3;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.55}
-.card h3{margin:0 0 4px;font-size:17px;font-weight:400;color:#3B3F8F;display:flex;align-items:center;gap:6px}
+.card{background:#fff;border:2px solid #DDE1F3;border-radius:22px;padding:10px 14px;font-size:15px;line-height:1.55}
+.card h3{margin:0 0 4px;font-family:'Jua',sans-serif;font-size:18px;font-weight:400;color:#3B3F8F;display:flex;align-items:center;gap:6px}
+.rule{background:#F5F1FF;border-radius:12px;padding:8px 11px;color:#5B4B8A}
+.btns button{font-family:'Jua',sans-serif!important}
 .badge{background:#C9A24B;color:#fff;border-radius:999px;padding:1px 10px;font-size:13px}
 .row{display:flex;align-items:center;gap:8px}.sw{width:22px;height:5px;border-radius:3px;flex:none}
 .btns{display:flex;gap:6px;flex-wrap:wrap}
@@ -44,9 +47,9 @@ three-d-stage:not(:defined){visibility:hidden}
 <three-d-stage name="dc-motor" background="#EEF0FA"></three-d-stage>
 <div class="ui">
   <div class="card"><h3><span class="badge">전동기</span>전동기의 원리</h3>
-    <div class="row"><span class="sw" style="background:#f08c00"></span>전류 : 전지 (+) → 코일 → (−)</div>
-    <div class="row"><span class="sw" style="background:#7048e8"></span>자기장 : N극 → S극</div>
-    <div class="row"><span class="sw" style="background:#2f9e44"></span>힘 : 코일 양쪽에 반대 방향</div>
+    <div class="row"><span class="sw" style="background:#F2822F"></span>전류 : 전지 (+) → 코일 → (−)</div>
+    <div class="row"><span class="sw" style="background:#2FA36B"></span>자기장 : N극 → S극</div>
+    <div class="row"><span class="sw" style="background:#8B5CF6"></span>힘 : 코일 양쪽에 반대 방향</div>
     <div class="btns" style="margin-top:8px"><button class="main" id="play">▶ 스위치 켜기</button><button id="rs">↺ 처음으로</button></div>
     <div id="st">스위치를 켜 보세요</div>
   </div>
@@ -55,14 +58,14 @@ three-d-stage:not(:defined){visibility:hidden}
   </div>
 </div>
 <div class="rules">
-  <div class="card"><h3><span class="badge">오른손 법칙</span>힘의 방향 찾기</h3>
-    ✋ 오른손의 <span class="k" style="background:#7048e8">네 손가락</span> = 자기장 방향(N극→S극)<br>
-    <span class="k" style="background:#f08c00">엄지손가락</span> = 전류 방향<br>
-    → <span class="k" style="background:#2f9e44">손바닥</span>이 향하는 쪽 = 힘의 방향
+  <div class="card"><h3><span class="badge">오른손 법칙</span>힘의 방향 찾기</h3><div class="rule">
+    ✋ 오른손의 <span class="k" style="background:#2FA36B">네 손가락</span> = 자기장 방향(N극→S극)<br>
+    <span class="k" style="background:#F2822F">엄지손가락</span> = 전류 방향<br>
+    → <span class="k" style="background:#8B5CF6">손바닥</span>이 향하는 쪽 = 힘의 방향</div>
   </div>
-  <div class="card"><h3><span class="badge">왼손 법칙</span>플레밍의 왼손 법칙</h3>
+  <div class="card"><h3><span class="badge">왼손 법칙</span>플레밍의 왼손 법칙</h3><div class="rule">
     🤚 왼손의 세 손가락을 서로 직각으로 펴요.<br>
-    <span class="k" style="background:#2f9e44">엄지</span> = 힘 · <span class="k" style="background:#7048e8">검지</span> = 자기장 · <span class="k" style="background:#f08c00">중지</span> = 전류<br>
+    <span class="k" style="background:#8B5CF6">엄지</span> = 힘 · <span class="k" style="background:#2FA36B">검지</span> = 자기장 · <span class="k" style="background:#F2822F">중지</span> = 전류</div>
     <span style="color:#6A6FA8;font-size:13px">두 법칙 모두 같은 힘의 방향을 알려 줘요.</span>
   </div>
 </div>
@@ -72,20 +75,21 @@ three-d-stage:not(:defined){visibility:hidden}
 const stage = document.querySelector('three-d-stage');
 const { THREE } = await stage.ready;
 
-const std = (name, color, o={}) => new THREE.MeshStandardMaterial({ name, color, roughness: 0.5, metalness: 0.1, ...o });
+try { await document.fonts.load('56px IsYun'); } catch (e) {}
+const std = (name, color, o={}) => new THREE.MeshStandardMaterial({ name, color, roughness: 0.42, metalness: 0.05, ...o });
 const M = {
-  wood: std('wood', 0xc89b6a, { roughness: 0.8 }),
-  N: std('magnet_N_red', 0xd63a3a), S: std('magnet_S_blue', 0x2f6fd6),
-  copper: std('copper_coil', 0xc8743a, { metalness: 0.5, roughness: 0.35 }),
-  steel: std('steel', 0xb8bcc2, { metalness: 0.5, roughness: 0.3 }),
-  brass: std('commutator_brass', 0xd4a73a, { metalness: 0.6, roughness: 0.3 }),
-  carbon: std('brush_carbon', 0x333333, { roughness: 0.8 }),
-  plastic: std('stand_plastic', 0xeeeeea),
-  wireR: std('wire_red', 0xd62828), wireK: std('wire_black', 0x222222),
-  batt: std('battery_body', 0x2b2b2b), battTop: std('battery_label', 0xe8b02a),
-  I: std('arrow_current', 0xf08c00, { emissive: 0x6a3a00 }),
-  B: std('arrow_field', 0x7048e8, { emissive: 0x2a1a60 }),
-  F: std('arrow_force', 0x2f9e44, { emissive: 0x0f3a18 }),
+  wood: std('wood', 0xF1D7B0, { roughness: 0.7 }),
+  N: std('magnet_N_red', 0xE25555), S: std('magnet_S_blue', 0x4A78DC),
+  copper: std('copper_coil', 0xF0965A, { metalness: 0.3, roughness: 0.3 }),
+  steel: std('steel', 0xD5DAE3, { metalness: 0.3, roughness: 0.3 }),
+  brass: std('commutator_brass', 0xF5C24C, { metalness: 0.3, roughness: 0.3 }),
+  carbon: std('brush_carbon', 0x4A4E69, { roughness: 0.6 }),
+  plastic: std('stand_plastic', 0xFFFFFF),
+  wireR: std('wire_red', 0xFF5A5F), wireK: std('wire_black', 0x3A3F5C),
+  batt: std('battery_body', 0x4B4F7A), battTop: std('battery_label', 0xFFD166),
+  I: std('arrow_current', 0xF2822F, { emissive: 0x6a3000 }),
+  B: std('arrow_field', 0x2FA36B, { emissive: 0x0d4a2c }),
+  F: std('arrow_force', 0x8B5CF6, { emissive: 0x35207a }),
 };
 
 const root = new THREE.Group(); root.name = 'dc_motor_experiment';
@@ -96,7 +100,7 @@ function add(name, geo, mat, x=0, y=0, z=0, parent=root) {
 const cylX = (r, len, seg=32) => new THREE.CylinderGeometry(r, r, len, seg).rotateZ(Math.PI/2);
 const tube = (pts, r) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 64, r, 12, false);
 
-function arrow(name, from, to, mat, r=0.006) {
+function arrow(name, from, to, mat, r=0.008) {
   const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
   const dir = b.clone().sub(a), len = dir.length(); dir.normalize();
   const g = new THREE.Group(); g.name = name; root.add(g);
@@ -110,13 +114,13 @@ function arrow(name, from, to, mat, r=0.006) {
 
 function label(text, pos, color='#222', size=0.05) {
   const c = document.createElement('canvas'), ctx = c.getContext('2d');
-  const font = 'bold 56px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const font = '56px IsYun,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   ctx.font = font; const w = Math.ceil(ctx.measureText(text).width) + 48, h = 84;
   c.width = w; c.height = h; ctx.font = font;
-  ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.strokeStyle = color; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.roundRect(3, 3, w - 6, h - 6, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = color; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.roundRect(4, 4, w - 8, h - 8, (h - 8) / 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, w / 2, h / 2 + 2);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
   s.name = 'label_' + text; s.renderOrder = 10;
   s.scale.set(size * w / h, size, 1); s.position.set(...pos); root.add(s); return s;
@@ -132,8 +136,18 @@ for (const [mat, z, nm] of [[M.N, 0.17, 'magnet_N'], [M.S, -0.17, 'magnet_S']]) 
   add(nm + '_stand', new THREE.BoxGeometry(0.16, CY - 0.06 - T, 0.07), M.plastic, 0, T + (CY - 0.06 - T) / 2, z);
   add(nm, new THREE.BoxGeometry(0.2, 0.13, 0.06), mat, 0, CY, z);
 }
-label('N', [0, CY + 0.11, 0.17], '#d63a3a', 0.06);
-label('S', [0, CY + 0.11, -0.17], '#2f6fd6', 0.06);
+label('N', [0, CY + 0.11, 0.17], '#E25555', 0.06);
+label('S', [0, CY + 0.11, -0.17], '#4A78DC', 0.06);
+function face(w, h, blush) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = Math.round(256 * h / w); const x = c.getContext('2d'), H = c.height;
+  x.fillStyle = '#1F2140'; [[-1], [1]].forEach(([k]) => { x.beginPath(); x.ellipse(128 + k * 52, H * .45, 15, 19, 0, 0, 7); x.fill(); });
+  x.fillStyle = '#fff'; [[-1], [1]].forEach(([k]) => { x.beginPath(); x.arc(128 + k * 52 + 5, H * .45 - 7, 5.5, 0, 7); x.fill(); });
+  x.fillStyle = blush; x.globalAlpha = .75; [[-1], [1]].forEach(([k]) => { x.beginPath(); x.ellipse(128 + k * 86, H * .62, 20, 11, 0, 0, 7); x.fill(); }); x.globalAlpha = 1;
+  x.strokeStyle = '#1F2140'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.arc(128, H * .55, 16, .15 * Math.PI, .85 * Math.PI); x.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+}
+for (const [z, rot, bl] of [[0.2011, 0, '#FFB3B3'], [-0.2011, Math.PI, '#FFC2D6']]) { const f = face(0.2, 0.13, bl); f.name = 'magnet_face'; f.position.set(0, CY, z); f.rotation.y = rot; root.add(f); }
 
 // 회전축과 지지대
 add('axle', cylX(0.006, 0.56), M.steel, 0.04, CY, 0);
@@ -195,18 +209,18 @@ const aIN = arrow('I_side_N', [-0.07, cy, Z1], [0.07, cy, Z1], M.I);
 const aIS = arrow('I_side_S', [0.07, cy, -Z1], [-0.07, cy, -Z1], M.I);
 arrow('I_wire_plus', [0.43, T + 0.02, -0.18], [0.33, T + 0.02, -0.15], M.I, 0.005);
 arrow('I_wire_minus', [0.33, T + 0.02, 0.15], [0.43, T + 0.02, 0.18], M.I, 0.005);
-const lI = label('전류 (I)', [0, cy + 0.04, Z1 + 0.02], '#d9480f', 0.04);
+const lI = label('전류 (I)', [0, cy + 0.04, Z1 + 0.02], '#E0701F', 0.04);
 
 // 자기장 (B): N → S
 for (const x of [-0.05, 0.05]) for (const dy of [-0.045, 0.045])
   arrow('B_field', [x, CY + dy, 0.13], [x, CY + dy, -0.13], M.B, 0.004);
-label('자기장 (B)', [-0.17, CY + 0.06, 0], '#5f3dc4', 0.04);
+label('자기장 (B)', [-0.17, CY + 0.06, 0], '#23845A', 0.04);
 
 // 힘 (F): N극 쪽 변 ↑, S극 쪽 변 ↓
 const aFU = arrow('F_up', [0, CY + 0.01, Z1], [0, CY + 0.16, Z1], M.F, 0.008);
 const aFD = arrow('F_down', [0, CY - 0.01, -Z1], [0, CY - 0.15, -Z1], M.F, 0.008);
-const lFU = label('힘 (F) ↑', [0.06, CY + 0.17, Z1], '#2b8a3e', 0.04);
-const lFD = label('힘 (F) ↓', [0.06, CY - 0.15, -Z1 - 0.02], '#2b8a3e', 0.04);
+const lFU = label('힘 (F) ↑', [0.06, CY + 0.17, Z1], '#7243E0', 0.04);
+const lFD = label('힘 (F) ↓', [0.06, CY - 0.15, -Z1 - 0.02], '#7243E0', 0.04);
 const lC = label('코일', [-X1 - 0.05, CY - 0.03, Z1], '#a0522d', 0.035);
 
 stage.setObject(root);
