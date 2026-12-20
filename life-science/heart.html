@@ -1648,6 +1648,7 @@ function newQuiz(){
 }
 function renderQuiz(){
   const box = $('#quizBox');
+  if (!box) return; // 문제은행 퀴즈(qbank-script)가 #tab-quiz를 대신 그려 #quizBox가 없을 때
   if (!quiz) newQuiz();
   if (quiz.i >= quiz.qs.length){
     state.quizPart = null; applyHighlight([]);
