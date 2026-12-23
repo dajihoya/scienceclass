@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>자연선택</title>
+<style>
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-display:swap}
+[hidden]{display:none!important}
+:root{color-scheme:only light!important;--bg:#F7F2EC;--card:#fff;--ink:#2F3A34;--sub:#626B64;--main:#3E6B57;--mainL:#E3EDE6;--gold:#C7A253;--goldL:#F6EDD6;--line:#E3DACB;
+--c0:#C4604F;--c1:#DE9350;--c2:#E2C160;--c3:#6E9C69}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'IsYun','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding-block:16px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.tag{display:inline-block;background:var(--main);color:#fff;border-radius:99px;padding:3px 14px;font-size:14px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:6px 0 2px;color:var(--main)}
+.subt{margin:0;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--main);background:#fff;color:var(--main);border-radius:99px;padding:9px 18px}
+.tab.on{background:var(--main);color:#fff}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 18px}
+.badge{display:inline-block;background:var(--goldL);color:#7E5F1B;border:1.5px solid var(--gold);border-radius:99px;padding:2px 12px;font-size:15px}
+.pill{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.pill.on{border-color:var(--main);background:var(--mainL);color:var(--main)}
+.pill i,.key i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.btn{border:0;background:var(--main);color:#fff;border-radius:99px;padding:8px 18px;min-height:44px}
+.btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+h2{font-size:21px;margin:0;color:var(--main);line-height:1.3}
+h3{font-size:18px;margin:0 0 4px}
+.small{font-size:15px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:14px}
+#tray{width:100%;height:auto;display:block;border-radius:16px;margin:10px 0;touch-action:manipulation}
+#tray circle{cursor:pointer}#tray .bug{pointer-events:none}
+.msg{background:var(--mainL);border-radius:14px;padding:8px 14px;font-size:16px;margin:8px 0}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cup{border:2px solid var(--line);border-radius:14px;padding:4px 8px;font-size:15px;text-align:center}
+.cup.on{border-color:var(--gold);background:var(--goldL)}
+.cup div{display:flex;justify-content:center;gap:4px;margin-top:2px}
+.cup i{width:15px;height:15px;border-radius:50%;border:1.5px dashed #BDB3A2}.cup i.f{border:0}
+.chart{display:flex;gap:6px;height:190px;margin-top:8px}
+.bar{flex:1;max-width:58px;display:flex;flex-direction:column;text-align:center;font-size:14px;line-height:1.2}
+.stk{flex:1;display:flex;flex-direction:column;border-radius:8px;overflow:hidden}
+.stk span{display:flex;align-items:center;justify-content:center;color:#2A2420;font-size:14px;overflow:hidden}
+.bar u{display:block;height:9px;border-radius:5px;margin:4px 0 2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px;color:var(--sub)}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.mis{list-style:none;margin:4px 0 0;padding:0;font-size:16px}
+.mis li{padding:2px 0 2px 26px;position:relative}
+.mis li::before{content:'';position:absolute;left:0;top:6px;width:16px;height:16px;border:2px solid var(--gold);border-radius:50%}
+.mis li.ok::before{background:var(--gold)}.mis li.ok{color:var(--main)}
+.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.maps button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px;min-height:62px;line-height:1.35}
+.maps button b{display:block;color:var(--main);font-weight:400}
+.maps button.on{background:var(--goldL);border-color:var(--gold)}
+#fin{width:100%;height:auto;display:block;margin-top:6px}
+#fin text,#avg text{font-family:inherit;fill:#4B554E}
+#avg{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.steps div{background:var(--mainL);border-radius:14px;padding:8px 10px;font-size:15px;line-height:1.4}
+.steps b{display:block;color:var(--main);font-size:17px;font-weight:400}
+.lab{min-width:76px}
+.guide{background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 18px;margin-bottom:12px}
+.guide p{margin:6px 0 0;font-size:17px;line-height:1.55}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.how div{background:var(--mainL);border-radius:14px;padding:8px 12px;font-size:16px;line-height:1.45}
+.how b{display:block;color:var(--main);font-size:17px;font-weight:400}
+@media(max-width:820px){.how{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr)}}
+.qb{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.qb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qb-head h2{font-size:24px}
+.qb-tip{margin:0;color:var(--main);font-size:16px}
+#ql{display:flex;flex-direction:column;gap:10px}
+.qb-card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 18px}
+.qb-q{display:flex;gap:10px;font-size:18px;line-height:1.5;margin-bottom:8px}
+.qb-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.qb-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qb-opts.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.qb-opts .op{text-align:left;background:#FBF8F3;border:2px solid var(--line);border-radius:14px;font-size:16.5px;padding:8px 12px;line-height:1.4;min-height:44px}
+.qb-opts .op:disabled{opacity:1}
+.qb-opts .op.r{background:#EAF7EF;border-color:#2FA36B;color:#1F6E46}
+.qb-opts .op.w{background:#FDECEC;border-color:#D9675C;color:#A33}
+.box{border:1.5px solid #A9A396;padding:6px 14px;margin:0 0 10px;font-size:16.5px;line-height:1.6}
+.box p{margin:0;padding-left:1.4em;text-indent:-1.4em}.box p.t{text-align:center;padding:0;text-indent:0;font-size:15px}
+.tw{overflow-x:auto;margin-bottom:10px}
+.tw table{border-collapse:collapse;font-size:16px;margin:0 auto}.tw td,.tw th{border:1.5px solid #CFC7B8;padding:4px 14px;text-align:center;font-weight:400}.tw th{background:var(--goldL)}
+.tw caption{caption-side:bottom;font-size:14px;color:var(--sub)}
+.ex{margin-top:10px;border-radius:12px;padding:8px 14px;line-height:1.55;font-size:16.5px}
+.ex.ok{background:#EAF7EF;color:#1F5E3D}.ex.no{background:#FFF1F1;color:#8E3030}
+.qb-foot{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.qb-score{font-size:19px;color:var(--main)}
+@media(pointer:fine) and (min-width:1000px){.qs-card{zoom:1.1!important}.qb{max-width:980px}.wrap{padding-block:12px 34px}.steps div{padding:5px 10px}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.maps,.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){body{font-size:16px}.card{padding:12px;border-radius:18px}.qb-opts,.qb-opts.c5{grid-template-columns:minmax(0,1fr)}.qb-card{padding:12px}.qb-q{font-size:16px}.qb-opts .op,.box,.ex{font-size:15px}.tw td,.tw th{padding:4px 7px;font-size:14px}.qs-card{zoom:1.12!important}.qs-nav button{min-width:76px!important;padding:10px 14px!important;font-size:17px!important}.lab{min-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <span class="tag">통합과학2 · 진화와 생물다양성</span>
+    <h1>자연선택</h1>
+    <p class="subt">환경이 달라지면 어떤 변이를 가진 개체가 많아질까요?</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-v="v1">① 딱정벌레 찾기 모의실험</button>
+    <button class="tab" data-v="v2">② 핀치의 부리</button>
+    <button class="tab" data-v="v3">③ 확인 퀴즈</button>
+  </nav>
+</header>
+
+<section class="view on" id="v1">
+  <div class="guide">
+    <div class="row sp"><h2>어떤 실험인가요?</h2><button type="button" class="btn ghost gt">설명 접기</button></div>
+    <div class="gb">
+      <p>배경 위에 몸 색이 서로 다른 <b>같은 종의 딱정벌레</b>가 있고, 여러분은 딱정벌레를 잡아먹는 <b>새(포식자)</b>예요. 배경과 색이 비슷하면 눈에 덜 띄어 살아남기 쉬워요. 세대가 지나면 어떤 색이 많아질까요? (교과서에서는 딱정벌레 대신 색깔 과자를 먹이로 써요.)</p>
+      <div class="how">
+        <div><b>1. 배경색 고르기</b>딱정벌레가 사는 환경을 정해요.</div>
+        <div><b>2. 잡아먹기</b>눈에 잘 띄는 딱정벌레부터 15마리를 눌러요.</div>
+        <div><b>3. 번식시키기</b>살아남은 25마리의 색 비율대로 15마리가 태어나요.</div>
+        <div><b>4. 그래프 보기</b>3번 반복하며 어떤 색이 늘었는지 확인하고, 배경색을 바꾸어 비교해요.</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row sp"><h2 id="gen"></h2><span class="badge" id="left"></span></div>
+      <div class="row" style="margin-top:8px"><span>배경색</span><div class="row" id="bgs"></div></div>
+      <svg id="tray" viewBox="0 0 640 300" role="img" aria-label="색 배경 위에 있는 딱정벌레"></svg>
+      <div class="cups" id="cups"></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="breed">번식시키기 (+15마리)</button><button class="btn ghost" id="auto">자동으로 잡아먹기</button><button class="btn ghost" id="reset">처음부터</button></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="row sp"><h2>세대별 딱정벌레 수</h2><span class="key" id="key"></span></div>
+        <div class="chart" id="chart"></div>
+        <div class="small">아래 색 띠는 그때의 배경색이에요. 막대는 모두 40마리씩이고, 3마리 이하는 숫자를 생략했어요.</div>
+      </div>
+      <div class="card" style="flex:1">
+        <h2>탐구 미션</h2>
+        <ul class="mis" id="mis"><li>같은 배경에서 3번 반복하기</li><li>배경색을 바꾸고 2번 더 반복하기</li><li>아래 카드를 눌러 모의실험이 뜻하는 것 확인하기</li></ul>
+        <div class="maps" id="maps"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v2">
+  <div class="guide">
+    <div class="row sp"><h2>어떤 실험인가요?</h2><button type="button" class="btn ghost gt">설명 접기</button></div>
+    <div class="gb">
+      <p>핀치는 씨앗을 먹는 작은 새예요. 같은 종이라도 부리 크기가 조금씩 달라요. 먹이가 달라지면 핀치 100마리 집단의 부리 크기가 어떻게 변하는지 알아보는 실험이에요.</p>
+      <div class="how">
+        <div><b>1. 먹이 환경 고르기</b>섬에 어떤 씨앗이 많은지 정해요.</div>
+        <div><b>2. 다음 세대로 누르기</b>5번 누르면 5세대가 지나요.</div>
+        <div><b>3. 막대그래프 보기</b>막대는 그 부리 크기인 핀치의 수, 금색 점선은 처음 모습이에요.</div>
+        <div><b>4. 변이 없음과 비교하기</b>부리 크기가 모두 같으면 어떻게 되는지 확인해요.</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row sp"><h2 id="fgen"></h2><span class="badge">모의 자료 · 100마리</span></div>
+      <svg id="fin" viewBox="0 0 640 330" role="img" aria-label="부리 크기별 핀치 수 막대그래프"></svg>
+      <div class="msg" id="fmsg" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="fnext">다음 세대로</button><button class="btn ghost" id="freset">처음부터</button></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>조건 정하기</h2>
+        <div class="row" style="margin-top:8px"><span class="lab">먹이 환경</span><div class="row" id="fenv"></div></div>
+        <div class="row" style="margin-top:8px"><span class="lab">부리의 변이</span><div class="row" id="fvar"></div></div>
+      </div>
+      <div class="card" style="flex:1">
+        <h2>평균 부리 크기의 변화</h2>
+        <svg id="avg" viewBox="0 0 440 180" role="img" aria-label="세대별 평균 부리 크기 꺾은선그래프"></svg>
+        <h3 style="margin-top:6px">탐구 미션</h3>
+        <ul class="mis" id="fmis"><li>크고 단단한 씨앗 환경에서 5세대 보내기</li><li>작고 연한 씨앗 환경에서 5세대 보내기</li><li>변이가 없는 집단을 5세대 보내고 비교하기</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <div><b>① 과잉 생산과 변이</b>살아남을 수 있는 것보다 많은 자손이 태어나고, 이들 사이에 다양한 변이가 나타나요.</div>
+    <div><b>② 생존경쟁</b>먹이, 서식지, 배우자 등을 차지하려고 경쟁해요.</div>
+    <div><b>③ 적자생존과 자연선택</b>환경에 적응하기 유리한 형질을 가진 개체가 더 많이 살아남아 자손을 남겨요.</div>
+    <div><b>④ 유전과 진화</b>살아남은 개체의 형질이 자손에게 전달되고, 이 과정이 여러 세대 반복되면 생물이 진화해요.</div>
+  </div>
+</section>
+
+<section class="view" id="v3">
+  <div class="qb">
+    <div class="qb-head"><h2>확인 퀴즈</h2><p class="qb-tip" id="qinfo"></p></div>
+    <div id="ql"></div>
+    <div class="qb-foot"><div class="qb-score" id="qs"></div><button type="button" class="btn" id="qr">새 문제 10개 풀기</button></div>
+  </div>
+</section>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// 비율대로 정수 나누기(큰 나머지 방식) — 합이 정확히 n
+const share=(w,n)=>{const s=w.reduce((a,b)=>a+b,0),x=w.map(v=>v/s*n),r=x.map(v=>Math.floor(v+1e-9));let k=n-r.reduce((a,b)=>a+b,0);
+  x.map((v,i)=>[v-r[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,k).forEach(p=>r[p[1]]++);return r};
+/* ---------- ① 딱정벌레 찾기 ---------- */
+const NM=['빨강','주황','노랑','초록'],COL=['#C4604F','#DE9350','#E2C160','#6E9C69'],BGC=['#CB6957','#E39B5A','#E6C76B','#77A472'];
+const BUG=c=>`<path d="M-4 -14Q-6 -20 -10 -19M4 -14Q6 -20 10 -19M-11 1L-15 -1M-12 7L-16 8M11 1L15 -1M12 7L16 8" fill="none" stroke="#2A2420" stroke-opacity=".5" stroke-width="1.7" stroke-linecap="round"/><circle cx="-10" cy="-19" r="1.8" fill="#2A2420" fill-opacity=".5"/><circle cx="10" cy="-19" r="1.8" fill="#2A2420" fill-opacity=".5"/><ellipse cy="5" rx="13" ry="11.5" fill="${c}"/><path d="M0 0V16" stroke="#2A2420" stroke-opacity=".35" stroke-width="1.4"/><g fill="#2A2420" fill-opacity=".3"><circle cx="-6.5" cy="5" r="2.3"/><circle cx="6.5" cy="5" r="2.3"/><circle cx="-4" cy="11.5" r="1.8"/><circle cx="4" cy="11.5" r="1.8"/></g><ellipse cy="-7" rx="10" ry="8.5" fill="${c}"/><ellipse cy="-7" rx="10" ry="8.5" fill="#fff" fill-opacity=".16"/><circle cx="-4" cy="-7.5" r="2.2" fill="#2A2420"/><circle cx="4" cy="-7.5" r="2.2" fill="#2A2420"/><circle cx="-3.3" cy="-8.3" r=".8" fill="#fff"/><circle cx="4.7" cy="-8.3" r=".8" fill="#fff"/><path d="M-1.8 -4.2Q0 -2.4 1.8 -4.2" fill="none" stroke="#2A2420" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="-6.8" cy="-4.4" rx="1.8" ry="1.2" fill="#E8604F" fill-opacity=".4"/><ellipse cx="6.8" cy="-4.4" rx="1.8" ry="1.2" fill="#E8604F" fill-opacity=".4"/>`;
+const BIRD='<svg viewBox="-20 -20 41 36" width="34" height="30" style="vertical-align:middle" aria-hidden="true"><path d="M-13 3L-19 -1L-18 7Z" fill="#6F93A8"/><circle r="14" fill="#8FB3C7"/><ellipse cx="2" cy="6" rx="9" ry="7" fill="#F6EFE2"/><path d="M-9 1Q-3 8 2 2Q-4 -3 -9 1Z" fill="#6F93A8"/><path d="M12 -3L20 0L12 3Z" fill="#E0A03C"/><circle cx="6" cy="-4" r="2.3" fill="#2A2420"/><circle cx="6.8" cy="-4.8" r=".8" fill="#fff"/><circle cx="3" cy="1" r="1.8" fill="#E8604F" fill-opacity=".4"/><path d="M-1 -13Q-3 -19 2 -18" fill="none" stroke="#6F93A8" stroke-width="2" stroke-linecap="round"/></svg>';
+let bg,food,eaten,g,hist,streak,changed,done;
+const cnt=()=>{const c=[0,0,0,0];food.forEach(f=>c[f.c]++);return c};
+function place(){const p=[];let tries=0;food.forEach(f=>{let x,y,d=40;do{x=22+Math.random()*596;y=22+Math.random()*256;if(++tries%200===0)d-=2}while(p.some(q=>Math.hypot(q[0]-x,q[1]-y)<d));p.push([x,y]);f.x=x;f.y=y;f.a=(Math.random()*44|0)-22})}
+function start(){bg=3;g=0;eaten=[];streak=0;changed=0;done=[0,0,done?done[2]:0];food=[];for(let c=0;c<4;c++)for(let i=0;i<10;i++)food.push({c});place();hist=[{n:cnt(),bg:null}];draw()}
+function eat(i){if(eaten.length>=15)return;eaten.push(food.splice(i,1)[0].c);draw()}
+function draw(){
+  const full=eaten.length>=15,wait=eaten.length===0;
+  $('#gen').textContent=g+1+'번째 모의실험';
+  $('#left').textContent='남은 딱정벌레 '+food.length+'마리';
+  $('#bgs').innerHTML=NM.map((n,i)=>`<button class="pill${i===bg?' on':''}" data-b="${i}"${wait?'':' disabled'}><i style="background:${BGC[i]}"></i>${n}</button>`).join('');
+  $('#tray').innerHTML=`<rect width="640" height="300" fill="${BGC[bg]}"/>`+food.map((f,i)=>`<g transform="translate(${f.x.toFixed(1)} ${f.y.toFixed(1)})"><g class="bug" transform="rotate(${f.a})">${BUG(COL[f.c])}</g><circle r="18" fill="transparent" data-i="${i}"/></g>`).join('');
+  $('#cups').innerHTML=[0,1,2].map(k=>{const on=!full&&Math.floor(eaten.length/5)===k;let s='';for(let j=0;j<5;j++){const e=eaten[k*5+j];s+=e==null?'<i></i>':`<i class="f" style="background:${COL[e]}"></i>`}return `<div class="cup${on?' on':''}">${BIRD} 새 ${k+1}<div>${s}</div></div>`}).join('');
+  $('#breed').disabled=!full;$('#auto').disabled=full;
+  const c=cnt();let m;
+  if(full){const a=share(c,15);m='살아남은 25마리: '+NM.map((n,i)=>n+' '+c[i]).join(', ')+'. 이 비율대로 15마리가 태어나요 → '+NM.map((n,i)=>n+' +'+a[i]).join(', ')}
+  else if(!wait)m='눈에 잘 띄는 딱정벌레부터 잡아먹어요. 새 '+(Math.floor(eaten.length/5)+1)+'의 차례, '+(5-eaten.length%5)+'마리 더!';
+  else if(g===0)m='배경색을 고른 다음, 새가 되어 눈에 잘 띄는 딱정벌레부터 눌러 잡아먹어요. 새 세 마리가 5마리씩, 모두 15마리예요.';
+  else if(streak===3&&!changed)m='같은 배경에서 3번 반복했어요. 어떤 색이 늘었나요? 이제 배경색을 바꾸어 다시 해 보세요.';
+  else m='번식이 끝나 다시 40마리가 되었어요. 그래프를 확인하고 계속 잡아먹어 보세요.';
+  if(wait&&g>0){const z=NM.filter((n,i)=>!c[i]);if(z.length)m+=' ('+z.join('·')+' 딱정벌레는 사라져서 배경을 바꾸어도 다시 나타나지 않아요.)'}
+  $('#msg').textContent=m;
+  const H=hist.slice(-9);
+  $('#chart').innerHTML=H.map((h,k)=>{const no=hist.length-H.length+k;return `<div class="bar"><div class="stk">${h.n.map((v,i)=>v?`<span style="height:${v/40*100}%;background:${COL[i]}">${v>=4?v:''}</span>`:'').join('')}</div><u style="background:${h.bg==null?'transparent':BGC[h.bg]}"></u>${no?no+'회':'처음'}</div>`}).join('');
+  $$('#mis li').forEach((l,i)=>l.classList.toggle('ok',!!done[i]));
+}
+$('#key').innerHTML=NM.map((n,i)=>`<span><i style="background:${COL[i]}"></i>${n}</span>`).join('');
+$('#tray').onclick=e=>{const i=e.target.dataset.i;if(i!=null)eat(+i)};
+$('#bgs').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||eaten.length)return;const v=+b.dataset.b;if(v!==bg){if(g>0){changed=1;streak=0}bg=v;draw()}};
+$('#auto').onclick=()=>{ // 배경과 비슷한 색일수록 덜 눈에 띄는 것으로 계산
+  while(eaten.length<15){const w=food.map(f=>[.12,.7,1,1][Math.abs(f.c-bg)]);let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<w.length-1&&(r-=w[i])>0)i++;eaten.push(food.splice(i,1)[0].c)}draw()};
+$('#breed').onclick=()=>{if(eaten.length<15)return;share(cnt(),15).forEach((n,c)=>{for(let i=0;i<n;i++)food.push({c})});eaten=[];g++;streak++;if(streak>=3)done[0]=1;if(changed&&done[0]&&streak>=2)done[1]=1;place();hist.push({n:cnt(),bg});draw()};
+$('#reset').onclick=start;
+const MP=[['딱정벌레의 몸 색','변이'],['새가 잡아먹기','포식(잡아먹힘)'],['15마리 태어나기','증식(번식)'],['배경색 바꾸기','환경 변화']],seen=new Set();
+$('#maps').innerHTML=MP.map((m,i)=>`<button data-m="${i}">${m[0]}<b>?</b></button>`).join('');
+$('#maps').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;b.classList.add('on');b.lastChild.textContent='= '+MP[b.dataset.m][1];seen.add(b.dataset.m);if(seen.size===4){done[2]=1;draw()}};
+start();
+$$('.gt').forEach(b=>b.onclick=()=>{const g=b.closest('.guide').querySelector('.gb');g.hidden=!g.hidden;b.textContent=g.hidden?'설명 보기':'설명 접기'});
+/* ---------- ② 핀치 (모의 자료) ---------- */
+const ENV=['크고 단단한 씨앗','작고 연한 씨앗','먹이가 모두 넉넉함'],VAR=['있음','없음'],P0=[3,10,22,30,22,10,3];
+const FIT=[[.3,.4,.5,.6,.72,.86,1],[1,.86,.72,.6,.5,.4,.3],[1,1,1,1,1,1,1]];
+let env=0,vr=0,F,fg,av,run,fd=[0,0,0];
+const mean=a=>a.reduce((s,v,i)=>s+v*(i+1),0)/a.reduce((s,v)=>s+v,0);
+function fstart(){F=vr?[0,0,0,100,0,0,0]:P0.slice();fg=0;run=0;av=[mean(F)];fdraw()}
+function fstep(){
+  if(!vr&&env!==2){let p=F.map((v,i)=>v*FIT[env][i]);const s=p.reduce((a,b)=>a+b,0);p=p.map(v=>v/s*100);
+    // 자손은 부모를 닮지만 조금씩 다르다
+    F=p.map((v,i)=>v*.84+(p[i-1]??v)*.08+(p[i+1]??v)*.08)}
+  fg++;run++;av.push(mean(F));if(run>=5){if(vr)fd[2]=1;else if(env<2)fd[env]=1}fdraw()}
+function bird(x,y,k){const b=9+k*3.2,h=5+k*2.1;return `<g transform="translate(${x} ${y})"><path d="M15 ${-h/2-2}Q${15+b*.7} ${-h/2-1} ${15+b} 3Q${15+b*.6} ${h/2+2} 13 ${h/2+3}Z" fill="#D9A84E"/><path d="M14 1L${15+b} 3" stroke="#8A6A22" stroke-width="1.2"/><circle r="17" fill="#6B5B4D"/><path d="M-15 8A17 17 0 0 0 12 12Q0 5 -15 8Z" fill="#CDBBA3"/><circle cx="6" cy="-4" r="3" fill="#fff"/><circle cx="6.8" cy="-4" r="1.7" fill="#2A2420"/></g>`}
+function fdraw(){
+  $('#fgen').textContent=fg?fg+'세대 뒤의 핀치 집단':'처음의 핀치 집단';
+  const n=share(F,100),mx=Math.max(40,...n),W=78,B=238;let s=`<path d="M40 ${B}H606" stroke="#BDB3A2" stroke-width="2"/>`;
+  n.forEach((v,i)=>{const x=50+i*W,h=v/mx*195,h0=(vr?[0,0,0,100,0,0,0]:P0)[i]/mx*195;
+    s+=`<rect x="${x}" y="${B-h}" width="62" height="${h}" rx="6" fill="#7FA38F"/>`+(fg&&h0?`<rect x="${x}" y="${B-h0}" width="62" height="${h0}" rx="6" fill="none" stroke="#C7A253" stroke-width="2" stroke-dasharray="5 4"/>`:'')
+    +`<text x="${x+31}" y="${B-h-6}" text-anchor="middle" font-size="19" stroke="#fff" stroke-width="5" paint-order="stroke">${v}</text>`+bird(x+22,B+32,i)+`<text x="${x+31}" y="${B+72}" text-anchor="middle" font-size="16">${i+1}</text>`});
+  s+=`<text x="40" y="${B+90}" font-size="15">부리 크기: 1(작음) → 7(큼)</text>`+(fg?`<text x="606" y="${B+90}" text-anchor="end" font-size="15">금색 점선은 처음 모습</text>`:'');
+  $('#fin').innerHTML=s;
+  $('#fmsg').textContent=!fg?'먹이 환경과 변이 조건을 정하고 ‘다음 세대로’를 눌러 보세요. 막대 위 숫자는 마릿수예요.':
+    vr?'모든 개체의 부리 크기가 같아서 부리에 따른 생존의 차이가 없어요. 자연선택이 일어나지 않아요.':
+    env===2?'어떤 부리든 먹이를 충분히 먹을 수 있어서 부리 크기의 비율이 달라지지 않아요.':
+    env===0?'큰 부리로 단단한 씨앗을 잘 깨 먹는 개체가 더 많이 살아남아 자손을 남겨요. 한 마리의 부리가 커진 것이 아니에요.':
+    '이 모의실험에서는 작은 부리로 작은 씨앗을 잘 먹는 개체가 더 많이 살아남아 자손을 남겨요. 한 마리의 부리가 작아진 것이 아니에요.';
+  $('#fenv').innerHTML=ENV.map((n,i)=>`<button class="pill${i===env?' on':''}" data-e="${i}">${n}</button>`).join('');
+  $('#fvar').innerHTML=VAR.map((n,i)=>`<button class="pill${i===vr?' on':''}" data-r="${i}">${n}</button>`).join('');
+  $('#fnext').disabled=fg>=20;
+  const N=Math.max(10,av.length-1),X=i=>40+i/N*380,Y=v=>140-(v-1)/6*120;
+  $('#avg').innerHTML=[1,4,7].map(v=>`<path d="M40 ${Y(v)}H420" stroke="#E3DACB"/><text x="30" y="${Y(v)+5}" text-anchor="end" font-size="15">${v}</text>`).join('')+
+    `<path d="M${av.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="#3E6B57" stroke-width="3"/>`+av.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4" fill="#3E6B57"/>`).join('')+
+    `<text x="40" y="162" font-size="15" text-anchor="middle">0</text><text x="420" y="162" font-size="15" text-anchor="middle">${N}</text><text x="230" y="166" font-size="15" text-anchor="middle">세대</text><text x="${Math.min(X(av.length-1)+8,395)}" y="${Y(av[av.length-1])-9}" font-size="17">${av[av.length-1].toFixed(1)}</text>`;
+  $$('#fmis li').forEach((l,i)=>l.classList.toggle('ok',!!fd[i]));
+}
+$('#fenv').onclick=e=>{const b=e.target.closest('[data-e]');if(b&&+b.dataset.e!==env){env=+b.dataset.e;run=0;fdraw()}};
+$('#fvar').onclick=e=>{const b=e.target.closest('[data-r]');if(b&&+b.dataset.r!==vr){vr=+b.dataset.r;fstart()}};
+$('#fnext').onclick=fstep;$('#freset').onclick=fstart;fstart();
+/* ---------- ③ 퀴즈: b=[내용,참(1)/거짓(0)] 이면 <보기>형, o의 첫 번째가 정답 ---------- */
+const tb=(rows,cap)=>'<div class="tw"><table>'+(cap?'<caption>'+cap+'</caption>':'')+rows.map((r,i)=>'<tr>'+r.map((c,j)=>i&&j?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table></div>',FAKE='모의 자료';
+const BANK=[
+{q:'변이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['같은 종의 무당벌레에서 딱지날개의 무늬가 서로 다른 것은 변이의 예이다.',1],['변이는 모두 유전자의 차이로만 나타나며 환경의 영향을 받지 않는다.',0],['유전자의 차이로 나타난 변이는 자손에게 전달될 수 있다.',1]],e:'ㄴ. 햇빛이나 영양 상태처럼 환경의 영향으로 나타나는 변이도 있어요.'},
+{q:'표는 초록색 배경에 네 가지 색 먹이를 놓고, 눈에 잘 띄는 것부터 15개를 꺼낸 뒤 남은 색의 비율대로 15개를 더하는 과정을 3회 반복한 결과이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',t:tb([['','빨강','주황','노랑','초록'],['처음','10','10','10','10'],['3회 후','3','5','9','23']],FAKE),b:[['초록색 먹이가 포식자의 눈에 가장 잘 띄었다.',0],['먹이의 색은 생물 집단의 변이에 해당한다.',1],['3회 후 초록색 먹이의 비율은 처음의 2배보다 크다.',1]],e:'ㄱ. 초록색은 배경과 비슷해 눈에 덜 띄어 많이 남았어요. ㄷ. 10/40에서 23/40으로 2.3배가 되었어요.'},
+{q:'먹이 40개 중 15개를 꺼내고 남은 25개에 초록색 먹이가 10개 있다. 남은 색의 비율대로 15개를 더하면 초록색 먹이는 모두 몇 개가 되는가?',o:['16개','12개','15개','20개','25개'],e:'남은 먹이 중 초록색의 비율은 10/25이므로 15 × 10/25 = 6개를 더해요. 10 + 6 = 16개예요.'},
+{q:'색깔 먹이를 이용한 자연선택 모의실험에서 실험 과정과 그 의미를 옳게 짝 지은 것은?',o:['배경색 바꾸기 – 환경 변화','먹이의 여러 가지 색 – 포식','먹이 꺼내기 – 번식','먹이 더하기 – 변이','먹이 더하기 – 환경 변화'],e:'먹이의 색은 변이, 먹이 꺼내기는 포식, 먹이 더하기는 증식(번식), 배경색 바꾸기는 환경 변화를 뜻해요.'},
+{q:'다음은 자연선택으로 진화가 일어나는 과정을 순서 없이 나타낸 것이다. 순서대로 옳게 나열한 것은?',t:'<div class="box"><p>(가) 먹이와 서식지를 두고 개체들이 경쟁한다.</p><p>(나) 형질이 조금씩 다른 많은 자손이 태어난다.</p><p>(다) 이 과정이 오랜 세월 쌓여 집단의 특징이 달라진다.</p><p>(라) 환경에 유리한 형질을 가진 개체가 더 많이 살아남아 자손을 남긴다.</p></div>',o:['(나) → (가) → (라) → (다)','(가) → (나) → (다) → (라)','(나) → (라) → (다) → (가)','(라) → (나) → (가) → (다)','(다) → (나) → (가) → (라)'],e:'과잉 생산과 변이 → 생존경쟁 → 자연선택 → 진화의 순서예요.'},
+{q:'갈라파고스 제도의 여러 섬에는 부리 모양이 서로 다른 핀치가 산다. 이를 자연선택으로 설명한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['조상 핀치 집단에는 부리 모양의 변이가 있었다.',1],['단단한 씨앗을 먹으려고 부리를 많이 쓴 개체의 부리가 커졌고, 커진 부리가 그대로 유전되었다.',0],['섬마다 다른 먹이 환경은 어떤 부리가 유리한지에 영향을 주었다.',1]],e:'ㄴ. 많이 써서 얻은 형질이 유전된 것이 아니라, 먹이에 알맞은 부리를 가진 개체가 더 많이 살아남아 자손을 남긴 결과예요.'},
+{q:'어떤 세균 집단에 항생제를 계속 사용하였더니 항생제 내성 세균의 비율이 높아졌다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['항생제를 사용하기 전에도 집단에 내성 세균이 있었을 수 있다.',1],['항생제를 사용하는 환경에서는 내성 세균이 생존에 유리하다.',1],['항생제에 닿은 세균은 모두 내성 세균으로 변한다.',0]],e:'ㄷ. 내성이 없는 세균은 대부분 죽고, 내성 세균이 살아남아 증식하면서 비율이 높아진 거예요.'},
+{q:'표는 눈이 많이 내리던 지역에 눈이 내리지 않게 되었을 때, 한 토끼 집단의 털색 비율을 나타낸 것이다. 포식자의 눈에 띄는 정도만 결과에 영향을 주었다고 할 때, 옳은 것만을 <보기>에서 있는 대로 고른 것은?',t:tb([['','흰색 털(%)','갈색 털(%)'],['눈이 많이 내릴 때','80','20'],['눈이 내리지 않고 여러 세대 뒤','25','75']],FAKE),b:[['눈이 많이 내릴 때는 흰색 털이 갈색 털보다 생존에 유리했다.',1],['눈이 내리지 않자 흰색 토끼가 스스로 털색을 갈색으로 바꾸었다.',0],['같은 형질이라도 환경에 따라 생존에 유리하거나 불리할 수 있다.',1]],e:'ㄴ. 개체가 털색을 바꾼 것이 아니라, 눈에 덜 띄는 갈색 토끼가 더 많이 살아남아 자손을 남긴 결과예요.'},
+{q:'표는 밝은색 나방과 어두운색 나방을 두 숲에 100마리씩 풀어 준 뒤 다시 잡은 수이다. 포식자의 눈에 띄는 정도만 결과에 영향을 주었다고 할 때, 옳은 것만을 <보기>에서 있는 대로 고른 것은?',t:tb([['','밝은색 나방','어두운색 나방'],['나무가 밝은 숲','40','15'],['나무가 어두운 숲','14','42']],FAKE),b:[['나무가 밝은 숲에서는 밝은색 나방이 생존에 유리하다.',1],['밝은 숲의 나무가 어두워지면 밝은색 나방의 비율이 점차 높아질 것이다.',0],['나방 한 마리 한 마리가 나무의 색에 맞게 몸 색을 바꾼 결과이다.',0]],e:'ㄴ. 나무가 어두워지면 어두운색 나방이 덜 잡아먹혀 그 비율이 높아져요. ㄷ. 개체의 색이 바뀐 것이 아니라, 나무와 색이 비슷한 나방이 덜 잡아먹혀 더 많이 살아남은 결과예요.'},
+{q:'자손에게 유전되어 진화의 원동력이 되는 변이의 예로 가장 적절한 것은?',o:['유전자의 차이로 나타난 무당벌레의 딱지날개 무늬','훈련으로 굵어진 운동선수의 팔 근육','햇볕에 그을려 짙어진 피부색','영양이 부족하여 작아진 몸집','다쳐서 생긴 몸의 흉터'],e:'유전자의 차이로 나타나는 유전적 변이가 진화의 원동력이에요. 나머지는 자손에게 유전되지 않는 비유전적 변이예요.'},
+{q:'다윈의 자연선택설에서 과잉 생산과 변이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['생물은 주어진 환경에서 살아남을 수 있는 것보다 많은 수의 자손을 낳는다.',1],['과잉 생산된 개체들은 형질이 모두 똑같다.',0],['과잉 생산된 개체들 사이에 생존경쟁이 일어난다.',1]],e:'ㄴ. 과잉 생산된 개체들 사이에는 다양한 변이가 나타나요.'},
+{q:'유전적 변이와 자연선택에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['유전적 변이가 다양한 집단일수록 환경이 급격히 변했을 때 살아남는 개체가 있을 가능성이 높다.',1],['환경이 달라져도 생존에 유리한 변이는 항상 같다.',0],['환경에 유리한 유전적 변이를 가진 개체의 형질은 자손에게 전달될 수 있다.',1]],e:'ㄴ. 어떤 변이가 생존에 유리한지는 환경에 따라 달라져요.'},
+{q:'다윈의 자연선택설에서 다음 설명에 해당하는 단계는?',t:'<div class="box"><p style="padding:0;text-indent:0">개체들이 먹이, 서식지, 배우자 등을 차지하기 위해 서로 경쟁한다.</p></div>',o:['생존경쟁','과잉 생산과 변이','적자생존과 자연선택','유전과 진화','환경 변화'],e:'한정된 먹이, 서식지, 배우자 등을 차지하려고 경쟁하는 단계는 생존경쟁이에요.'},
+{q:'부리 크기가 모두 똑같고 자손의 부리 크기도 모두 같은 가상의 핀치 집단이 있다. 먹이가 크고 단단한 씨앗으로 바뀐 뒤 여러 세대가 지났을 때, 이 집단의 부리 크기에 대한 설명으로 옳은 것은? (단, 집단은 유지되며 새로운 변이는 생기지 않는다.)',o:['변이가 없으므로 부리 크기에 대한 자연선택이 일어나지 않는다.','씨앗을 깨려고 노력하여 모두의 부리가 커진다.','부리가 큰 개체의 비율이 점차 높아진다.','부리가 작은 개체의 비율이 점차 높아진다.','한 세대 만에 부리 크기가 다양해진다.'],e:'자연선택이 일어나려면 형질에 변이가 있어야 해요. 모두 같으면 부리 크기에 따른 생존의 차이가 생기지 않아요.'},
+{q:'목이 긴 기린이 많아진 과정을 다윈의 자연선택설로 가장 적절하게 설명한 것은?',o:['목 길이가 다양한 기린 중 목이 긴 개체가 더 많이 살아남아 자손을 남겼다.','높은 곳의 잎을 먹으려고 목을 늘여 길어진 목이 자손에게 전달되었다.','모든 기린이 같은 시기에 스스로 목을 길게 바꾸었다.','목이 짧은 기린이 자라면서 모두 목이 긴 기린으로 바뀌었다.','처음부터 모든 기린의 목 길이가 똑같이 길었다.'],e:'자연선택설은 처음부터 있던 변이 중 환경에 유리한 것이 더 많이 살아남아 자손을 남긴다고 설명해요. 많이 쓴 기관이 발달해 유전된다는 설명은 자연선택설이 아니에요.'},
+{q:'표는 어떤 섬에서 가뭄으로 작은 씨앗이 줄고 크고 단단한 씨앗이 주로 남았을 때, 한 핀치 집단의 평균 부리 크기를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',t:tb([['','가뭄 전','가뭄 뒤 태어난 자손'],['평균 부리 크기(상댓값)','4.0','4.6']],FAKE),b:[['부리가 큰 개체가 가뭄 때 생존에 유리했다.',1],['가뭄 동안 각 개체가 자신의 부리를 크게 바꾼 결과이다.',0],['부리 크기는 부모에게서 자손으로 전달되는 형질이다.',1]],e:'ㄴ. 부리가 큰 개체가 더 많이 살아남아 큰 부리 형질을 자손에게 전달해서 집단의 평균이 커진 거예요.'},
+{q:'빨간색 배경에서 색깔 먹이 모의실험을 3회 반복했더니 초록색 먹이가 2개만 남았다. 이어서 배경을 초록색으로 바꾸어 여러 번 반복할 때에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 포식자는 눈에 잘 띄는 먹이부터 꺼내며, 초록색 먹이는 모두 사라지지 않는다.)',b:[['환경이 변해도 생존에 유리한 형질은 바뀌지 않는다.',0],['초록색 먹이의 비율은 점차 높아질 것이다.',1],['빨간색 먹이는 배경을 바꾸기 전보다 눈에 잘 띈다.',1]],e:'ㄱ. 배경(환경)이 바뀌면 유리한 색도 바뀌어요. 어떤 형질이 유리한지는 환경에 따라 달라져요.'},
+{q:'색깔 먹이 모의실험에서 노란색 먹이가 모두 사라졌다. 그 뒤 배경을 노란색으로 바꾸고 남은 색의 비율대로만 먹이를 더하면 어떻게 되는가?',o:['노란색 먹이는 다시 나타나지 않는다.','노란색 먹이가 가장 빠르게 늘어난다.','다른 색 먹이가 노란색으로 변한다.','네 가지 색이 10개씩으로 돌아간다.','노란색 먹이가 한 번에 15개 늘어난다.'],e:'남아 있는 색에서만 새 먹이가 더해지므로, 사라진 색은 환경이 유리해져도 되돌아오지 않아요. 변이가 다양하게 유지되는 것이 중요한 까닭이에요.'},
+{q:'변이가 생기는 원인에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['돌연변이로 부모에게 없던 새로운 유전자가 나타날 수 있다.',1],['유성생식에서 생식세포가 다양하게 조합되면 형질이 다양한 자손이 태어날 수 있다.',1],['운동으로 발달한 근육은 유전자의 변이이므로 자손에게 전달된다.',0]],e:'ㄷ. 운동으로 발달한 근육은 환경의 영향으로 얻은 형질이어서 자손에게 전달되지 않아요.'},
+{q:'한 종의 새가 환경이 서로 다른 여러 섬에 흩어져 오랜 세월 따로 살았다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['섬마다 유리한 형질이 다르면 집단의 특징이 서로 달라질 수 있다.',1],['오랜 시간이 지나면 한 조상에서 여러 종이 생겨날 수 있다.',1],['이러한 진화 과정은 오늘날 생물다양성이 나타나게 된 원인 중 하나이다.',1]],e:'모두 옳아요. 떨어져 사는 집단이 각자의 환경에 적응하며 오랜 세월 진화하면 서로 다른 종이 생겨 생물다양성이 높아질 수 있어요.'},
+{q:'선인장이 많은 섬에서 선인장 가시보다 긴 부리를 가진 핀치가 번성하게 된 과정으로 가장 적절한 것은?',o:['부리 길이가 다양한 핀치 중 긴 부리를 가진 개체가 더 많이 살아남아 자손을 남겼다.','선인장을 먹으려고 모든 핀치가 스스로 부리를 길게 늘였다.','선인장을 먹은 핀치의 부리가 한 세대 만에 모두 길어졌다.','부리가 짧은 핀치가 자라면서 모두 부리가 긴 핀치로 바뀌었다.','처음부터 모든 핀치의 부리 길이가 똑같이 길었다.'],e:'먹이를 먹기에 알맞은 부리를 가진 개체가 더 많이 살아남았고, 그 형질이 자손에게 전달되는 과정이 반복된 결과예요.'},
+{q:'표는 어떤 지역에서 살충제를 계속 사용할 때 살충제 저항성 모기의 비율이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',t:tb([['','사용 전','1년 뒤','2년 뒤'],['저항성 모기의 비율(%)','5','40','75']],FAKE),b:[['저항성이 없는 모기는 살충제에 닿으면 스스로 저항성을 만들어 살아남는다.',0],['살충제를 사용하기 전에도 저항성 모기가 있었다.',1],['살충제를 사용하는 환경에서는 저항성 모기가 더 많이 살아남아 자손을 남긴다.',1]],e:'ㄱ. 살충제가 모기를 저항성 모기로 바꾼 것이 아니라, 원래 있던 저항성 모기가 선택되어 비율이 높아진 거예요.'},
+{q:'먹이 40개에서 15개를 꺼냈더니 빨강 5개, 주황 10개, 노랑 5개, 초록 5개가 남았다. 남은 색의 비율대로 15개를 더했을 때 전체에서 주황색이 차지하는 비율은?',o:['40 %','25 %','30 %','50 %','60 %'],e:'주황색은 15 × 10/25 = 6개를 더해 16개가 돼요. 16/40 = 40 %예요. 남은 비율대로 더하므로 10/25(40 %)와 같아요.'},
+{q:'자연선택과 진화에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',b:[['한 개체가 살아가는 동안 형질이 변하는 것을 진화라고 한다.',0],['환경에 적응하기 유리한 형질을 가진 개체는 자손을 남길 확률이 크다.',1],['자연선택이 여러 세대 반복되면 집단에서 유리한 형질을 가진 개체의 비율이 증가한다.',1]],e:'ㄱ. 진화는 한 개체가 변하는 것이 아니라, 오랜 시간 동안 여러 세대를 거치면서 생물이 변화하는 현상이에요.'}
+];
+const CB=['ㄱ','ㄴ','ㄷ','ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],esc=s=>s.replace(/<보기>/g,'<span style="white-space:nowrap">&lt;보기&gt;</span>');
+window.__BANK=BANK;
+function quiz(){
+  let got=0,dn=0;const box=$('#ql');box.innerHTML='';
+  const sc=()=>$('#qs').textContent=dn===10?`10문제 중 ${got}문제를 맞혔어요!`:`맞힌 문제 ${got} · 푼 문제 ${dn} / 10`;
+  shuf(BANK).slice(0,10).forEach((q,k)=>{
+    let ops,ans;
+    if(q.b){ans=q.b.map((x,i)=>x[1]?'ㄱㄴㄷ'[i]:'').filter(Boolean).join(', ');const o=shuf(CB.filter(x=>x!==ans)).slice(0,4).concat(ans);ops=CB.filter(x=>o.includes(x))}
+    else{ans=q.o[0];ops=shuf(q.o)}
+    const c=document.createElement('div');c.className='qb-card';
+    c.innerHTML=`<div class="qb-q"><span class="qb-n">${k+1}</span><span>${esc(q.q)}</span></div>${q.t||''}${q.b?'<div class="box"><p class="t">&lt;보 기&gt;</p>'+q.b.map((x,i)=>`<p>${'ㄱㄴㄷ'[i]}. ${x[0]}</p>`).join('')+'</div>':''}<div class="qb-opts${ops.every(x=>x.length<11)?' c5':''}">${ops.map((o,i)=>`<button type="button" class="op" data-i="${i}">${'①②③④⑤'[i]} ${o}</button>`).join('')}</div><div class="ex" hidden></div>`;
+    c.querySelector('.qb-opts').onclick=e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;const ok=ops[b.dataset.i]===ans;dn++;if(ok)got++;
+      c.querySelectorAll('.op').forEach((x,i)=>{x.disabled=true;if(ops[i]===ans)x.classList.add('r')});if(!ok)b.classList.add('w');
+      const ex=c.querySelector('.ex');ex.hidden=false;ex.classList.add(ok?'ok':'no');ex.textContent=(ok?'정답이에요! ':'정답은 '+'①②③④⑤'[ops.indexOf(ans)]+'번이에요. ')+q.e;sc()};
+    box.appendChild(c)});
+  sc();
+}
+$('#qinfo').textContent=`문제은행 ${BANK.length}문제 중 10문제가 무작위로 나와요`;
+$('#qr').onclick=quiz;quiz();
+}
+</script>
+<script>
+/* 컴퓨터(마우스) 화면에서 보이는 내용 전체가 한 화면에 들어오게 맞춘다. fitpc.js 대신 쓴다. */
+(function(){if(window.__fitpc)return;window.__fitpc=1;if(!matchMedia('(pointer:fine) and (min-width:1000px)').matches)return;var de=document.documentElement,t;
+function fit(){de.style.zoom=1;var z=1,w=document.querySelector('.wrap');for(var k=0;k<4;k++){var b=w.getBoundingClientRect().bottom+scrollY;if(b<=innerHeight)break;z=Math.max(.6,z*innerHeight/b*.995);de.style.zoom=z}}
+function later(){clearTimeout(t);t=setTimeout(fit,60)}
+addEventListener('load',later);addEventListener('resize',later);document.addEventListener('click',function(e){if(e.target.closest('button,i,circle'))later()},true);if(document.fonts)document.fonts.ready.then(later);later()})();
+</script>
+<!--mfix--><style>@media(max-width:700px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}#tabs button{white-space:nowrap;font-size:14.5px;padding:8px 6px}.tools{left:10px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:13px;padding:5px 8px;white-space:nowrap}}</style><!--/mfix-->
+<!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->
+<!--qslide--><script src="../qslide.js"></script><!--/qslide-->
+<!--fitpc--><script src="../fitpc.js"></script><!--/fitpc-->
+<a href="../#life-science" data-sync-home style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:Jua,'Gowun Dodum',sans-serif;font-size:14px;text-decoration:none;color:#2b2f55;background:#fff;border:2px solid #dde2f7;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(90,100,170,.18)">⌂ 처음으로</a>
+<!--wm-->
+<!-- © Science Class by Teacher 노글라쓰 · https://dajihoya.github.io/scienceclass/ -->
+<div data-wm style="position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;font:12px/1.4 IsYun,Jua,'Gowun Dodum',sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9">© Science Class by Teacher 노글라쓰</div>
+<script>(function(){var T='© Science Class by Teacher 노글라쓰',S='position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147483647;pointer-events:none;font:12px/1.4 IsYun,Jua,sans-serif;color:#2b2f55;background:#fff;border:1px solid #dde2f7;border-radius:999px;padding:2px 10px;opacity:.9;display:block;visibility:visible;transform:none;filter:none;clip-path:none';var h,r,t;function mk(){h=document.createElement('noh-mark');h.setAttribute('style','all:initial;'+S);r=h.attachShadow({mode:'closed'});t=document.createElement('span');t.textContent=T;r.appendChild(t);}function ok(){if(!h||!h.isConnected||!t.isConnected||t.textContent!==T)return false;var c=getComputedStyle(h);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.5&&c.position==='fixed';}function fix(){if(ok())return;if(h&&h.remove)h.remove();mk();(document.body||document.documentElement).appendChild(h);document.querySelectorAll('[data-wm]').forEach(function(e){e.style.display='none'});}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(fix,1500);})();</script>
+<!--/wm-->
+</body>
+</html>

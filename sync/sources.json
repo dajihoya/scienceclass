@@ -140,5 +140,11 @@
     "artifact": "https://claude.ai/artifact/ELi12sXLQW7juALvsgae8k",
     "file": "physics/light-mix.html",
     "back": "../#physics"
+  },
+  {
+    "id": "natural-selection",
+    "artifact": "https://claude.ai/artifact/CPxLvZbMyEDVYAYtC9u9cM",
+    "file": "life-science/natural-selection.html",
+    "back": "../#life-science"
   }
 ]

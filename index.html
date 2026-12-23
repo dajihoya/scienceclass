@@ -288,6 +288,10 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
         <span class="hd"><span class="pic" style="--bsoft:#FFF1E6" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="21" cy="33" r="17" fill="#F4AE92"/><circle cx="43" cy="33" r="17" fill="#F4AE92"/><path d="M14 18l6 8M20 18l-6 8" stroke="#E2788F" stroke-width="3.4" stroke-linecap="round"/><path d="M44 18l6 8M50 18l-6 8" stroke="#5B8FD1" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="34" r="2.4" fill="#2A2140"/><circle cx="26" cy="34" r="2.4" fill="#2A2140"/><circle cx="38" cy="34" r="2.4" fill="#2A2140"/><circle cx="48" cy="34" r="2.4" fill="#2A2140"/><path d="M18 40q3 3 6 0M40 40q3 3 6 0" stroke="#2A2140" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="39" r="2.2" fill="#FFB3C4"/><circle cx="52" cy="39" r="2.2" fill="#FFB3C4"/></svg></span><b data-sync="cell-division">세포 분열 시뮬레이션</b></span>
         <span class="tags"><i>시뮬레이션</i></span>
       </a>
+      <a class="note" data-topic="life-science" data-hs-only data-hs="통합과학2|Ⅰ|변화와 다양성" href="life-science/natural-selection.html">
+        <span class="hd"><span class="pic" style="--bsoft:#E3EDE6" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M27 15Q24 7 17 8M37 15Q40 7 47 8M15 34H8M16 44L9 48M49 34H56M48 44L55 48" stroke="#2F3A34" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="40" rx="18" ry="17" fill="#6E9C69"/><path d="M32 30V57" stroke="#2F3A34" stroke-opacity=".5" stroke-width="2.4"/><circle cx="23" cy="42" r="3.2" fill="#3E6B57"/><circle cx="41" cy="42" r="3.2" fill="#3E6B57"/><circle cx="32" cy="22" r="12.5" fill="#8DB588"/><circle cx="27" cy="21" r="2.6" fill="#2A2140"/><circle cx="37" cy="21" r="2.6" fill="#2A2140"/><path d="M29 26q3 3 6 0" stroke="#2A2140" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><b data-sync="natural-selection">자연선택</b></span>
+        <span class="tags"><i>모의실험</i></span>
+      </a>
     </div>
   </section>
 
@@ -370,6 +374,8 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
   function helpPane() { var s = document.createElement('section'); s.className = 'row helpers'; s.style.setProperty('--c', '#8E6BC8'); s.appendChild(helpSec.querySelector('.notes').cloneNode(true)); return s; }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var cards = [].slice.call(document.querySelectorAll('section.row[id] a.note'));
+  /* data-hs-only: 고등학교 보기에만 나오는 자료 */
+  cards.forEach(function (c) { if (c.hasAttribute('data-hs-only')) c.remove(); });
   var topicTabs = document.getElementById('topicTabs'), gradeTabs = document.getElementById('gradeTabs');
   var box = document.getElementById('by-grade');
   var topicPanes = [], gradePanes = [];
@@ -455,7 +461,7 @@ header{position:relative}.hs-subj{margin:6px 0 2px;font-family:var(--display);fo
 
   /* 고등학교: 카드의 data-hs = "과목|단원번호|단원명" (2022 개정 고등 과목) */
   var hsBox = document.getElementById('hs-view'), hsTabs = document.getElementById('hsTabs'), hsPanes = [];
-  var HS_SUBJ = ['물리학', '전자기와 양자', '화학', '생명과학', '생물의 유전', '지구과학', '행성우주과학'];
+  var HS_SUBJ = ['통합과학2', '물리학', '전자기와 양자', '화학', '생명과학', '생물의 유전', '지구과학', '행성우주과학'];
   var hsItems = TOPICS.map(function (t) {
     var list = cards.filter(function (c) { return c.dataset.hs && c.dataset.topic === t[0]; });
     var sec = document.createElement('section'); sec.className = 'row';
