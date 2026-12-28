@@ -236,7 +236,7 @@ float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vnoise(p);p=p*2.03+v
 vec2 worley(vec3 p){vec3 i=floor(p),f=fract(p);float d1=8.,d2=8.;
  for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(float(x),float(y),float(z));vec3 r=g+h33(i+g)-f;float d=dot(r,r);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}
  return vec2(sqrt(d1),sqrt(d2));}`;
-// t: 0 기본, 1 폐(소엽 무늬+검은 점), 2 심장(지방), 3 이자(작은 소엽), 4 관(가로 고리), 5 근육막
+// t: 0 기본, 1 허파(소엽 무늬+검은 점), 2 심장(지방), 3 이자(작은 소엽), 4 관(가로 고리), 5 근육막
 const SURF={heartcut:{s:5,a:.09,b:.7,t:5},heartside:{s:3,a:.07,b:.5},bone:{s:4,a:.07,b:.25},trachea:{s:3,a:.06,b:.3},bronchi:{s:3,a:.06,b:.3},lung:{s:2.4,a:.1,b:1.4,t:1,c2:0x3a2a32},
   heart:{s:2.6,a:.08,b:.8,t:2,c2:0xE8C67E},coronary:{s:4,a:.05,b:.2},cor_sinus:{s:4,a:.05,b:.2},
   aorta:{s:3,a:.04,b:.15},artery:{s:3,a:.04,b:.15},pa:{s:3,a:.04,b:.15},pv:{s:3,a:.04,b:.15},vc:{s:3,a:.04,b:.15},portal:{s:3,a:.04,b:.15},
@@ -337,15 +337,15 @@ async function loadAnatomy(){
   arrow(ure.clone().add(V(.1,-.1,.1)),ure.clone().add(V(.8,-2.2,.4)),C.exc);
   /* 이름표 */
   const mid=k=>{const v=LM[k];return Array.isArray(v[0])?v[Math.floor(v.length/2)]:v};
-  LAB=[['숨관',mid('trachea'),C.res,'res'],['숨관가지',mid('bronR'),C.res,'res'],['폐',mid('lung_R_upper'),C.res,'res'],['가로막',mid('diaph'),C.res,'res'],
+  LAB=[['숨관',mid('trachea'),C.res,'res'],['숨관가지',mid('bronR'),C.res,'res'],['허파',mid('lung_R_upper'),C.res,'res'],['가로막',mid('diaph'),C.res,'res'],
    ['심장',hc.toArray(),C.cir,'cir'],['대동맥',mid('abd'),C.cir,'cir'],['대정맥',mid('ivc'),C.cir,'cir'],
    ['식도',mid('esoph'),C.dig,'dig'],['간',mid('liver'),C.dig,'dig'],['쓸개',mid('gb'),C.dig,'dig'],['위',mid('stomach'),C.dig,'dig'],['이자(췌장)',mid('panc'),C.dig,'dig'],
    ['십이지장',mid('duod'),C.dig,'dig'],['작은창자',mid('si'),C.dig,'dig'],['큰창자',mid('colonA'),C.dig,'dig'],
    ['콩팥',mid('kidL'),C.exc,'exc'],['부신',mid('adrenal'),'#C08A2A','endo'],['오줌관',mid('urMid'),C.exc,'exc'],['방광',mid('bladder'),C.exc,'exc'],
    ['온몸 세포 (확대)',[sx+2.2,cy+1.85,.6],C.cell,'cell',1],['마이토콘드리아 (단면)',cellG.position.clone().add(V(.3,-.75,.5)).toArray(),'#C0661E','cell',1],['핵',cellG.position.clone().add(V(-.3,.62,.3)).toArray(),'#7A3A44','cell',1,'cell'],['세포막',cellG.position.clone().add(V(-.95,-.55,.3)).toArray(),'#A0702E','cell',1,'cell'],
-   ['숨관가지',mid('lung_R_upper'),C.res,'res',0,'lung',1],['폐',mid('lung_R_lower'),C.res,'res',0,'lung',1],['허파꽈리 (확대)',SG.alvG.position.clone().add(V(0,1.85,0)).toArray(),C.res,'res',1,'lung'],
+   ['숨관가지',mid('lung_R_upper'),C.res,'res',0,'lung',1],['허파',mid('lung_R_lower'),C.res,'res',0,'lung',1],['허파꽈리 (확대)',SG.alvG.position.clone().add(V(0,1.85,0)).toArray(),C.res,'res',1,'lung'],
    ['허파꽈리',SG.alvG.position.clone().add(V(.75,1.05,.3)).toArray(),C.res,'res',1,'lung'],['모세혈관',SG.alvG.position.clone().add(V(-.15,-1.1,.1)).toArray(),C.cir,'cir',1,'lung'],
-   ['우심방',SG.hsG.position.clone().add(V(-0.55,0.3,0.2).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['우심실',SG.hsG.position.clone().add(V(-0.45,-0.42,0.2).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['좌심방',SG.hsG.position.clone().add(V(0.6,0.3,0.2).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],['좌심실',SG.hsG.position.clone().add(V(0.5,-0.55,0.2).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],['판막',SG.hsG.position.clone().add(V(-0.52,-0.1,0.3).multiplyScalar(1.2)).toArray(),'#9A7A2A','cir',1,'heart'],['대동맥',SG.hsG.position.clone().add(V(0.62,1.28,0).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],['폐동맥',SG.hsG.position.clone().add(V(-0.75,1.08,0.2).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['대정맥',SG.hsG.position.clone().add(V(-0.98,1.3,0).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['폐정맥',SG.hsG.position.clone().add(V(1.22,0.6,0).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],
+   ['우심방',SG.hsG.position.clone().add(V(-0.55,0.3,0.2).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['우심실',SG.hsG.position.clone().add(V(-0.45,-0.42,0.2).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['좌심방',SG.hsG.position.clone().add(V(0.6,0.3,0.2).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],['좌심실',SG.hsG.position.clone().add(V(0.5,-0.55,0.2).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],['판막',SG.hsG.position.clone().add(V(-0.52,-0.1,0.3).multiplyScalar(1.2)).toArray(),'#9A7A2A','cir',1,'heart'],['대동맥',SG.hsG.position.clone().add(V(0.62,1.28,0).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],['허파동맥',SG.hsG.position.clone().add(V(-0.75,1.08,0.2).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['대정맥',SG.hsG.position.clone().add(V(-0.98,1.3,0).multiplyScalar(1.2)).toArray(),'#3F67C8','cir',1,'heart'],['허파정맥',SG.hsG.position.clone().add(V(1.22,0.6,0).multiplyScalar(1.2)).toArray(),'#C0202E','cir',1,'heart'],
    ['겉질',[LM.kidL[0]+(LM.kidRmax[0]-LM.kidRmin[0])*.42,LM.kidL[1]+.45,LM.kidL[2]],C.exc,'exc',0,'kidney',1],['속질',[LM.kidL[0]+(LM.kidRmax[0]-LM.kidRmin[0])*.2,LM.kidL[1]-.25,LM.kidL[2]],C.exc,'exc',0,'kidney',1],
    ['콩팥깔때기',V(...LM.kidL).lerp(V(...LM.urTopL),.6).toArray(),'#B08A2A','exc',0,'kidney',1],['오줌관',mid('urMid'),C.exc,'exc',0,'kidney',1],['네프론 (확대)',SG.nepG.position.clone().add(V(0,1.85,0)).toArray(),C.exc,'exc',1,'kidney'],
    ['토리',SG.nepG.position.clone().add(V(-.75,.95,.3)).toArray(),C.cir,'exc',1,'kidney'],['보먼주머니',SG.nepG.position.clone().add(V(-.55,-.2,.3)).toArray(),'#B08A2A','exc',1,'kidney'],
@@ -448,9 +448,9 @@ function buildHeartSection(pos){
   const SVC=[[-.6,1.32,0],[-.6,.8,0],[-.58,.42,-.05],[-.56,.25,-.06]],IVC=[[-.72,-1.3,-.08],[-.8,-.9,-.2],[-.82,-.4,-.22],[-.7,.12,-.07]];
   const PV1=[[1.25,.42,0],[.98,.38,-.04],[.72,.32,-.06]],PV2=[[1.25,.16,0],[.98,.18,-.04],[.74,.22,-.06]];
   tubeM(AO,.12,0xD63A44,'대동맥','cir',G,80);[[.26,1.15,.04],[.42,1.21,0],[.57,1.18,-.05]].forEach((p,i)=>tubeM([p,[p[0]+(i-1)*.06,1.38,p[2]]],.045,0xD63A44,'대동맥','cir',G,10));
-  tubeM(PT,.12,0x4D6FCC,'폐동맥','cir',G,40);tubeM(PAR,.08,0x4D6FCC,'폐동맥','cir',G,40);tubeM(PAL,.08,0x4D6FCC,'폐동맥','cir',G,40);
+  tubeM(PT,.12,0x4D6FCC,'허파동맥','cir',G,40);tubeM(PAR,.08,0x4D6FCC,'허파동맥','cir',G,40);tubeM(PAL,.08,0x4D6FCC,'허파동맥','cir',G,40);
   tubeM(SVC,.11,0x3F5FB8,'대정맥','cir',G,40);tubeM(IVC,.11,0x3F5FB8,'대정맥','cir',G,40);
-  tubeM(PV1,.065,0xD6505C,'폐정맥','cir',G,30);tubeM(PV2,.065,0xD6505C,'폐정맥','cir',G,30);
+  tubeM(PV1,.065,0xD6505C,'허파정맥','cir',G,30);tubeM(PV2,.065,0xD6505C,'허파정맥','cir',G,30);
   const ins=(p)=>[p[0],p[1],-.06];
   pathFlow(G,[SVC[0],SVC[1],SVC[2],ins([-.55,.25]),ins([-.52,.02]),ins([-.48,-.35]),ins([-.2,-.42]),PT[0],PT[1],PT[2],PT[3],PAR[1],PAR[2],PAR[3]],0x2E52B8,9,.09);
   pathFlow(G,[IVC[0],IVC[1],IVC[2],IVC[3],ins([-.55,.12]),ins([-.52,.0]),ins([-.45,-.4]),ins([-.2,-.45]),PT[0],PT[1],PT[2],PT[3],PAL[1],PAL[2],PAL[3]],0x2E52B8,9,.09);
@@ -495,9 +495,9 @@ function buildSections(sx){
   const lNe=linkLine(V(-(sx+.75),LM.kidR[1]-.3,.6),V(...LM.kidR),0x8B6FE0);lNe.visible=false;
   const lHe=linkLine(V(sx+.45,hc.y+.2,.6),hc.clone(),0xD63A44);lHe.visible=false;
   SEC.lung={z:lz,clip:['lung_R_upper','lung_R_middle','lung_R_lower'],show:['btree'],extra:[alvG,lAl],cut:0xE9A0A8,
-    names:['폐','숨관','숨관가지','허파꽈리','모세혈관'],focus:alvG.position.clone(),d:6.5};
+    names:['허파','숨관','숨관가지','허파꽈리','모세혈관'],focus:alvG.position.clone(),d:6.5};
   SEC.heart={z:0,clip:[],show:[],extra:[hsG,lHe],
-    names:['심장','관상 혈관','판막','대동맥','대정맥','폐동맥','폐정맥'],focus:hsG.position.clone(),d:7.5};
+    names:['심장','관상 혈관','판막','대동맥','대정맥','허파동맥','허파정맥'],focus:hsG.position.clone(),d:7.5};
   SEC.kidney={z:LM.kidR[2],clip:['kidney'],show:[],extra:[kidIn,nepG,lNe],cut:0xB5675E,inner:kidIn,
     names:['콩팥','오줌관','방광','요도','속질','콩팥깔때기','토리','보먼주머니','세뇨관','모세혈관','부신'],focus:V(0,LM.kidR[1],LM.kidR[2]),d:13};
   SEC.cell={z:0,clip:[],show:[],extra:[],names:[],focus:cellG.position.clone(),d:6.5,cell:1};
@@ -630,8 +630,8 @@ DIAG.heart=()=>{BL=0;const m=(x,y)=>[500+x*215,322-y*215],M=a=>a.map(p=>m(p[0],p
    flowP(P([[-.6,1.1],[-.58,.6],[-.55,.25],[-.52,.02],[-.46,-.38],[-.22,-.45],[-.1,-.1],[-.08,.5]]),'#1F3F99')+
    flowP(P([[1.15,.3],[.75,.28],[.55,.22],[.53,0],[.5,-.5],[.32,-.42],[.2,.1],[.14,.65]]),'#9E1020')+
    lab('우심방',150,215,m(-.6,.28)[0],m(-.6,.28)[1],db)+lab('우심실',150,430,m(-.5,-.45)[0],m(-.5,-.45)[1],db)+lab('대정맥',150,80,m(-.6,1.15)[0],m(-.6,1.15)[1],db)+lab('대정맥',150,560,m(-.74,-1.15)[0],m(-.74,-1.15)[1],db)+
-   lab('폐동맥',150,140,m(-.6,.92)[0],m(-.6,.92)[1],db)+lab('판막',150,320,m(-.6,-.12)[0],m(-.6,-.12)[1],'#9A7A2A')+
-   lab('대동맥',850,58,m(.55,1.17)[0],m(.55,1.17)[1],dr)+lab('폐정맥',850,265,m(1.05,.3)[0],m(1.05,.3)[1],dr)+lab('좌심방',850,200,m(.62,.3)[0],m(.62,.3)[1],dr)+
+   lab('허파동맥',150,140,m(-.6,.92)[0],m(-.6,.92)[1],db)+lab('판막',150,320,m(-.6,-.12)[0],m(-.6,-.12)[1],'#9A7A2A')+
+   lab('대동맥',850,58,m(.55,1.17)[0],m(.55,1.17)[1],dr)+lab('허파정맥',850,265,m(1.05,.3)[0],m(1.05,.3)[1],dr)+lab('좌심방',850,200,m(.62,.3)[0],m(.62,.3)[1],dr)+
    lab('좌심실',850,440,m(.55,-.5)[0],m(.55,-.5)[1],dr)+lab('판막',850,330,m(.6,-.12)[0],m(.6,-.12)[1],'#9A7A2A')+
    `<g transform="translate(330,630)" font-size="17"><rect width="16" height="16" y="-13" rx="3" fill="#E06470"/><text x="22">동맥혈 (산소 많음)</text><rect x="190" width="16" height="16" y="-13" rx="3" fill="#6F8EDB"/><text x="212">정맥혈 (산소 적음)</text>
     <text x="400" fill="#8A746C">※ 그림의 왼쪽이 몸의 오른쪽이에요.</text></g></svg>`};
@@ -654,7 +654,7 @@ DIAG.lung=()=>{BL=0;
    `<text x="610" y="390" text-anchor="end" font-size="20" fill="#2F8FC4">산소</text><text x="770" y="390" font-size="20" fill="#6E7F90">이산화 탄소</text>`+
    lab('숨관가지',140,95,110,140,'#8A746C','start')+lab('허파꽈리',470,140,385,175,'#C0506A')+lab('모세혈관',470,500,420,470,'#D63A44')+
    lab('허파꽈리',880,150,800,190,'#C0506A')+lab('모세혈관',985,600,890,505,'#D63A44','end')+
-   `<text x="505" y="580" font-size="16" fill="#2C4590">← 폐동맥에서 (정맥혈)</text><text x="905" y="560" text-anchor="end" font-size="16" fill="#8E2229">폐정맥으로 (동맥혈) →</text>
+   `<text x="505" y="580" font-size="16" fill="#2C4590">← 허파동맥에서 (정맥혈)</text><text x="905" y="560" text-anchor="end" font-size="16" fill="#8E2229">허파정맥으로 (동맥혈) →</text>
     <g transform="translate(24,612)" font-size="17" fill="#4A3B36"><text>기체는 농도가 높은 곳에서 낮은 곳으로 <tspan fill="#B03A5A">확산</tspan>해요. 허파꽈리가 많아 표면적이 넓어 기체 교환이 잘 일어나요.</text></g></svg>`};
 
 DIAG.kidney=()=>{BL=0;
@@ -720,9 +720,9 @@ function setView(v){view=v;document.body.classList.toggle('schema',v==='2d');doc
 
 /* ---------- 기관 하나만 보기 ---------- */
 const ORG_INFO={
- '숨관':{n:['숨관'],s:'res',d:'코와 폐를 잇는 공기의 통로예요. C자 모양의 <b>연골</b> 고리가 있어 관이 찌그러지지 않아요.'},
- '숨관가지':{n:['숨관가지'],s:'res',d:'숨관이 두 갈래로 나뉘어 양쪽 폐로 들어가는 관이에요. 폐 속에서 계속 가지를 쳐서 <b>허파꽈리</b>까지 이어져요.'},
- '폐':{n:['폐'],s:'res',d:'수많은 <b>허파꽈리</b>로 이루어져 표면적이 매우 넓어서 기체 교환이 잘 일어나요. 폐는 근육이 없어 스스로 움직이지 못하고, <b>갈비뼈와 가로막</b>의 움직임으로 숨을 쉬어요. 오른쪽 폐는 3엽, 왼쪽 폐는 2엽이에요.'},
+ '숨관':{n:['숨관'],s:'res',d:'코와 허파를 잇는 공기의 통로예요. C자 모양의 <b>연골</b> 고리가 있어 관이 찌그러지지 않아요.'},
+ '숨관가지':{n:['숨관가지'],s:'res',d:'숨관이 두 갈래로 나뉘어 양쪽 허파로 들어가는 관이에요. 허파 속에서 계속 가지를 쳐서 <b>허파꽈리</b>까지 이어져요.'},
+ '허파':{n:['허파'],s:'res',d:'수많은 <b>허파꽈리</b>로 이루어져 표면적이 매우 넓어서 기체 교환이 잘 일어나요. 허파는 근육이 없어 스스로 움직이지 못하고, <b>갈비뼈와 가로막</b>의 움직임으로 숨을 쉬어요. 오른쪽 허파는 3엽, 왼쪽 허파는 2엽이에요.'},
  '가로막':{n:['가로막'],s:'res',d:'가슴(흉강)과 배(복강)를 나누는 근육으로 된 막이에요. <b>들숨</b> 때 수축해서 내려가고, <b>날숨</b> 때 이완해서 올라가요.'},
  '심장':{n:['심장','관상 혈관'],s:'cir',d:'<b>2심방 2심실</b>로 이루어져 있어요. 심실이 수축하면 혈액이 동맥으로 나가요. 온몸으로 혈액을 보내는 <b>좌심실</b>의 벽이 가장 두꺼워요. 심장 표면의 <b>관상 동맥</b>은 심장 근육 자체에 산소와 영양소를 공급해요.'},
  '대동맥':{n:['대동맥'],s:'cir',d:'좌심실에서 나온 혈액을 온몸으로 보내는 가장 굵은 <b>동맥</b>이에요. 심장에서 올라갔다가 활처럼 휘어 척추 앞을 따라 내려가요.'},
@@ -740,9 +740,9 @@ const ORG_INFO={
  '허파꽈리':{n:['허파꽈리'],s:'res',d:'숨관가지 끝에 포도송이처럼 달린 작은 공기 주머니예요. 표면이 <b>모세혈관</b>으로 둘러싸여 있어서 허파꽈리와 모세혈관 사이에서 산소와 이산화 탄소가 <b>확산</b>으로 교환돼요.'},
  '모세혈관':{n:['모세혈관'],s:'cir',d:'동맥과 정맥을 잇는 아주 가는 혈관이에요. 혈관 벽이 <b>한 겹</b>의 세포로 되어 있어서 주변 조직과 물질 교환이 잘 일어나요.'},
  '우심방':{n:['우심방'],s:'cir',d:'온몸을 돈 혈액이 <b>대정맥</b>을 통해 들어오는 방이에요.'},
- '우심실':{n:['우심실'],s:'cir',d:'혈액을 <b>폐동맥</b>으로 내보내 폐로 보내는 방이에요(허파순환의 시작).'},
- '좌심방':{n:['좌심방'],s:'cir',d:'폐에서 산소를 받은 혈액이 <b>폐정맥</b>을 통해 들어오는 방이에요.'},
- '좌심실':{n:['좌심실'],s:'cir',d:'혈액을 <b>대동맥</b>으로 내보내 온몸으로 보내는 방이에요(온몸순환의 시작). 벽이 가장 두꺼워요.'},
+ '우심실':{n:['우심실'],s:'cir',d:'혈액을 <b>허파동맥</b>으로 내보내 허파로 보내는 방이에요(허파 순환의 시작).'},
+ '좌심방':{n:['좌심방'],s:'cir',d:'허파에서 산소를 받은 혈액이 <b>허파정맥</b>을 통해 들어오는 방이에요.'},
+ '좌심실':{n:['좌심실'],s:'cir',d:'혈액을 <b>대동맥</b>으로 내보내 온몸으로 보내는 방이에요(온몸 순환의 시작). 벽이 가장 두꺼워요.'},
  '판막':{n:['판막'],s:'cir',d:'심방과 심실 사이, 심실과 동맥 사이에 있어 혈액이 <b>거꾸로 흐르는 것을 막아요</b>.'},
  '토리':{n:['토리'],s:'exc',d:'모세혈관이 실뭉치처럼 뭉쳐 있는 구조예요. 혈압이 높아 크기가 작은 물질이 보먼주머니로 <b>여과</b>돼요.'},
  '보먼주머니':{n:['보먼주머니'],s:'exc',d:'토리를 감싸고 있는 주머니 모양의 구조예요. 토리에서 여과된 물질을 받아 세뇨관으로 보내요.'},
@@ -800,29 +800,29 @@ function buildRoutes(){
     w(L('si')[L('si').length-2],'작은창자 안쪽 <b>융털</b>로 흡수돼요. 포도당·아미노산(<b>수용성</b>)은 <b>모세혈관</b>으로, 지방산·모노글리세리드(<b>지용성</b>)는 <b>암죽관</b>으로 들어가요.',['작은창자']),
     w(L('portal'),'모세혈관으로 흡수된 영양소는 <b>간문맥</b>을 따라 <b>간</b>으로 가요.',['간문맥','간']),L('liver'),...ivcTop,
     w(L('RA'),'간을 지나 <b>대정맥</b> → <b>우심방</b> → <b>우심실</b>로 들어와요.',['심장','대정맥']),L('RV'),
-    w(L('pt')[0],'<b>폐동맥</b>을 따라 폐를 한 바퀴 도는 <b>허파순환</b>을 거쳐요.',['폐동맥','폐']),...pulmR.slice(1),L('lung_R_middle'),
-    w(L('pvR'),'<b>폐정맥</b>을 따라 심장으로 돌아와요.',['폐정맥']),w(L('LA'),'<b>좌심방</b> → <b>좌심실</b>로 와요.',['심장']),L('LV'),
-    w(L('asc')[0],'좌심실이 수축하면 <b>대동맥</b>을 따라 온몸으로 이동해요. (<b>온몸순환</b>)',['대동맥']),...toArm,
+    w(L('pt')[0],'<b>허파동맥</b>을 따라 허파를 한 바퀴 도는 <b>허파 순환</b>을 거쳐요.',['허파동맥','허파']),...pulmR.slice(1),L('lung_R_middle'),
+    w(L('pvR'),'<b>허파정맥</b>을 따라 심장으로 돌아와요.',['허파정맥']),w(L('LA'),'<b>좌심방</b> → <b>좌심실</b>로 와요.',['심장']),L('LV'),
+    w(L('asc')[0],'좌심실이 수축하면 <b>대동맥</b>을 따라 온몸으로 이동해요. (<b>온몸 순환</b>)',['대동맥']),...toArm,
     w(cellIn,'모세혈관에서 영양소가 <b>조직 세포</b>로 들어가 산소와 함께 <b>세포호흡</b>에 쓰여 <b>에너지</b>를 내요. 🎉',['세포','마이토콘드리아'])],
    oxy:[w(L('nose'),'<b>코</b>로 숨을 들이쉬면 산소가 든 공기가 들어와요. (<b>들숨</b>: 갈비뼈가 올라가고 <b>가로막</b>이 내려가요)',['숨관','가로막']),pharynx,
     w(L('trachea')[0],'공기는 <b>숨관</b>을 지나요.',['숨관']),...L('trachea').slice(1),
-    w(L('bronR')[0],'기관은 두 갈래 <b>숨관가지</b>로 나뉘어 양쪽 폐로 들어가요.',['숨관가지']),...L('bronR').slice(1),
-    w(L('lung_R_middle'),'<b>허파꽈리</b> 도착! 허파꽈리의 산소 농도가 모세혈관보다 높아서 산소가 <b>확산</b>으로 모세혈관으로 들어가요.',['폐']),
-    w(L('pvR'),'산소가 많은 혈액(<b>동맥혈</b>)이 <b>폐정맥</b>을 따라 심장으로 가요.',['폐정맥']),
+    w(L('bronR')[0],'기관은 두 갈래 <b>숨관가지</b>로 나뉘어 양쪽 허파로 들어가요.',['숨관가지']),...L('bronR').slice(1),
+    w(L('lung_R_middle'),'<b>허파꽈리</b> 도착! 허파꽈리의 산소 농도가 모세혈관보다 높아서 산소가 <b>확산</b>으로 모세혈관으로 들어가요.',['허파']),
+    w(L('pvR'),'산소가 많은 혈액(<b>동맥혈</b>)이 <b>허파정맥</b>을 따라 심장으로 가요.',['허파정맥']),
     w(L('LA'),'<b>좌심방</b>으로 들어와요.',['심장']),w(L('LV'),'<b>좌심실</b>이 수축해 혈액을 힘차게 내보내요.',['심장']),
-    w(L('asc')[0],'<b>대동맥</b>을 따라 온몸으로 이동해요. (<b>온몸순환</b>)',['대동맥']),...toArm,
+    w(L('asc')[0],'<b>대동맥</b>을 따라 온몸으로 이동해요. (<b>온몸 순환</b>)',['대동맥']),...toArm,
     w(cellIn,'모세혈관의 산소가 <b>확산</b>으로 <b>조직 세포</b>로 들어가 <b>세포호흡</b>에 쓰여요. 🎉',['세포','마이토콘드리아'])],
    co2:[w(cellOut,'조직 세포에서 <b>세포호흡</b> 결과 <b>이산화 탄소</b>와 물이 생겨요.',['세포','마이토콘드리아']),
     w(sideV,'이산화 탄소가 <b>확산</b>으로 모세혈관으로 들어가 <b>정맥</b>을 따라 이동해요.',['대정맥']),
     w(fromArm[0],'정맥이 모여 <b>대정맥</b>으로 들어가요.',['대정맥']),...fromArm.slice(1),
-    w(L('RA'),'<b>우심방</b>으로 들어와요.',['심장']),w(L('RV'),'<b>우심실</b>이 수축해 혈액을 폐로 보내요.',['심장']),
-    w(L('pt')[0],'이산화 탄소가 많은 혈액(<b>정맥혈</b>)이 <b>폐동맥</b>을 따라 폐로 가요. (<b>허파순환</b>)',['폐동맥']),...pulmL.slice(1),
-    w(L('lung_L_upper'),'<b>허파꽈리</b>에서 모세혈관의 이산화 탄소가 <b>확산</b>으로 허파꽈리로 나가요.',['폐']),
+    w(L('RA'),'<b>우심방</b>으로 들어와요.',['심장']),w(L('RV'),'<b>우심실</b>이 수축해 혈액을 허파로 보내요.',['심장']),
+    w(L('pt')[0],'이산화 탄소가 많은 혈액(<b>정맥혈</b>)이 <b>허파동맥</b>을 따라 허파로 가요. (<b>허파 순환</b>)',['허파동맥']),...pulmL.slice(1),
+    w(L('lung_L_upper'),'<b>허파꽈리</b>에서 모세혈관의 이산화 탄소가 <b>확산</b>으로 허파꽈리로 나가요.',['허파']),
     ...rev(L('bronL')).slice(0,-1),w(L('bronL')[0],'<b>숨관가지</b> → <b>숨관</b>을 거꾸로 지나요.',['숨관가지','숨관']),...rev(L('trachea')),pharynx,
     w(L('nose'),'<b>날숨</b>으로 몸 밖에 나가요. (날숨: 갈비뼈가 내려가고 <b>가로막</b>이 올라가요) 👋',['숨관','가로막']),add3(L('nose'),[3,1.3,1.5])],
    was:[w(cellOut,'세포호흡으로 <b>단백질</b>이 분해되면 이산화 탄소, 물과 함께 <b>암모니아</b>가 생겨요.',['세포'],'NH₃'),
     w(sideV,'암모니아는 혈액에 녹아 <b>정맥</b>을 따라 운반돼요.',['대정맥']),...fromArm,
-    w(L('RA'),'심장과 폐를 거쳐(허파순환) 온몸으로 다시 나가요.',['심장']),L('RV'),...lungLoop,...L('asc'),L('archTop'),...L('desc'),L('abd')[0],
+    w(L('RA'),'심장과 허파를 거쳐(허파 순환) 온몸으로 다시 나가요.',['심장']),L('RV'),...lungLoop,...L('asc'),L('archTop'),...L('desc'),L('abd')[0],
     w(L('liver'),'혈액을 따라 <b>간</b>에 도착! 독성이 강한 암모니아가 독성이 약한 <b>요소</b>로 바뀌어요.',['간'],'요소'),...ivcTop,
     w(L('RA'),'요소가 든 혈액은 <b>대정맥</b> → <b>심장</b>으로 와요.',['심장','대정맥']),L('RV'),...lungLoop,
     w(L('asc')[0],'다시 <b>대동맥</b>으로 나가 아래로 내려가요.',['대동맥']),...L('asc').slice(1),L('archTop'),...L('desc'),...L('abd').slice(0,3),
@@ -838,9 +838,9 @@ const SUB={nut:{name:'영양소',color:C.dig,txt:'녹말',sys:'소화계 → 순
   co2:{name:'이산화 탄소',color:C.co2,txt:'CO₂',sys:'세포 → 순환계 → 호흡계'},was:{name:'노폐물(암모니아)',color:C.exc,txt:'NH₃',sys:'세포 → 순환계(간) → 배설계'}};
 const POINT={
  nut:['녹말 → <b>엿당</b>(입, 아밀레이스) → <b>포도당</b>(작은창자)','단백질: <b>위</b>(펩신)에서 분해 시작 → 작은창자에서 <b>아미노산</b>','지방: <b>쓸개즙</b>이 작은 알갱이로 → 라이페이스 → <b>지방산 + 모노글리세리드</b>','수용성 영양소 → 융털 <b>모세혈관</b> → 간 → 심장','지용성 영양소 → 융털 <b>암죽관</b> → 심장'],
- oxy:['코 → 숨관 → 숨관가지 → 폐(<b>허파꽈리</b>)','허파꽈리 → 모세혈관: 농도 차에 의한 <b>확산</b>','폐정맥 → <b>좌심방 → 좌심실</b> → 대동맥 → 온몸','<b>폐정맥</b>에는 산소가 많은 동맥혈이 흘러요!','모세혈관 → 조직 세포(<b>확산</b>) → 세포호흡'],
- co2:['세포호흡: 영양소 + 산소 → <b>이산화 탄소 + 물 + 에너지</b>','온몸 정맥 → 대정맥 → <b>우심방 → 우심실</b> → 폐동맥 → 폐','<b>폐동맥</b>에는 이산화 탄소가 많은 정맥혈이 흘러요!','폐의 모세혈관 → 허파꽈리(<b>확산</b>) → 날숨'],
- was:['노폐물: <b>이산화 탄소</b>(폐), <b>물</b>(폐·콩팥), <b>암모니아</b>','암모니아 → <b>간</b>에서 요소로 → <b>콩팥</b>에서 걸러 오줌으로','<b>네프론</b> = 토리 + 보먼주머니 + 세뇨관','<b>여과</b>(토리 → 보먼주머니) → <b>재흡수</b>(세뇨관 → 모세혈관) → <b>분비</b>(모세혈관 → 세뇨관)','오줌 경로: 콩팥 → <b>오줌관 → 방광 → 요도</b>']};
+ oxy:['코 → 숨관 → 숨관가지 → 허파(<b>허파꽈리</b>)','허파꽈리 → 모세혈관: 농도 차에 의한 <b>확산</b>','허파정맥 → <b>좌심방 → 좌심실</b> → 대동맥 → 온몸','<b>허파정맥</b>에는 산소가 많은 동맥혈이 흘러요!','모세혈관 → 조직 세포(<b>확산</b>) → 세포호흡'],
+ co2:['세포호흡: 영양소 + 산소 → <b>이산화 탄소 + 물 + 에너지</b>','온몸 정맥 → 대정맥 → <b>우심방 → 우심실</b> → 허파동맥 → 허파','<b>허파동맥</b>에는 이산화 탄소가 많은 정맥혈이 흘러요!','허파의 모세혈관 → 허파꽈리(<b>확산</b>) → 날숨'],
+ was:['노폐물: <b>이산화 탄소</b>(허파), <b>물</b>(허파·콩팥), <b>암모니아</b>','암모니아 → <b>간</b>에서 요소로 → <b>콩팥</b>에서 걸러 오줌으로','<b>네프론</b> = 토리 + 보먼주머니 + 세뇨관','<b>여과</b>(토리 → 보먼주머니) → <b>재흡수</b>(세뇨관 → 모세혈관) → <b>분비</b>(모세혈관 → 세뇨관)','오줌 경로: 콩팥 → <b>오줌관 → 방광 → 요도</b>']};
 const tex={};
 function getTex(k,txt){txt=txt||SUB[k].txt;const key=k+txt;if(tex[key])return tex[key];const s=SUB[k],c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
   g.fillStyle=s.color;g.beginPath();g.arc(64,64,56,0,7);g.fill();g.lineWidth=8;g.strokeStyle='#fff';g.stroke();
@@ -935,7 +935,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;T+=dt;
 const SYS={
   dig:{name:'소화계',emo:'🍙',color:C.dig,organs:['입','식도','위','작은창자','큰창자','간','쓸개','이자'],role:'음식물 속 영양소를 잘게 <b>분해</b>하고, 작은창자에서 <b>흡수</b>해요. 흡수되지 않은 물질은 <b>대변</b>으로 나가요.'},
   cir:{name:'순환계',emo:'❤️',color:C.cir,organs:['심장','혈관(동맥·정맥·모세혈관)','혈액'],role:'혈액이 온몸을 돌며 영양소와 산소를 세포에 <b>공급</b>하고, 세포에서 생긴 이산화 탄소와 노폐물을 <b>운반</b>해요.'},
-  res:{name:'호흡계',emo:'🌬️',color:C.res,organs:['코','숨관','숨관가지','폐(허파꽈리)','갈비뼈·가로막(호흡운동)'],role:'숨을 들이쉬어 <b>산소</b>를 받아들이고, 이산화 탄소를 몸 밖으로 <b>내보내요</b>.'},
+  res:{name:'호흡계',emo:'🌬️',color:C.res,organs:['코','숨관','숨관가지','허파(허파꽈리)','갈비뼈·가로막(호흡운동)'],role:'숨을 들이쉬어 <b>산소</b>를 받아들이고, 이산화 탄소를 몸 밖으로 <b>내보내요</b>.'},
   exc:{name:'배설계',emo:'💧',color:C.exc,organs:['콩팥','오줌관','방광','요도'],role:'세포에서 생긴 암모니아는 간에서 <b>요소</b>로 바뀌고, 콩팥이 혈액 속 요소를 <b>걸러서</b> 오줌으로 내보내요.'},
   endo:{name:'부신 (내분비계)',emo:'🟡',color:'#C08A2A',organs:['부신'],role:'콩팥 위에 얹혀 있는 <b>내분비샘</b>이에요. 배설 기관이 아니라 <b>아드레날린</b> 같은 호르몬을 만들어요.'},
   cell:{name:'온몸의 세포',emo:'🌱',color:C.cell,organs:['몸을 이루는 모든 세포','마이토콘드리아'],role:'네 기관계가 공급해 준 영양소와 산소로 세포 속 <b>마이토콘드리아</b>에서 <b>세포호흡</b>을 해서 생명 활동에 필요한 <b>에너지</b>를 얻어요.'}};
@@ -954,7 +954,7 @@ function showSys(k){const s=SYS[k];if(!s)return;if(!document.getElementById('inf
   panel.querySelectorAll('.allBtn').forEach(b=>b.onclick=showAll);}
 
 /* ---------- 단면으로 보기 탭 ---------- */
-const SEC_TXT={lung:{t:'🫁 폐와 허파꽈리',d:'오른쪽 폐를 앞쪽에서 잘라 속을 보여 줘요. 숨관가지가 폐 속에서 계속 갈라지고, 그 끝에 작은 공기 주머니인 <b>허파꽈리</b>가 포도송이처럼 달려 있어요.',
+const SEC_TXT={lung:{t:'🫁 허파와 허파꽈리',d:'오른쪽 허파를 앞쪽에서 잘라 속을 보여 줘요. 숨관가지가 허파 속에서 계속 갈라지고, 그 끝에 작은 공기 주머니인 <b>허파꽈리</b>가 포도송이처럼 달려 있어요.',
    pts:['허파꽈리는 표면이 <b>모세혈관</b>으로 둘러싸여 있어요.','허파꽈리 → 모세혈관: <b>산소</b> (파란 점)','모세혈관 → 허파꽈리: <b>이산화 탄소</b> (회색 점)','기체는 농도가 높은 곳에서 낮은 곳으로 <b>확산</b>해요.','허파꽈리가 아주 많아서 <b>표면적</b>이 넓으므로 기체 교환이 잘 일어나요.']},
  cell:{t:'🌱 세포와 마이토콘드리아',d:'세포를 잘라 속을 보여 줘요. 세포 속 <b>마이토콘드리아</b>를 잘라 보면 안쪽 막이 주름져 있어요.',
    pts:['<b>마이토콘드리아</b>: 세포호흡이 일어나는 곳','세포호흡: <b>영양소 + 산소 → 이산화 탄소 + 물 + 에너지</b>','얻은 에너지로 근육 운동, 체온 유지, 성장 등 생명 활동을 해요.','영양소와 산소는 <b>순환계</b>가 세포까지 운반해요.','이산화 탄소는 <b>호흡계</b>로, 요소는 <b>배설계</b>로 내보내요.']},
@@ -963,7 +963,7 @@ const SEC_TXT={lung:{t:'🫁 폐와 허파꽈리',d:'오른쪽 폐를 앞쪽에�
  kidney:{t:'🫘 콩팥 속과 네프론',d:'양쪽 콩팥을 앞쪽에서 잘라 속을 보여 줘요. 바깥쪽 <b>겉질</b>, 안쪽 <b>속질</b>, 오줌이 모이는 <b>콩팥깔때기</b>로 나뉘어요.',
    pts:['<b>네프론</b> = 토리 + 보먼주머니 + 세뇨관 (오줌을 만드는 기본 단위)','<b>여과</b>(노란 점): 토리 → 보먼주머니 (크기가 작은 물질)','<b>재흡수</b>(초록 점): 세뇨관 → 모세혈관 (포도당·아미노산은 모두, 물·무기염류는 대부분)','<b>분비</b>(보라 점): 모세혈관 → 세뇨관','오줌 경로: 콩팥동맥 → 토리 → 보먼주머니 → 세뇨관 → 콩팥깔때기 → 오줌관 → 방광 → 요도']}};
 function sectionUI(){panel.innerHTML=`<h2>단면으로 보기</h2><p>잘라서 속을 볼 기관을 고르세요.</p>
-  <div class="btnrow"><button class="sbtn" data-k="lung" style="background:${C.res}">🫁 폐 · 허파꽈리</button><button class="sbtn" data-k="heart" style="background:${C.cir}">❤️ 심장</button>
+  <div class="btnrow"><button class="sbtn" data-k="lung" style="background:${C.res}">🫁 허파 · 허파꽈리</button><button class="sbtn" data-k="heart" style="background:${C.cir}">❤️ 심장</button>
   <button class="sbtn" data-k="kidney" style="background:${C.exc}">🫘 콩팥 · 네프론</button><button class="sbtn" data-k="cell" style="background:${C.cell}">🌱 세포 · 마이토콘드리아</button></div>
   <div class="info" id="sinfo"><p>👆 버튼을 누르면 그 기관을 잘라서 보여 줘요. 이름표를 누르면 설명이 나와요.</p></div>`;
   panel.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>pickSection(b.dataset.k));}
@@ -1013,7 +1013,7 @@ function applyLv(v){bpm=Math.round(70+v*1.1);brt=Math.round(16+v*.24);speedK=1+v
 /* ---------- 탭 4 ---------- */
 const Q=[{q:'작은창자에서 흡수된 영양소를 세포까지 운반하는 기관계는?',o:['소화계','순환계','호흡계','배설계'],a:1,e:'혈액이 흐르는 순환계가 영양소를 온몸의 세포로 운반해요.'},
  {q:'세포호흡에 필요한 두 가지 물질은?',o:['영양소와 산소','물과 이산화 탄소','요소와 산소','영양소와 요소'],a:0,e:'영양소 + 산소 → 이산화 탄소 + 물 + 에너지'},
- {q:'세포에서 생긴 이산화 탄소가 몸 밖으로 나가는 곳은?',o:['콩팥','작은창자','폐','방광'],a:2,e:'이산화 탄소는 혈액을 타고 폐로 가서 날숨으로 나가요.'},
+ {q:'세포에서 생긴 이산화 탄소가 몸 밖으로 나가는 곳은?',o:['콩팥','작은창자','허파','방광'],a:2,e:'이산화 탄소는 혈액을 타고 허파로 가서 날숨으로 나가요.'},
  {q:'암모니아가 독성이 약한 요소로 바뀌는 기관은?',o:['간','심장','위','콩팥'],a:0,e:'암모니아는 간에서 요소로 바뀐 뒤 콩팥에서 걸러져요.'},
  {q:'운동을 하면 심장 박동과 호흡이 빨라지는 까닭은?',o:['노폐물을 줄이려고','세포에 영양소와 산소를 더 많이 공급하려고','소화를 빨리 하려고','체온을 낮추려고'],a:1,e:'세포가 에너지를 더 많이 쓰므로 영양소와 산소를 더 빨리 공급해야 해요.'}];
 let qi=0,score=0;function quizUI(){qi=0;score=0;showQ()}
