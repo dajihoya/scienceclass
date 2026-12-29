@@ -35,6 +35,7 @@ WM = ("<!--wm-->\n<!-- © " + SITE + " · https://dajihoya.github.io/scienceclas
   "<!--/wm-->\n")
 
 TB = '<!--tabbar--><script src="../tabbar.js"></script><!--/tabbar-->\n'
+TITLE = '<!--title--><script src="../title.js"></script><!--/title-->'
 FIT = '<!--fitpc--><script src="../fitpc.js"></script><!--/fitpc-->\n'
 QS = '<!--qslide--><script src="../qslide.js"></script><!--/qslide-->\n'
 
@@ -53,6 +54,8 @@ def build(src: str, back: str) -> str:
     out = re.sub(r'<!--qslide-->.*?<!--/qslide-->\n?', "", out, flags=re.S)
     out = re.sub(r'<!--tabbar-->.*?<!--/tabbar-->\n?', "", out, flags=re.S)
     out = re.sub(r'<!--fitpc-->.*?<!--/fitpc-->\n?', "", out, flags=re.S)
+    out = re.sub(r'<!--title-->.*?<!--/title-->', "", out, flags=re.S)
+    out = out.replace("</h1>", "</h1>" + TITLE, 1)  # 제목 모양 통일 (title.js)
     if 'id="only-light"' not in out:  # 폰 다크 모드가 화면을 검게 바꾸지 않게
         out = re.sub(r"<head[^>]*>", lambda m: m.group(0) + '<meta name="color-scheme" content="only light"><style id="only-light">:root{color-scheme:only light!important}</style>', out, count=1, flags=re.I)
     i = out.lower().rfind("</body>")

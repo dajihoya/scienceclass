@@ -61,7 +61,7 @@ function build(acc){
 function init(){
   var bar=document.querySelector('.tbx'),R=bar&&bar.querySelector('.tbx-r');
   var L0=null;if(!R){R=document.querySelector('.qb-tabs,.maintabs');if(!R)return false;bar=R.closest('.toprow')||R;if(bar!==R)L0=bar.querySelector('.tabs');}
-  var acc=(getComputedStyle(bar).getPropertyValue('--tbx-c')||'').trim()||(function(){var h=document.querySelector('h1'),c=h&&getComputedStyle(h).color,m=c&&c.match(/\d+/g);return m&&Math.max(+m[0],+m[1],+m[2])<170?c:'#2E3445';})();
+  var acc=(getComputedStyle(bar).getPropertyValue('--tbx-c')||'').trim()||(function(){var h=document.querySelector('h1'),c=h&&(h.dataset.acc||getComputedStyle(h).color),m=c&&c.match(/\d+/g);return m&&Math.max(+m[0],+m[1],+m[2])<170?c:'#2E3445';})();
   var sec=build(acc),L=bar.querySelector('.tbx-l')||L0,hid=[],on=false;
   bar.parentNode.insertBefore(sec,bar.nextSibling);
   var hb=document.createElement('button');hb.type='button';hb.className=(R.querySelector('button')||{}).className||'';hb.classList.remove('on');hb.textContent='③ 고등학교';R.appendChild(hb);
